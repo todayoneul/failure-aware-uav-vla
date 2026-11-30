@@ -1,0 +1,23 @@
+{
+ "what": "the flight code's only change for the shadow flights is the record-only monitor hook (docs/monitor_plan.md 4.6)",
+ "demo1_eval_py_before": "1a2074202163a2927dc6eb10bc05326efde908f01d1acd5dbca7fa801f74f7cd (commit 2196e14)",
+ "demo1_eval_py_after": "7d4b88c367d969c19d9cc4ed59c88987a164bd761dc396b5752d71ff4a1b1967",
+ "diff": "outputs/failure_map/shadow_hook.diff",
+ "diff_sha256": "19c0f705f4297b57d619392ca84054b8ec11d7b7e2d62d06fd7f821df2926f54",
+ "monitor_code_sha256": {
+  "src/car_follow/shadow.py": "7d6103d65ddf7ed52f15c7d6cf0bee9b942fb4da0706acfbe7eb485fc4e10672",
+  "src/car_follow/monitor.py": "5f4272e8d055ea5f4aa6e7fe843d61df24dfbe35d0300dcb500dd9c4c013a0d7",
+  "src/car_follow/signals_stream.py": "309d6d0ef31c6f1c4771135b512a9a3ff332821cd085bba99d40bbc3d0face01",
+  "src/car_follow/appearance.py": "302ac440e198557087cd472cdc2cdb6226945529f5ef2e12cf27f923aa83da10",
+  "src/car_follow/colour_check.py": "7a27862687447b6b1dcc68d4ac8a991b04000014abfbd35b347b120b112337fe"
+ },
+ "shadow_trials": [
+  "fdev-A0-001",
+  "fdev-A1-001",
+  "fdev-A2-010",
+  "fdev-A2-014",
+  "fdev-A2-028",
+  "fdev-A3-001"
+ ],
+ "trial_choice": "open dev: two normal (A0, A1), a silent switch to a car of another colour, a silent box switch to a near twin, a colour-blind first pick, an occlusion loss (as first flown)"
+}

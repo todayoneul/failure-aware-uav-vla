@@ -1,0 +1,14 @@
+{
+ "pick_rule": {
+  "g1_tau": 0.5,
+  "doubt": "G1 >= g1_tau or G2 == 0",
+  "s3_clear_at_least": 8.173,
+  "targets": "colour-blind wrong picks flagged >= 12 of 16; right picks flagged <= 5% (monitor_plan 7)"
+ },
+ "colour_rule_sha256": "b080b8d1568256281183e41b1ef111aa952820cf8a8cdaaf484e05ad476dc5b2",
+ "code_sha256": {
+  "scripts/pick_check.py": "db4a719a3cdef51c83abff21aee451b9f627b6bfd0eb7dc07778457b353beb06",
+  "src/car_follow/colour_check.py": "7a27862687447b6b1dcc68d4ac8a991b04000014abfbd35b347b120b112337fe"
+ },
+ "written": "before the first pick check"
+}

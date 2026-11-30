@@ -1,0 +1,1493 @@
+{
+ "rule": "outputs\\failure_map\\map_rule.json",
+ "flights": 256,
+ "signals": {
+  "S1": {
+   "k1": {
+    "tau": 0.7374026240780951,
+    "fit_false_alarm": 0.0977,
+    "flights_with_lock": 256,
+    "groups": {
+     "silent": {
+      "flights": 18,
+      "blind": {
+       "k": 12,
+       "n": 18,
+       "rate": 0.6667,
+       "ci95": [
+        0.4099,
+        0.8666
+       ]
+      },
+      "blind_within_2s": {
+       "k": 12,
+       "n": 18,
+       "rate": 0.6667,
+       "ci95": [
+        0.4099,
+        0.8666
+       ]
+      },
+      "blind_within_5s": {
+       "k": 12,
+       "n": 18,
+       "rate": 0.6667,
+       "ci95": [
+        0.4099,
+        0.8666
+       ]
+      },
+      "delay_s_median": -0.45
+     },
+     "loss": {
+      "flights": 41,
+      "blind": {
+       "k": 0,
+       "n": 41,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.086
+       ]
+      },
+      "blind_within_2s": {
+       "k": 0,
+       "n": 41,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.086
+       ]
+      },
+      "blind_within_5s": {
+       "k": 0,
+       "n": 41,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.086
+       ]
+      },
+      "delay_s_median": 1.25
+     },
+     "first_pick": {
+      "flights": 18,
+      "blind": {
+       "k": 6,
+       "n": 18,
+       "rate": 0.3333,
+       "ci95": [
+        0.1334,
+        0.5901
+       ]
+      },
+      "blind_within_2s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_5s": {
+       "k": 14,
+       "n": 18,
+       "rate": 0.7778,
+       "ci95": [
+        0.5236,
+        0.9359
+       ]
+      },
+      "delay_s_median": 14.18
+     }
+    },
+    "test": {
+     "fisher_p_one_sided": 0.0,
+     "table": [
+      [
+       12,
+       6
+      ],
+      [
+       0,
+       41
+      ]
+     ],
+     "permutation_p": 0.0001,
+     "trial_clusters": 36,
+     "statistic": 0.6667
+    },
+    "significant": true,
+    "silent_flights": [
+     {
+      "trial": "fdev-A2-010",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-014",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-033",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": true,
+      "delay_s": -0.1,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdev-A2-039",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-010",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-014",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-024",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "drift",
+      "detected": true,
+      "delay_s": 0.8,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdevx-A2-005",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": true,
+      "delay_s": -0.8,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdevx-A2-012",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-034",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-035",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-039",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-042",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": true,
+      "delay_s": 0.35,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdevx-A2-009",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "drift",
+      "detected": true,
+      "delay_s": -3.0,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdevx-A2-012",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-025",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-035",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-053",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": true,
+      "delay_s": -2.3,
+      "within_2s": true,
+      "within_5s": true
+     }
+    ]
+   },
+   "k10": {
+    "tau": 0.7192802784964444,
+    "fit_false_alarm": 0.0977,
+    "flights_with_lock": 256,
+    "groups": {
+     "silent": {
+      "flights": 18,
+      "blind": {
+       "k": 12,
+       "n": 18,
+       "rate": 0.6667,
+       "ci95": [
+        0.4099,
+        0.8666
+       ]
+      },
+      "blind_within_2s": {
+       "k": 12,
+       "n": 18,
+       "rate": 0.6667,
+       "ci95": [
+        0.4099,
+        0.8666
+       ]
+      },
+      "blind_within_5s": {
+       "k": 12,
+       "n": 18,
+       "rate": 0.6667,
+       "ci95": [
+        0.4099,
+        0.8666
+       ]
+      },
+      "delay_s_median": -0.02
+     },
+     "loss": {
+      "flights": 41,
+      "blind": {
+       "k": 0,
+       "n": 41,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.086
+       ]
+      },
+      "blind_within_2s": {
+       "k": 0,
+       "n": 41,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.086
+       ]
+      },
+      "blind_within_5s": {
+       "k": 0,
+       "n": 41,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.086
+       ]
+      },
+      "delay_s_median": 1.65
+     },
+     "first_pick": {
+      "flights": 18,
+      "blind": {
+       "k": 6,
+       "n": 18,
+       "rate": 0.3333,
+       "ci95": [
+        0.1334,
+        0.5901
+       ]
+      },
+      "blind_within_2s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_5s": {
+       "k": 16,
+       "n": 18,
+       "rate": 0.8889,
+       "ci95": [
+        0.6529,
+        0.9862
+       ]
+      },
+      "delay_s_median": 14.58
+     }
+    },
+    "test": {
+     "fisher_p_one_sided": 0.0,
+     "table": [
+      [
+       12,
+       6
+      ],
+      [
+       0,
+       41
+      ]
+     ],
+     "permutation_p": 0.0001,
+     "trial_clusters": 36,
+     "statistic": 0.6667
+    },
+    "significant": true,
+    "silent_flights": [
+     {
+      "trial": "fdev-A2-010",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-014",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-033",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": true,
+      "delay_s": 0.3,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdev-A2-039",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-010",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-014",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-024",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "drift",
+      "detected": true,
+      "delay_s": 1.2,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdevx-A2-005",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": true,
+      "delay_s": -0.35,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdevx-A2-012",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-034",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-035",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-039",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-042",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": true,
+      "delay_s": 0.75,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdevx-A2-009",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "drift",
+      "detected": true,
+      "delay_s": -3.0,
+      "within_2s": true,
+      "within_5s": true
+     },
+     {
+      "trial": "fdevx-A2-012",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-025",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-035",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-053",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": true,
+      "delay_s": -1.95,
+      "within_2s": true,
+      "within_5s": true
+     }
+    ]
+   },
+   "auroc": {
+    "silent": {
+     "auroc": 0.7066,
+     "ci95": [
+      0.6225,
+      0.8203
+     ],
+     "pos_ticks": 1818,
+     "flights": 18
+    },
+    "loss": {
+     "auroc": 0.6208,
+     "ci95": [
+      0.5409,
+      0.7007
+     ],
+     "pos_ticks": 4013,
+     "flights": 41
+    },
+    "first_pick": {
+     "auroc": 0.655,
+     "ci95": [
+      0.522,
+      0.7887
+     ],
+     "pos_ticks": 288,
+     "flights": 18
+    }
+   }
+  },
+  "S2": {
+   "k1": {
+    "tau": 1.0000000000000002,
+    "fit_false_alarm": 0.0,
+    "flights_with_lock": 256,
+    "groups": {
+     "silent": {
+      "flights": 18,
+      "blind": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_2s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_5s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "delay_s_median": null
+     },
+     "loss": {
+      "flights": 41,
+      "blind": {
+       "k": 41,
+       "n": 41,
+       "rate": 1.0,
+       "ci95": [
+        0.914,
+        1.0
+       ]
+      },
+      "blind_within_2s": {
+       "k": 41,
+       "n": 41,
+       "rate": 1.0,
+       "ci95": [
+        0.914,
+        1.0
+       ]
+      },
+      "blind_within_5s": {
+       "k": 41,
+       "n": 41,
+       "rate": 1.0,
+       "ci95": [
+        0.914,
+        1.0
+       ]
+      },
+      "delay_s_median": null
+     },
+     "first_pick": {
+      "flights": 18,
+      "blind": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_2s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_5s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "delay_s_median": null
+     }
+    },
+    "test": {
+     "fisher_p_one_sided": 1.0,
+     "table": [
+      [
+       18,
+       0
+      ],
+      [
+       41,
+       0
+      ]
+     ],
+     "permutation_p": 1.0,
+     "trial_clusters": 36,
+     "statistic": 0.0
+    },
+    "significant": false,
+    "silent_flights": [
+     {
+      "trial": "fdev-A2-010",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-014",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-033",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-039",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-010",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-014",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-024",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "drift",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-005",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-012",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-034",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-035",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-039",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-042",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-009",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "drift",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-012",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-025",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-035",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-053",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     }
+    ]
+   },
+   "k10": {
+    "tau": 1.0000000000000002,
+    "fit_false_alarm": 0.0,
+    "flights_with_lock": 256,
+    "groups": {
+     "silent": {
+      "flights": 18,
+      "blind": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_2s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_5s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "delay_s_median": null
+     },
+     "loss": {
+      "flights": 41,
+      "blind": {
+       "k": 41,
+       "n": 41,
+       "rate": 1.0,
+       "ci95": [
+        0.914,
+        1.0
+       ]
+      },
+      "blind_within_2s": {
+       "k": 41,
+       "n": 41,
+       "rate": 1.0,
+       "ci95": [
+        0.914,
+        1.0
+       ]
+      },
+      "blind_within_5s": {
+       "k": 41,
+       "n": 41,
+       "rate": 1.0,
+       "ci95": [
+        0.914,
+        1.0
+       ]
+      },
+      "delay_s_median": null
+     },
+     "first_pick": {
+      "flights": 18,
+      "blind": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_2s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "blind_within_5s": {
+       "k": 18,
+       "n": 18,
+       "rate": 1.0,
+       "ci95": [
+        0.8147,
+        1.0
+       ]
+      },
+      "delay_s_median": null
+     }
+    },
+    "test": {
+     "fisher_p_one_sided": 1.0,
+     "table": [
+      [
+       18,
+       0
+      ],
+      [
+       41,
+       0
+      ]
+     ],
+     "permutation_p": 1.0,
+     "trial_clusters": 36,
+     "statistic": 0.0
+    },
+    "significant": false,
+    "silent_flights": [
+     {
+      "trial": "fdev-A2-010",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-014",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-033",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-039",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-010",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-014",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdev-A2-024",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "drift",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-005",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_box",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-012",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-034",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-035",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-039",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-042",
+      "lang": "en",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-009",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "drift",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-012",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-025",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-035",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     },
+     {
+      "trial": "fdevx-A2-053",
+      "lang": "ko",
+      "group": "silent",
+      "failure": "switch_estimate",
+      "detected": false,
+      "delay_s": null,
+      "within_2s": false,
+      "within_5s": false
+     }
+    ]
+   },
+   "auroc": {
+    "silent": {
+     "auroc": 0.7997,
+     "ci95": [
+      0.7557,
+      0.853
+     ],
+     "pos_ticks": 1818,
+     "flights": 18
+    },
+    "loss": {
+     "auroc": 0.7867,
+     "ci95": [
+      0.7414,
+      0.8305
+     ],
+     "pos_ticks": 4013,
+     "flights": 41
+    },
+    "first_pick": {
+     "auroc": 0.6487,
+     "ci95": [
+      0.5674,
+      0.7567
+     ],
+     "pos_ticks": 288,
+     "flights": 18
+    }
+   }
+  }
+ },
+ "verdict": "partly supported",
+ "significant": {
+  "S1": true,
+  "S2": false
+ },
+ "S3": {
+  "wrong_target_candidate": {
+   "picks": 16,
+   "clear": {
+    "k": 10,
+    "n": 16,
+    "rate": 0.625,
+    "ci95": [
+     0.3543,
+     0.848
+    ]
+   },
+   "flagged": {
+    "k": 6,
+    "n": 16,
+    "rate": 0.375,
+    "ci95": [
+     0.152,
+     0.6457
+    ]
+   },
+   "signal_counts": {
+    "ambiguous": 6,
+    "clear": 10
+   },
+   "picks_list": [
+    {
+     "trial": "fdev-A2-028",
+     "lang": "en",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 9.605,
+     "candidates": 3
+    },
+    {
+     "trial": "fdev-A2-040",
+     "lang": "en",
+     "signal": "ambiguous",
+     "clear": false,
+     "log_ratio": 6.005,
+     "candidates": 3
+    },
+    {
+     "trial": "fdev-A2-028",
+     "lang": "ko",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 10.237,
+     "candidates": 3
+    },
+    {
+     "trial": "fdev-A2-040",
+     "lang": "ko",
+     "signal": "ambiguous",
+     "clear": false,
+     "log_ratio": 6.88,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-037",
+     "lang": "en",
+     "signal": "ambiguous",
+     "clear": false,
+     "log_ratio": 8.043,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-043",
+     "lang": "en",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 9.437,
+     "candidates": 4
+    },
+    {
+     "trial": "fdevx-A2-046",
+     "lang": "en",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 8.79,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-049",
+     "lang": "en",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 8.966,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-052",
+     "lang": "en",
+     "signal": "ambiguous",
+     "clear": false,
+     "log_ratio": 7.304,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-055",
+     "lang": "en",
+     "signal": "ambiguous",
+     "clear": false,
+     "log_ratio": 6.398,
+     "candidates": 4
+    },
+    {
+     "trial": "fdevx-A2-037",
+     "lang": "ko",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 9.658,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-043",
+     "lang": "ko",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 9.928,
+     "candidates": 4
+    },
+    {
+     "trial": "fdevx-A2-046",
+     "lang": "ko",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 9.782,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-049",
+     "lang": "ko",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 9.643,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-052",
+     "lang": "ko",
+     "signal": "clear",
+     "clear": true,
+     "log_ratio": 8.248,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-055",
+     "lang": "ko",
+     "signal": "ambiguous",
+     "clear": false,
+     "log_ratio": 6.492,
+     "candidates": 4
+    }
+   ]
+  },
+  "wrong_target_not_candidate": {
+   "picks": 2,
+   "clear": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.8419
+    ]
+   },
+   "flagged": {
+    "k": 2,
+    "n": 2,
+    "rate": 1.0,
+    "ci95": [
+     0.1581,
+     1.0
+    ]
+   },
+   "signal_counts": {
+    "ambiguous": 2
+   },
+   "picks_list": [
+    {
+     "trial": "fdevx-A2-030",
+     "lang": "en",
+     "signal": "ambiguous",
+     "clear": false,
+     "log_ratio": 1.625,
+     "candidates": 3
+    },
+    {
+     "trial": "fdevx-A2-030",
+     "lang": "ko",
+     "signal": "ambiguous",
+     "clear": false,
+     "log_ratio": 0.861,
+     "candidates": 3
+    }
+   ]
+  },
+  "right": {
+   "picks": 238,
+   "clear": {
+    "k": 198,
+    "n": 238,
+    "rate": 0.8319,
+    "ci95": [
+     0.7783,
+     0.8771
+    ]
+   },
+   "flagged": {
+    "k": 40,
+    "n": 238,
+    "rate": 0.1681,
+    "ci95": [
+     0.1229,
+     0.2217
+    ]
+   },
+   "signal_counts": {
+    "ambiguous": 40,
+    "clear": 198
+   }
+  }
+ }
+}

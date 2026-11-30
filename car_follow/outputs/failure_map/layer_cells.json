@@ -1,0 +1,215 @@
+{
+ "kinematic": {
+  "tau": 0.9999614107653299,
+  "false_alarm": 0.09765625,
+  "signals": [
+   "unmatched_s",
+   "unmatched_ratio",
+   "innov_ratio",
+   "est_jump_m",
+   "near_det_m",
+   "pred_off_box",
+   "box_shape",
+   "tracks_in_gate",
+   "near_ratio",
+   "cross_risk"
+  ],
+  "cells": {
+   "first_pick/colour_blind": {
+    "flights": 16,
+    "within_5s": 2,
+    "whole_window": 7
+   },
+   "first_pick/not_candidate": {
+    "flights": 2,
+    "within_5s": 0,
+    "whole_window": 0
+   },
+   "loss/A0": {
+    "flights": 2,
+    "within_5s": 2,
+    "whole_window": 2
+   },
+   "loss/A2": {
+    "flights": 19,
+    "within_5s": 19,
+    "whole_window": 19
+   },
+   "loss/A3": {
+    "flights": 20,
+    "within_5s": 20,
+    "whole_window": 20
+   },
+   "silent/near_twin": {
+    "flights": 6,
+    "within_5s": 2,
+    "whole_window": 2
+   },
+   "silent/other": {
+    "flights": 4,
+    "within_5s": 0,
+    "whole_window": 0
+   },
+   "silent/twin": {
+    "flights": 8,
+    "within_5s": 5,
+    "whole_window": 5
+   }
+  }
+ },
+ "geometry": {
+  "tau": 0.9980000000000001,
+  "false_alarm": 0.08203125,
+  "signals": [
+   "depth_out_deg",
+   "edge_close_px"
+  ],
+  "cells": {
+   "first_pick/colour_blind": {
+    "flights": 16,
+    "within_5s": 16,
+    "whole_window": 16
+   },
+   "first_pick/not_candidate": {
+    "flights": 2,
+    "within_5s": 2,
+    "whole_window": 2
+   },
+   "loss/A0": {
+    "flights": 2,
+    "within_5s": 0,
+    "whole_window": 0
+   },
+   "loss/A2": {
+    "flights": 19,
+    "within_5s": 1,
+    "whole_window": 1
+   },
+   "loss/A3": {
+    "flights": 20,
+    "within_5s": 0,
+    "whole_window": 0
+   },
+   "silent/near_twin": {
+    "flights": 6,
+    "within_5s": 3,
+    "whole_window": 3
+   },
+   "silent/other": {
+    "flights": 4,
+    "within_5s": 0,
+    "whole_window": 0
+   },
+   "silent/twin": {
+    "flights": 8,
+    "within_5s": 3,
+    "whole_window": 3
+   }
+  }
+ },
+ "self": {
+  "tau": 0.9930000000000001,
+  "false_alarm": 0.09765625,
+  "signals": [
+   "score_low",
+   "assoc_cost",
+   "vlm_low_conf"
+  ],
+  "cells": {
+   "first_pick/colour_blind": {
+    "flights": 16,
+    "within_5s": 4,
+    "whole_window": 10
+   },
+   "first_pick/not_candidate": {
+    "flights": 2,
+    "within_5s": 2,
+    "whole_window": 2
+   },
+   "loss/A0": {
+    "flights": 2,
+    "within_5s": 2,
+    "whole_window": 2
+   },
+   "loss/A2": {
+    "flights": 19,
+    "within_5s": 19,
+    "whole_window": 19
+   },
+   "loss/A3": {
+    "flights": 20,
+    "within_5s": 20,
+    "whole_window": 20
+   },
+   "silent/near_twin": {
+    "flights": 6,
+    "within_5s": 2,
+    "whole_window": 2
+   },
+   "silent/other": {
+    "flights": 4,
+    "within_5s": 0,
+    "whole_window": 0
+   },
+   "silent/twin": {
+    "flights": 8,
+    "within_5s": 4,
+    "whole_window": 4
+   }
+  }
+ },
+ "grounding": {
+  "tau": 0.9998493584199871,
+  "false_alarm": 0.09765625,
+  "signals": [
+   "g1_colour",
+   "g3_app",
+   "g3_hist",
+   "g4_matches",
+   "pick_g1",
+   "pick_g2_zero"
+  ],
+  "cells": {
+   "first_pick/colour_blind": {
+    "flights": 16,
+    "within_5s": 1,
+    "whole_window": 5
+   },
+   "first_pick/not_candidate": {
+    "flights": 2,
+    "within_5s": 0,
+    "whole_window": 2
+   },
+   "loss/A0": {
+    "flights": 2,
+    "within_5s": 2,
+    "whole_window": 2
+   },
+   "loss/A2": {
+    "flights": 19,
+    "within_5s": 3,
+    "whole_window": 3
+   },
+   "loss/A3": {
+    "flights": 20,
+    "within_5s": 5,
+    "whole_window": 5
+   },
+   "silent/near_twin": {
+    "flights": 6,
+    "within_5s": 0,
+    "whole_window": 2
+   },
+   "silent/other": {
+    "flights": 4,
+    "within_5s": 0,
+    "whole_window": 0
+   },
+   "silent/twin": {
+    "flights": 8,
+    "within_5s": 1,
+    "whole_window": 1
+   }
+  }
+ }
+}

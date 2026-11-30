@@ -1,0 +1,80 @@
+{
+ "fitted_on": "outputs/demo1_vlm/train/scenes (800 scenes, box-only accuracy)",
+ "rule": {
+  "car_delta": 10.0,
+  "light_pct": 50,
+  "chroma_min": 10.0,
+  "light_black": 54.0,
+  "light_white": 55.0
+ },
+ "fit_box": {
+  "right": 2198,
+  "cars": 2463,
+  "accuracy": 0.8924,
+  "confusion": {
+   "black": {
+    "black": 1148,
+    "green": 3,
+    "yellow": 1,
+    "blue": 4,
+    "white": 11
+   },
+   "blue": {
+    "blue": 429,
+    "purple": 20,
+    "black": 16,
+    "green": 1
+   },
+   "gray": {
+    "black": 89
+   },
+   "orange": {
+    "orange": 127,
+    "green": 1
+   },
+   "red": {
+    "red": 371,
+    "purple": 3,
+    "yellow": 1
+   },
+   "white": {
+    "white": 123,
+    "black": 114,
+    "green": 1
+   }
+  }
+ },
+ "fit_mask": {
+  "right": 2244,
+  "cars": 2463,
+  "accuracy": 0.9111,
+  "confusion": {
+   "black": {
+    "black": 1162,
+    "blue": 3,
+    "white": 2
+   },
+   "blue": {
+    "blue": 414,
+    "purple": 24,
+    "black": 28
+   },
+   "gray": {
+    "black": 62,
+    "white": 27
+   },
+   "orange": {
+    "orange": 128
+   },
+   "red": {
+    "red": 373,
+    "black": 1,
+    "purple": 1
+   },
+   "white": {
+    "black": 71,
+    "white": 167
+   }
+  }
+ }
+}

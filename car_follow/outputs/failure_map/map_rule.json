@@ -1,0 +1,63 @@
+{
+ "written": "before any H1 number was computed",
+ "fit_runs": [
+  "config3_fdev",
+  "config3_fdevx"
+ ],
+ "h1": {
+  "signals": {
+   "S1": "score_low",
+   "S2": "assoc_cost"
+  },
+  "alarm": "signal >= tau for k ticks in a row (calibrate.alarm_from_score); NaN counts as below",
+  "k": 1,
+  "k_sensitivity": [
+   10
+  ],
+  "dev_threshold": "per signal, the smallest tau at which at most 10% of the fit flights with a lock alarm somewhere in their normal stretch (failure_metrics.normal_mask, near-miss windows left out)",
+  "dev_false_alarm": 0.1,
+  "detection_window": "failure_metrics.flight_metrics: from t_fail - 3 s (not before the lock) to the recovery, else the flight's end",
+  "late_caps_s": [
+   2.0,
+   5.0
+  ],
+  "blind_spot": "share of a group's flights with no alarm in the detection window",
+  "groups": {
+   "silent": [
+    "switch_box",
+    "switch_estimate",
+    "drift"
+   ],
+   "loss": [
+    "loss"
+   ]
+  },
+  "test": "one-sided Fisher exact test, flight level: blind-spot rate silent > loss, per signal",
+  "alpha": 0.05,
+  "bonferroni": 2,
+  "verdict": "H1 supported if both S1 and S2 are significant at 0.05 / 2; partly supported if one is; not supported if neither",
+  "permutation": "trial level, reported beside the Fisher test (not the verdict): clusters are (trial, group); statistic silent blind share - loss blind share over flights; 10000 permutations of the cluster groups, seed 0, p = (1 + count >= observed) / (1 + 10000)",
+  "auroc": "tick level, per group: the ticks from t_fail - 3 s (not before the lock) to t_fail + 2 s of the group's flights against the normal-stretch ticks of all fit flights (NaN lowest); 95% interval from 1000 bootstrap resamples of trials, seed 0",
+  "S3": {
+   "signal": "vlm_low_conf",
+   "clear_if_log_ratio_at_least": 8.173,
+   "report": "share of the wrong first picks whose signal is 'clear', split into the target among the candidates (colour-blind) and not among them, with Clopper-Pearson 95%; and the share of right picks flagged ambiguous"
+  }
+ },
+ "code_sha256": {
+  "src/car_follow/signals.py": "980310cc9f7435a224be33b5713b746708163fae270d07caaac094c1f4ad9842",
+  "src/car_follow/failure_metrics.py": "c466dd9f2b7bd5b04613d54e51c2cb5ed7ef13c852a0d324a3b3e1b7139559b7",
+  "src/car_follow/calibrate.py": "6b9ba4fef0ffd825f9e7e36a600280ef8bbf7ed9ec95e7afa8d620cdb372737b",
+  "src/car_follow/labels.py": "17d5f63cc5d2633062cc68f266ffc04a11ce7131a96b6ea86e2d40d3807910d8",
+  "scripts/flight_signals.py": "1ceff536a2df5619826bd9b3ec1f32570429cbd62daedbf604df4a5fdc0977cc",
+  "scripts/failure_map.py": "4210ec0b97a3c6ebeb94796ea6cc7ee3688a4206f3035274723259b333c5fb53"
+ },
+ "inputs_sha256": {
+  "outputs/demo1_eval/config3_fdev.json": "dba9916e779adedbe0d405dce1583499989773c35176c95a2d4b261d0420ae67",
+  "outputs/failure_labels/config3_fdev.json": "477175f1ca717bf1c1a0bade3a8f4dcfb892f2dede1b5024abbfc8d65c866406",
+  "outputs/failure_map/signals/config3_fdev/*.npz": "9cd4fe4686e4ae5258441ecaa79629b43e8ff1bf57063916ed2060590024b6c3",
+  "outputs/demo1_eval/config3_fdevx.json": "a1e3103681783d373fa43a14935c2d5596984833f53da66d2967a4c32341383f",
+  "outputs/failure_labels/config3_fdevx.json": "30322b121c0c01b10c1968c06f1cc5769c6f4da620838512c08b52746a210324",
+  "outputs/failure_map/signals/config3_fdevx/*.npz": "d4a74b70c298009d4c7cd01901bb0adf48dd555a6efae07be315303f7af085ef"
+ }
+}

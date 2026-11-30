@@ -1,0 +1,562 @@
+﻿uv : W1129 21:04:19.410000 20088 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOT
+E: Redirects are currently not supported in Windows or MacOs.
+At line:1 char:346
++ ... car_follow; uv run python scripts/render_evidence.py pick --runs conf ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (W1129 21:04:19....ndows or MacOs.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-11-29 21:04:20] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+[2026-11-29 21:04:20] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\transformers\modeling_utils.py:3312: FutureWarning: `is
+_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`
+.
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:279: TracerWarning: Co
+nverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python va
+lues, so this value will be treated as a constant in the future. This means that the trace might not generalize to othe
+r inputs!
+  assert x.shape[2] % block_size == 0 and x.shape[3] % block_size == 0, (
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:442
+: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the dat
+a flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not
+ generalize to other inputs!
+  if height % divisor != 0 or width % divisor != 0:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:327
+: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the dat
+a flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not
+ generalize to other inputs!
+  if num_channels != self.num_channels:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:268: TracerWarning: Co
+nverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python va
+lues, so this value will be treated as a constant in the future. This means that the trace might not generalize to othe
+r inputs!
+  if num_patches == num_positions and (height, width) == shape:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\__init__.py:55: TracerWarning: C
+onverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python v
+alues, so this value will be treated as a constant in the future. This means that the trace might not generalize to oth
+er inputs!
+  if cross_attn_feats is None and pos.ndim == 4 and pos.shape[1] == 1:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:1031: TracerWarning: Conve
+rting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python value
+s, so this value will be treated as a constant in the future. This means that the trace might not generalize to other i
+nputs!
+  topk = min(self.num_queries, enc_outputs_class_unselected_gidx.shape[-2])
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:1140: TracerWarning: Conve
+rting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python value
+s, so this value will be treated as a constant in the future. This means that the trace might not generalize to other i
+nputs!
+  if refpoint_embed_subset.shape[-2] == 0:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:351: TracerWarning: Conver
+ting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values
+, so this value will be treated as a constant in the future. This means that the trace might not generalize to other in
+puts!
+  if pos_tensor.size(-1) == 2:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:353: TracerWarning: Conver
+ting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values
+, so this value will be treated as a constant in the future. This means that the trace might not generalize to other in
+puts!
+  elif pos_tensor.size(-1) == 4:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\torch\__init__.py:2253: TracerWarning: Converting a ten
+sor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this 
+value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if not condition:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:197: Tracer
+Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
+f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
+ize to other inputs!
+  if n_ref_levels not in (1, self.n_levels):
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:212: Tracer
+Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
+f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
+ize to other inputs!
+  if n_ref_levels == 1:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:214: Tracer
+Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
+f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
+ize to other inputs!
+  if reference_points.shape[-1] == 2:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:221: Tracer
+Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
+f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
+ize to other inputs!
+  elif reference_points.shape[-1] == 4:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\functions\ms_deform_attn_func.py:78: 
+TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data 
+flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not g
+eneralize to other inputs!
+  value_l_ = value_list[level_index].view(batch_size * n_heads, head_dim, int(height), int(width))
+config3_fdev: pick
+  fdev-A0-001_en: IoU 0.998
+  fdev-A0-002_en: IoU 0.998
+  fdev-A0-003_en: IoU 0.995
+  fdev-A0-004_en: IoU 0.998
+  fdev-A0-005_en: IoU 0.997
+  fdev-A0-006_en: IoU 0.995
+  fdev-A0-007_en: IoU 0.996
+  fdev-A1-001_en: IoU 0.992
+  fdev-A1-002_en: IoU 0.996
+  fdev-A1-003_en: IoU 0.991
+  fdev-A1-004_en: IoU 0.996
+  fdev-A1-005_en: IoU 0.996
+  fdev-A1-006_en: IoU 0.999
+  fdev-A1-007_en: IoU 0.999
+  fdev-A2-001_en: IoU 0.998
+  fdev-A2-002_en: IoU 0.000  NOT faithful
+  fdev-A2-003_en: IoU 1.000
+  fdev-A2-004_en: IoU 0.999
+  fdev-A2-005_en: IoU 0.998
+  fdev-A2-006_en: IoU 0.993
+  fdev-A2-007_en: IoU 0.997
+  fdev-A2-008_en: IoU 0.998
+  fdev-A2-009_en: IoU 0.998
+  fdev-A2-010_en: IoU 0.999
+  fdev-A2-011_en: IoU 0.996
+  fdev-A2-012_en: IoU 0.997
+  fdev-A2-013_en: IoU 0.996
+  fdev-A2-014_en: IoU 0.999
+  fdev-A2-015_en: IoU 0.992
+  fdev-A2-016_en: IoU 0.999
+  fdev-A2-017_en: IoU 0.999
+  fdev-A2-018_en: IoU 0.997
+  fdev-A2-019_en: IoU 0.994
+  fdev-A2-020_en: IoU 0.997
+  fdev-A2-021_en: IoU 0.998
+  fdev-A2-022_en: IoU 0.993
+  fdev-A2-023_en: IoU 0.999
+  fdev-A2-024_en: IoU 0.994
+  fdev-A2-025_en: IoU 0.998
+  fdev-A2-026_en: IoU 0.993
+  fdev-A2-027_en: IoU 0.998
+  fdev-A2-028_en: IoU 0.998
+  fdev-A2-029_en: IoU 0.995
+  fdev-A2-030_en: IoU 0.999
+  fdev-A2-031_en: IoU 0.998
+  fdev-A2-032_en: IoU 0.999
+  fdev-A2-033_en: IoU 0.997
+  fdev-A2-034_en: IoU 0.995
+  fdev-A2-035_en: IoU 0.997
+  fdev-A2-036_en: IoU 0.999
+  fdev-A2-037_en: IoU 0.993
+  fdev-A2-038_en: IoU 0.996
+  fdev-A2-039_en: IoU 0.999
+  fdev-A2-040_en: IoU 0.988
+  fdev-A2-041_en: IoU 0.998
+  fdev-A3-001_en: IoU 0.999
+  fdev-A3-002_en: IoU 0.993
+  fdev-A3-003_en: IoU 0.981
+  fdev-A3-004_en: IoU 0.991
+  fdev-A3-005_en: IoU 0.992
+  fdev-A3-006_en: IoU 0.999
+  fdev-A3-007_en: IoU 0.999
+  fdev-A3-008_en: IoU 0.995
+  fdev-A3-009_en: IoU 0.994
+  fdev-A3-010_en: IoU 0.990
+  fdev-A4a-001_en: IoU 0.999
+  fdev-A4a-002_en: IoU 0.999
+  fdev-A4c-001_en: IoU 0.997
+  fdev-A0-001_ko: IoU 0.999
+  fdev-A0-002_ko: IoU 0.998
+  fdev-A0-003_ko: IoU 0.994
+  fdev-A0-004_ko: IoU 0.997
+  fdev-A0-005_ko: IoU 0.997
+  fdev-A0-006_ko: IoU 0.997
+  fdev-A0-007_ko: IoU 0.996
+  fdev-A1-001_ko: IoU 0.995
+  fdev-A1-002_ko: IoU 0.995
+  fdev-A1-003_ko: IoU 0.996
+  fdev-A1-004_ko: IoU 0.980
+  fdev-A1-005_ko: IoU 0.983
+  fdev-A1-006_ko: IoU 0.998
+  fdev-A1-007_ko: IoU 0.999
+  fdev-A2-001_ko: IoU 0.998
+  fdev-A2-002_ko: IoU 0.000  NOT faithful
+  fdev-A2-003_ko: IoU 0.999
+  fdev-A2-004_ko: IoU 0.998
+  fdev-A2-005_ko: IoU 0.997
+  fdev-A2-006_ko: IoU 0.992
+  fdev-A2-007_ko: IoU 0.998
+  fdev-A2-008_ko: IoU 0.998
+  fdev-A2-009_ko: IoU 0.997
+  fdev-A2-010_ko: IoU 0.999
+  fdev-A2-011_ko: IoU 0.996
+  fdev-A2-012_ko: IoU 0.998
+  fdev-A2-013_ko: IoU 0.996
+  fdev-A2-014_ko: IoU 0.999
+  fdev-A2-015_ko: IoU 0.997
+  fdev-A2-016_ko: IoU 0.999
+  fdev-A2-017_ko: IoU 0.998
+  fdev-A2-018_ko: IoU 0.999
+  fdev-A2-019_ko: IoU 0.993
+  fdev-A2-020_ko: IoU 0.995
+  fdev-A2-021_ko: IoU 0.998
+  fdev-A2-022_ko: IoU 0.993
+  fdev-A2-023_ko: IoU 0.999
+  fdev-A2-024_ko: IoU 0.993
+  fdev-A2-025_ko: IoU 0.998
+  fdev-A2-026_ko: IoU 0.992
+  fdev-A2-027_ko: IoU 0.999
+  fdev-A2-028_ko: IoU 0.999
+  fdev-A2-029_ko: IoU 0.995
+  fdev-A2-030_ko: IoU 0.998
+  fdev-A2-031_ko: IoU 0.999
+  fdev-A2-032_ko: IoU 0.999
+  fdev-A2-033_ko: IoU 0.995
+  fdev-A2-034_ko: IoU 0.995
+  fdev-A2-035_ko: IoU 0.998
+  fdev-A2-036_ko: IoU 0.999
+  fdev-A2-037_ko: IoU 0.997
+  fdev-A2-038_ko: IoU 0.997
+  fdev-A2-039_ko: IoU 0.999
+  fdev-A2-040_ko: IoU 0.988
+  fdev-A2-041_ko: IoU 0.999
+  fdev-A3-001_ko: IoU 0.999
+  fdev-A3-002_ko: IoU 0.999
+  fdev-A3-003_ko: IoU 0.990
+  fdev-A3-004_ko: IoU 0.998
+  fdev-A3-005_ko: IoU 0.998
+  fdev-A3-006_ko: IoU 0.999
+  fdev-A3-007_ko: IoU 0.998
+  fdev-A3-008_ko: IoU 0.994
+  fdev-A3-009_ko: IoU 0.998
+  fdev-A3-010_ko: IoU 0.994
+  fdev-A4a-001_ko: IoU 1.000
+  fdev-A4a-002_ko: IoU 0.999
+  fdev-A4c-001_ko: IoU 0.998
+config3_fdev: 134/136 pick frames faithful (IoU >= 0.9), 29 s
+config3_fdevx: pick
+  fdevx-A2-001_en: IoU 0.995
+  fdevx-A2-002_en: IoU 0.994
+  fdevx-A2-003_en: IoU 0.999
+  fdevx-A2-004_en: IoU 0.998
+  fdevx-A2-005_en: IoU 0.998
+  fdevx-A2-006_en: IoU 0.951
+  fdevx-A2-007_en: IoU 0.991
+  fdevx-A2-008_en: IoU 0.998
+  fdevx-A2-009_en: IoU 0.999
+  fdevx-A2-010_en: IoU 0.997
+  fdevx-A2-011_en: IoU 0.998
+  fdevx-A2-012_en: IoU 0.997
+  fdevx-A2-013_en: IoU 0.992
+  fdevx-A2-014_en: IoU 0.998
+  fdevx-A2-015_en: IoU 0.999
+  fdevx-A2-016_en: IoU 0.998
+  fdevx-A2-017_en: IoU 0.999
+  fdevx-A2-018_en: IoU 0.998
+  fdevx-A2-019_en: IoU 0.998
+  fdevx-A2-020_en: IoU 0.999
+  fdevx-A2-021_en: IoU 0.997
+  fdevx-A2-022_en: IoU 0.998
+  fdevx-A2-023_en: IoU 0.996
+  fdevx-A2-024_en: IoU 0.999
+  fdevx-A2-025_en: IoU 0.997
+  fdevx-A2-026_en: IoU 0.998
+  fdevx-A2-027_en: IoU 0.997
+  fdevx-A2-028_en: IoU 0.996
+  fdevx-A2-029_en: IoU 0.998
+  fdevx-A2-030_en: IoU 0.999
+  fdevx-A2-031_en: IoU 0.999
+  fdevx-A2-032_en: IoU 0.998
+  fdevx-A2-033_en: IoU 0.997
+  fdevx-A2-034_en: IoU 0.994
+  fdevx-A2-035_en: IoU 0.996
+  fdevx-A2-036_en: IoU 0.999
+  fdevx-A2-037_en: IoU 0.999
+  fdevx-A2-038_en: IoU 0.997
+  fdevx-A2-039_en: IoU 0.999
+  fdevx-A2-040_en: IoU 0.999
+  fdevx-A2-041_en: IoU 0.998
+  fdevx-A2-042_en: IoU 0.998
+  fdevx-A2-043_en: IoU 0.999
+  fdevx-A2-044_en: IoU 0.988
+  fdevx-A2-045_en: IoU 0.998
+  fdevx-A2-046_en: IoU 0.999
+  fdevx-A2-047_en: IoU 0.997
+  fdevx-A2-048_en: IoU 0.990
+  fdevx-A2-049_en: IoU 0.999
+  fdevx-A2-050_en: IoU 0.999
+  fdevx-A2-051_en: IoU 0.999
+  fdevx-A2-052_en: IoU 0.988
+  fdevx-A2-053_en: IoU 0.998
+  fdevx-A2-054_en: IoU 0.999
+  fdevx-A2-055_en: IoU 0.994
+  fdevx-A2-056_en: IoU 0.999
+  fdevx-A2-057_en: IoU 0.999
+  fdevx-A2-058_en: IoU 0.998
+  fdevx-A2-059_en: IoU 0.997
+  fdevx-A2-060_en: IoU 0.999
+  fdevx-A2-001_ko: IoU 0.997
+  fdevx-A2-002_ko: IoU 0.999
+  fdevx-A2-003_ko: IoU 0.999
+  fdevx-A2-004_ko: IoU 0.998
+  fdevx-A2-005_ko: IoU 0.999
+  fdevx-A2-006_ko: IoU 0.901
+  fdevx-A2-007_ko: IoU 0.997
+  fdevx-A2-008_ko: IoU 0.998
+  fdevx-A2-009_ko: IoU 0.998
+  fdevx-A2-010_ko: IoU 0.996
+  fdevx-A2-011_ko: IoU 0.986
+  fdevx-A2-012_ko: IoU 0.996
+  fdevx-A2-013_ko: IoU 0.992
+  fdevx-A2-014_ko: IoU 0.999
+  fdevx-A2-015_ko: IoU 0.998
+  fdevx-A2-016_ko: IoU 0.999
+  fdevx-A2-017_ko: IoU 0.999
+  fdevx-A2-018_ko: IoU 0.999
+  fdevx-A2-019_ko: IoU 0.998
+  fdevx-A2-020_ko: IoU 0.999
+  fdevx-A2-021_ko: IoU 0.997
+  fdevx-A2-022_ko: IoU 0.998
+  fdevx-A2-023_ko: IoU 0.998
+  fdevx-A2-024_ko: IoU 0.996
+  fdevx-A2-025_ko: IoU 0.998
+  fdevx-A2-026_ko: IoU 0.999
+  fdevx-A2-027_ko: IoU 0.999
+  fdevx-A2-028_ko: IoU 0.996
+  fdevx-A2-029_ko: IoU 0.999
+  fdevx-A2-030_ko: IoU 0.999
+  fdevx-A2-031_ko: IoU 0.996
+  fdevx-A2-032_ko: IoU 0.999
+  fdevx-A2-033_ko: IoU 0.998
+  fdevx-A2-034_ko: IoU 0.992
+  fdevx-A2-035_ko: IoU 0.999
+  fdevx-A2-036_ko: IoU 0.999
+  fdevx-A2-037_ko: IoU 0.999
+  fdevx-A2-038_ko: IoU 0.997
+  fdevx-A2-039_ko: IoU 0.998
+  fdevx-A2-040_ko: IoU 0.998
+  fdevx-A2-041_ko: IoU 0.999
+  fdevx-A2-042_ko: IoU 0.999
+  fdevx-A2-043_ko: IoU 0.999
+  fdevx-A2-044_ko: IoU 0.988
+  fdevx-A2-045_ko: IoU 0.999
+  fdevx-A2-046_ko: IoU 0.999
+  fdevx-A2-047_ko: IoU 0.997
+  fdevx-A2-048_ko: IoU 0.991
+  fdevx-A2-049_ko: IoU 1.000
+  fdevx-A2-050_ko: IoU 0.997
+  fdevx-A2-051_ko: IoU 0.995
+  fdevx-A2-052_ko: IoU 0.989
+  fdevx-A2-053_ko: IoU 0.998
+  fdevx-A2-054_ko: IoU 0.994
+  fdevx-A2-055_ko: IoU 0.992
+  fdevx-A2-056_ko: IoU 0.999
+  fdevx-A2-057_ko: IoU 0.999
+  fdevx-A2-058_ko: IoU 0.999
+  fdevx-A2-059_ko: IoU 0.996
+  fdevx-A2-060_ko: IoU 1.000
+config3_fdevx: 120/120 pick frames faithful (IoU >= 0.9), 28 s
+config3_a2_tight_rate: pick
+  gen-A2-01_en: IoU 0.996
+  gen-A2-02_en: IoU 0.994
+  gen-A2-03_en: IoU 0.999
+  gen-A2-04_en: IoU 0.997
+  gen-A2-05_en: IoU 0.994
+  gen-A2-06_en: IoU 0.984
+  gen-A2-08_en: IoU 0.998
+  gen-A2-09_en: IoU 0.996
+  gen-A2-10_en: IoU 0.997
+  gen-A2-11_en: IoU 0.999
+  gen-A2-12_en: IoU 0.996
+  gen-A2-13_en: IoU 0.997
+  gen-A2-14_en: IoU 0.998
+  gen-A2-16_en: IoU 0.998
+  gen-A2-17_en: IoU 0.999
+  gen-A2-18_en: IoU 1.000
+  gen-A2-19_en: IoU 0.998
+  gen-A2-20_en: IoU 0.989
+  gen-A2-21_en: IoU 0.000  NOT faithful
+  gen-A2-22_en: IoU 0.998
+  gen-A2-01_ko: IoU 0.999
+  gen-A2-02_ko: IoU 0.998
+  gen-A2-03_ko: IoU 0.999
+  gen-A2-04_ko: IoU 0.998
+  gen-A2-05_ko: IoU 0.990
+  gen-A2-06_ko: IoU 0.984
+  gen-A2-08_ko: IoU 0.997
+  gen-A2-09_ko: IoU 0.998
+  gen-A2-10_ko: IoU 0.997
+  gen-A2-11_ko: IoU 1.000
+  gen-A2-12_ko: IoU 0.995
+  gen-A2-13_ko: IoU 0.999
+  gen-A2-14_ko: IoU 0.997
+  gen-A2-16_ko: IoU 0.998
+  gen-A2-17_ko: IoU 0.999
+  gen-A2-18_ko: IoU 1.000
+  gen-A2-19_ko: IoU 0.998
+  gen-A2-20_ko: IoU 0.987
+  gen-A2-21_ko: IoU 0.000  NOT faithful
+  gen-A2-22_ko: IoU 0.997
+config3_a2_tight_rate: 38/40 pick frames faithful (IoU >= 0.9), 9 s
+config3_tight_queue: pick
+  gen-A2-01_en: IoU 0.990
+  gen-A2-02_en: IoU 0.997
+  gen-A2-03_en: IoU 0.999
+  gen-A2-05_en: IoU 0.996
+  gen-A2-07_en: IoU 0.998
+  gen-A2-09_en: IoU 0.949
+  gen-A2-10_en: IoU 0.997
+  gen-A2-01_ko: IoU 0.992
+  gen-A2-02_ko: IoU 0.999
+  gen-A2-03_ko: IoU 0.997
+  gen-A2-05_ko: IoU 0.997
+  gen-A2-07_ko: IoU 0.997
+  gen-A2-09_ko: IoU 0.969
+  gen-A2-10_ko: IoU 0.999
+config3_tight_queue: 14/14 pick frames faithful (IoU >= 0.9), 3 s
+config3_final_confirm_rates_nvidia: pick
+  gen-A1-01_en: IoU 0.999
+  gen-A1-02_en: IoU 0.999
+  gen-A1-04_en: IoU 0.998
+  gen-A1-06_en: IoU 0.999
+  gen-A1-07_en: IoU 0.999
+  gen-A1-08_en: IoU 0.996
+  gen-A1-09_en: IoU 0.993
+  gen-A1-10_en: IoU 0.998
+  gen-A2-01_en: IoU 0.999
+  gen-A2-02_en: IoU 0.994
+  gen-A2-03_en: IoU 0.998
+  gen-A2-04_en: IoU 0.999
+  gen-A2-05_en: IoU 0.997
+  gen-A2-06_en: IoU 0.995
+  gen-A2-07_en: IoU 0.999
+  gen-A2-08_en: IoU 0.998
+  gen-A2-10_en: IoU 0.998
+  gen-A3-01_en: IoU 0.998
+  gen-A3-03_en: IoU 0.999
+  gen-A3-04_en: IoU 0.999
+  gen-A3-05_en: IoU 0.999
+  gen-A3-06_en: IoU 0.989
+  gen-A3-07_en: IoU 0.997
+  gen-A3-09_en: IoU 0.989
+  gen-A3-10_en: IoU 0.995
+  gen-A1-01_ko: IoU 0.999
+  gen-A1-02_ko: IoU 0.999
+  gen-A1-04_ko: IoU 0.997
+  gen-A1-06_ko: IoU 0.999
+  gen-A1-07_ko: IoU 0.999
+  gen-A1-08_ko: IoU 0.997
+  gen-A1-09_ko: IoU 0.998
+  gen-A1-10_ko: IoU 0.996
+  gen-A2-01_ko: IoU 0.999
+  gen-A2-02_ko: IoU 0.995
+  gen-A2-03_ko: IoU 0.999
+  gen-A2-04_ko: IoU 0.998
+  gen-A2-05_ko: IoU 0.998
+  gen-A2-06_ko: IoU 0.994
+  gen-A2-07_ko: IoU 0.999
+  gen-A2-08_ko: IoU 0.999
+  gen-A2-10_ko: IoU 0.998
+  gen-A3-01_ko: IoU 0.999
+  gen-A3-03_ko: IoU 0.994
+  gen-A3-04_ko: IoU 0.998
+  gen-A3-05_ko: IoU 0.999
+  gen-A3-06_ko: IoU 0.988
+  gen-A3-07_ko: IoU 0.998
+  gen-A3-09_ko: IoU 0.989
+  gen-A3-10_ko: IoU 0.992
+config3_final_confirm_rates_nvidia: 50/50 pick frames faithful (IoU >= 0.9), 11 s
+config3_step4_label_check: pick
+  gen-A1-02_en: IoU 0.999
+  gen-A1-06_en: IoU 0.999
+  gen-A2-02_en: IoU 0.996
+  gen-A2-03_en: IoU 0.998
+  gen-A3-01_en: IoU 0.997
+  gen-A1-02_ko: IoU 0.999
+  gen-A1-06_ko: IoU 0.999
+  gen-A2-02_ko: IoU 0.994
+  gen-A2-03_ko: IoU 0.999
+  gen-A3-01_ko: IoU 0.995
+config3_step4_label_check: 10/10 pick frames faithful (IoU >= 0.9), 2 s
+config3_cut_behind: pick
+  gen-A1-01_en: IoU 0.997
+  gen-A1-02_en: IoU 0.998
+  gen-A1-03_en: IoU 0.991
+  gen-A1-05_en: IoU 0.998
+  gen-A1-06_en: IoU 0.998
+  gen-A1-07_en: IoU 0.999
+  gen-A1-10_en: IoU 0.994
+  gen-A1-01_ko: IoU 0.999
+  gen-A1-02_ko: IoU 0.997
+  gen-A1-03_ko: IoU 0.990
+  gen-A1-05_ko: IoU 0.998
+  gen-A1-06_ko: IoU 0.997
+  gen-A1-07_ko: IoU 0.999
+  gen-A1-10_ko: IoU 0.992
+config3_cut_behind: 14/14 pick frames faithful (IoU >= 0.9), 3 s
+config3_a4_dev2_guard-on_rfdetr-small_qlora1: pick
+  dev-A4a-01_en: IoU 0.993
+  dev-A4a-02_en: IoU 0.997
+  dev-A4a-03_en: IoU 0.999
+  dev-A4a-04_en: IoU 0.993
+  dev-A4a-05_en: IoU 0.991
+  dev-A4a-06_en: IoU 0.972
+  dev-A4a-07_en: IoU 0.999
+  dev-A4a-08_en: IoU 0.999
+  dev-A4a-10_en: IoU 0.999
+  dev-A4b-02_en: IoU 0.999
+  dev-A4b-03_en: IoU 0.997
+  dev-A4b-05_en: IoU 0.998
+  dev-A4b-06_en: IoU 0.998
+  dev-A4b-07_en: IoU 0.999
+  dev-A4b-08_en: IoU 0.991
+  dev-A4b-09_en: IoU 0.992
+  dev-A4c-02_en: IoU 0.999
+  dev-A4c-03_en: IoU 0.998
+  dev-A4c-04_en: IoU 0.962
+  dev-A4c-05_en: IoU 1.000
+  dev-A4c-06_en: IoU 0.993
+  dev-A4c-07_en: IoU 0.981
+  dev-A4c-08_en: IoU 0.995
+  dev-A4c-09_en: IoU 0.996
+  dev-A4a-01_ko: IoU 0.994
+  dev-A4a-02_ko: IoU 0.997
+  dev-A4a-03_ko: IoU 1.000
+  dev-A4a-04_ko: IoU 0.999
+  dev-A4a-05_ko: IoU 0.997
+  dev-A4a-06_ko: IoU 0.952
+  dev-A4a-07_ko: IoU 0.999
+  dev-A4a-08_ko: IoU 0.999
+  dev-A4a-10_ko: IoU 0.991
+  dev-A4b-02_ko: IoU 0.999
+  dev-A4b-03_ko: IoU 0.998
+  dev-A4b-05_ko: IoU 0.999
+  dev-A4b-06_ko: IoU 0.998
+  dev-A4b-07_ko: IoU 0.999
+  dev-A4b-08_ko: IoU 0.987
+  dev-A4b-09_ko: IoU 0.989
+  dev-A4c-02_ko: IoU 0.999
+  dev-A4c-03_ko: IoU 0.999
+  dev-A4c-04_ko: IoU 0.975
+  dev-A4c-05_ko: IoU 0.999
+  dev-A4c-06_ko: IoU 0.993
+  dev-A4c-07_ko: IoU 0.988
+  dev-A4c-08_ko: IoU 0.995
+  dev-A4c-09_ko: IoU 0.999
+config3_a4_dev2_guard-on_rfdetr-small_qlora1: 48/48 pick frames faithful (IoU >= 0.9), 11 s
+config3_faux: pick
+  faux-A4b-001_en: IoU 0.998
+  faux-A4b-002_en: IoU 0.994
+  faux-A4b-003_en: IoU 0.983
+  faux-A4b-004_en: IoU 0.987
+  faux-A4b-005_en: IoU 0.999
+  faux-A4b-006_en: IoU 0.998
+  faux-A4b-007_en: IoU 0.999
+  faux-A4b-008_en: IoU 0.995
+  faux-A4b-009_en: IoU 0.998
+  faux-A4b-010_en: IoU 0.996
+  faux-A4b-001_ko: IoU 0.999
+  faux-A4b-002_ko: IoU 0.992
+  faux-A4b-003_ko: IoU 0.986
+  faux-A4b-004_ko: IoU 0.999
+  faux-A4b-005_ko: IoU 0.999
+  faux-A4b-006_ko: IoU 0.999
+  faux-A4b-007_ko: IoU 0.999
+  faux-A4b-008_ko: IoU 0.998
+  faux-A4b-009_ko: IoU 0.999
+  faux-A4b-010_ko: IoU 0.998
+config3_faux: 20/20 pick frames faithful (IoU >= 0.9), 5 s
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town10HD_Opt.bin 
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town05_Opt.bin 
+INFO:  Found the required file in cache!  Carla/Maps/TM/Town05_Opt.bin 

@@ -1,0 +1,109 @@
+diff --git a/car_follow/scripts/demo1_eval.py b/car_follow/scripts/demo1_eval.py
+index db07e17..294f758 100644
+--- a/car_follow/scripts/demo1_eval.py
++++ b/car_follow/scripts/demo1_eval.py
+@@ -45,8 +45,10 @@ import numpy as np
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ from scripts.demo1_follow import DT, HZ, OUT as FOLLOW_OUT, XODR, select, target_track  # noqa: E402
+-from src.car_follow import (clearance, detector, drone, estimate, failure_trials, first_pick,  # noqa: E402
+-                            flight_log, follow, pick_view, replay, scorer, screen, sim, tracker, trials, vlm)
++from src.car_follow import (clearance, colour_check, detector, drone, estimate, failure_trials,  # noqa: E402
++                            first_pick, flight_log, follow, pick_view, replay, scorer, screen, sim, tracker, trials,
++                            vlm)
++from src.car_follow import shadow as shadow_mod  # noqa: E402
+ 
+ OUT = ROOT / "outputs" / "demo1_eval"
+ FAILURE_OUT = ROOT / "outputs" / "failure_trials"
+@@ -55,10 +57,11 @@ WARMUP_TICKS = 2   # camera warm-up before each trial (see fly_trial)
+ 
+ 
+ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, video=None, measure=False,
+-              det=None, probe=None, request=None):
++              det=None, probe=None, request=None, shadow=None):
+     """`det`: the config 2 and 3 detector (detector.make). `request`: config 3's first pick (first_pick.Request).
+     `probe(k, bgr, ids_img, replay, rec, state)`: called every tick with the drone's RGB frame
+-    (scripts/demo1_detector_check.py)."""
++    (scripts/demo1_detector_check.py). `shadow`: stage 4's monitor, record only (src/car_follow/shadow.py); it reads
++    the tick's fields and frame and changes nothing."""
+     """One trial on replayed traffic. Returns the per-tick evidence, the drone log and the wall time."""
+     ticks = len(rec["pos"])
+     cam = trials.CAMERA
+@@ -169,6 +172,8 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
+                     if chosen is not None:
+                         lock_tick = k + int(round(request.delay_s / DT))
+                         owner_i, _ = scorer.box_owner(ids_img, chosen.box, rp.ids)   # scoring only from here on
++                        if shadow is not None:
++                            shadow.pick(k, np.ascontiguousarray(bgr[:, :, ::-1]), request.record)
+                         request.record.update(
+                             tick=k, lock_tick=None, right=bool(owner_i == 0),
+                             picked_kind=str(rec["kind"][owner_i]) if owner_i >= 0 else "none",
+@@ -193,6 +198,8 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
+                     target_track_id, follow_filter = pending.id, pending.filter
+                     request.record["lock_tick"] = k
+                     pending = None
++                    if shadow is not None:
++                        shadow.lock(k)
+                 live = mot.get(target_track_id) if target_track_id is not None else None
+                 # Once the tracker drops the target's track (hidden longer than its buffer), its last estimate stays
+                 # frozen and the drone holds behind it: re-acquiring is outside demo 1 (docs/demo1.md 4.5).
+@@ -245,6 +252,8 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
+                              ("acceleration", state.acceleration), ("goal", goal), ("command", cmd.velocity)):
+                 log[key][k] = val
+             log["yaw"][k], log["pitch"][k] = state.yaw, state.pitch
++            if shadow is not None:
++                shadow.step(k, shadow_mod.row_at(k, ev, flog, log), np.ascontiguousarray(bgr[:, :, ::-1]))
+             if writer is not None:
+                 cars = [(rec["pos"][k, i], rec["rot"][k, i], rec["box_center"][i], rec["box_extent"][i],
+                          str(rec["kind"][i])) for i in range(len(rp.ids))]
+@@ -288,6 +297,8 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
+         world.tick()
+     log["t"] = np.arange(ticks) * DT
+     ev.update(flog.arrays())
++    if shadow is not None:
++        ev.update(shadow.arrays())
+     return ev, log, wall
+ 
+ 
+@@ -444,6 +455,8 @@ def main():
+                         "--split and --run")
+     p.add_argument("--events", default="happened", choices=("happened", "all"),
+                    help="with --failure-run: only the trials whose event happened (default), or all")
++    p.add_argument("--shadow", default=None, nargs="?", const="outputs/failure_map/monitor_rule.json",
++                   help="config 3: run the frozen stage 4 monitor in flight, record only (docs/monitor_plan.md 4.6)")
+     p.add_argument("--no-start", action="store_true")
+     args = p.parse_args()
+     args.detector = args.detector or ("rfdetr-small" if args.config == 3 else "gt")
+@@ -484,6 +497,11 @@ def main():
+         if args.config == 3:
+             det = detector.make(args.detector)
+             picker = vlm.make(args.vlm, adapter=adapter)
++        shadow_rule = shadow_app = None
++        if args.shadow:
++            from src.car_follow.appearance import Appearance
++            shadow_rule = json.loads((ROOT / args.shadow).read_text(encoding="utf-8"))
++            shadow_app = Appearance()
+         for trial in chosen if chosen is not None else select(args.split, args.ids, args.open_sealed):
+             rec = dict(np.load(traffic / f"{trial['id']}.npz"))
+             for lang in langs:
+@@ -493,8 +511,10 @@ def main():
+                 request = None if lang is None else first_pick.Request(
+                     picker, trial["sentence"][lang], first_pick.seed_for(trial["id"], lang), threshold,
+                     prompt=args.prompt)
++                shadow = None if shadow_rule is None else shadow_mod.Shadow(
++                    shadow_rule, len(rec["pos"]), colour_check.sentence_family(trial["sentence"]["en"]), shadow_app)
+                 ev, log, wall = fly_trial(client, world, trial, rec, args.config, args.guard, raster, video,
+-                                          args.measure, det, request=request)
++                                          args.measure, det, request=request, shadow=shadow)
+                 row = flight_row(rec, ev, log, wall, args.config, args.guard, request)
+                 np.savez_compressed(out / f"{stem}.npz", **ev, **{f"log_{k}": v for k, v in log.items()})
+                 rows[lang][trial["id"]] = row
+@@ -525,6 +545,8 @@ def main():
+         print(json.dumps(summary, indent=1))
+     if args.failure_run is not None:
+         result["failure_run"] = args.failure_run
++    if args.shadow:
++        result["shadow_rule"] = args.shadow
+     (OUT / f"{name}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+     print(f"wrote {(OUT / f'{name}.json').relative_to(ROOT)}, elapsed {time.monotonic() - t0:.0f} s")
+ 

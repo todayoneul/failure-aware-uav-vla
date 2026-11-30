@@ -190,5 +190,27 @@ class SignalTests(unittest.TestCase):
         self.assertTrue(np.isnan(signals.pick_signals(None)["vlm_low_conf"]))
 
 
+class StreamTests(unittest.TestCase):
+    """The tick-by-tick computation (src/car_follow/signals_stream.py) equals the whole-record one."""
+
+    def check(self, ev, lock):
+        from src.car_follow import signals_stream
+        full = signals.flight_signals(ev, lock)
+        st = signals_stream.Stream(N)
+        for k, row in signals_stream.stream_rows(ev):
+            if lock is not None and k == lock:
+                st.set_lock(k)
+            st.step(k, row)
+        for name in signals.SIGNALS:
+            self.assertTrue(same(st.out[name], full[name]), name)
+
+    def test_equal_on_every_flight_kind(self):
+        for kw in ({}, {"gap": range(60, 80)}, {"dropped_at": 120}, {"jump_at": 90, "wide_at": 100},
+                   {"boxes_away_at": range(70, 75)}):
+            self.check(flight(**kw), LOCK)
+
+    def test_nothing_before_the_lock(self):
+        self.check(flight(), None)
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,11 @@
+﻿check (196 flights, 196 with layer 1 features): FA {'k': 11, 'n': 196, 'rate': 0.0561, 'ci95': [0.0283, 0.0982]} at the frozen dev tau 0.9998; silent 5/10, loss 20/20, first_pick 2/4
+   silent: within 5 s 5, declared {'loss': 4, 'silent': 1}, type accuracy 0.2
+   loss: within 5 s 20, declared {'loss': 3, 'silent': 17}, type accuracy 0.15
+   first_pick: within 5 s 2, declared {'first_pick': 2}, type accuracy 1.0, pick check 2
+   config3_a2_tight_rate: FA 3/40
+   config3_tight_queue: FA 3/14
+   config3_final_confirm_rates_nvidia: FA 0/50
+   config3_step4_label_check: FA 0/10
+   config3_cut_behind: FA 0/14
+   config3_a4_dev2_guard-on_rfdetr-small_qlora1: FA 4/48
+   config3_faux: FA 1/20

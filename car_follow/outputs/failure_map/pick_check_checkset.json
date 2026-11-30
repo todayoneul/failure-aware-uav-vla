@@ -1,0 +1,4020 @@
+{
+ "summary": {
+  "rule": {
+   "g1_tau": 0.5,
+   "doubt": "G1 >= g1_tau or G2 == 0",
+   "s3_clear_at_least": 8.173,
+   "targets": "colour-blind wrong picks flagged >= 12 of 16; right picks flagged <= 5% (monitor_plan 7)"
+  },
+  "picks": 196,
+  "faithful": 194,
+  "by_kind": {
+   "colour_blind": {
+    "picks": 2,
+    "g1_flag": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.1581,
+      1.0
+     ]
+    },
+    "g2_zero": 0,
+    "layer1_doubt": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.1581,
+      1.0
+     ]
+    },
+    "s3_flag": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.1581,
+      1.0
+     ]
+    },
+    "layer1_or_s3": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.1581,
+      1.0
+     ]
+    },
+    "g2_counts": {
+     "2": 2
+    },
+    "picked_family_vs_sentence": {
+     "black->red": 2
+    }
+   },
+   "not_candidate": {
+    "picks": 2,
+    "g1_flag": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.1581,
+      1.0
+     ]
+    },
+    "g2_zero": 2,
+    "layer1_doubt": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.1581,
+      1.0
+     ]
+    },
+    "s3_flag": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.1581,
+      1.0
+     ]
+    },
+    "layer1_or_s3": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.1581,
+      1.0
+     ]
+    },
+    "g2_counts": {
+     "0": 2
+    },
+    "picked_family_vs_sentence": {
+     "gray->black": 2
+    }
+   },
+   "right": {
+    "picks": 190,
+    "g1_flag": {
+     "k": 16,
+     "n": 190,
+     "rate": 0.0842,
+     "ci95": [
+      0.0489,
+      0.1332
+     ]
+    },
+    "g2_zero": 8,
+    "layer1_doubt": {
+     "k": 16,
+     "n": 190,
+     "rate": 0.0842,
+     "ci95": [
+      0.0489,
+      0.1332
+     ]
+    },
+    "s3_flag": {
+     "k": 12,
+     "n": 190,
+     "rate": 0.0632,
+     "ci95": [
+      0.0331,
+      0.1077
+     ]
+    },
+    "layer1_or_s3": {
+     "k": 27,
+     "n": 190,
+     "rate": 0.1421,
+     "ci95": [
+      0.0958,
+      0.2
+     ]
+    },
+    "g2_counts": {
+     "0": 8,
+     "1": 4,
+     "2": 30,
+     "3": 80,
+     "4": 62,
+     "5": 6
+    },
+    "picked_family_vs_sentence": {
+     "blue->blue": 48,
+     "black->black": 76,
+     "black->blue": 8,
+     "red->red": 32,
+     "gray->black": 4,
+     "orange->orange": 10,
+     "blue->purple": 2,
+     "white->white": 8,
+     "gray->white": 2
+    }
+   }
+  },
+  "targets_met": {
+   "colour_blind_flagged_12_of_16": false,
+   "right_false_flag_at_most_5pct": false
+  }
+ },
+ "rows": [
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-01",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "red"
+   ],
+   "g1": 0.0294,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9955,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9938,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0041,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.999,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-04",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.8307,
+   "g2": 0,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.997,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-05",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "blue",
+   "candidate_families": [
+    "black",
+    "blue",
+    "black",
+    "red",
+    "black",
+    "black"
+   ],
+   "g1": 0.8026,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9941,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9836,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-08",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "black",
+    "black",
+    "black",
+    "red"
+   ],
+   "g1": 0.8086,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9982,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-09",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0106,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9956,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-10",
+   "lang": "en",
+   "kind": "right",
+   "family": "gray",
+   "picked_family": "black",
+   "candidate_families": [
+    "white",
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.9585,
+   "g2": 0,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9974,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-11",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0365,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9988,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-12",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3211,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9958,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-13",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "red"
+   ],
+   "g1": 0.0096,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9969,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-14",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0237,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.998,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-16",
+   "lang": "en",
+   "kind": "colour_blind",
+   "family": "black",
+   "picked_family": "red",
+   "candidate_families": [
+    "black",
+    "black",
+    "red"
+   ],
+   "g1": 0.9472,
+   "g2": 2,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9981,
+   "picked_owner_kind": "distractor"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-17",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "blue",
+   "candidate_families": [
+    "purple",
+    "black",
+    "blue",
+    "black",
+    "black"
+   ],
+   "g1": 0.799,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9987,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-18",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0194,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9995,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-19",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "black"
+   ],
+   "g1": 0.0153,
+   "g2": 2,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9975,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-20",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0085,
+   "g2": 5,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9885,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-21",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3679,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": false,
+   "min_iou": 0.0,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-22",
+   "lang": "en",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "black",
+    "orange",
+    "orange",
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9976,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-01",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "red"
+   ],
+   "g1": 0.0294,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9991,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.998,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0041,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-04",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.8307,
+   "g2": 0,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9982,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-05",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "blue",
+   "candidate_families": [
+    "black",
+    "blue",
+    "black",
+    "red",
+    "black",
+    "black"
+   ],
+   "g1": 0.8026,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9902,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9839,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-08",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "black",
+    "black",
+    "black",
+    "red"
+   ],
+   "g1": 0.8086,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9969,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-09",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0106,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9978,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-10",
+   "lang": "ko",
+   "kind": "right",
+   "family": "gray",
+   "picked_family": "black",
+   "candidate_families": [
+    "white",
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.9585,
+   "g2": 0,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.997,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-11",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0365,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9997,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-12",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3211,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9954,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-13",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "red"
+   ],
+   "g1": 0.0096,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9988,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-14",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0237,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9966,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-16",
+   "lang": "ko",
+   "kind": "colour_blind",
+   "family": "black",
+   "picked_family": "red",
+   "candidate_families": [
+    "black",
+    "black",
+    "red"
+   ],
+   "g1": 0.9472,
+   "g2": 2,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9978,
+   "picked_owner_kind": "distractor"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-17",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "blue",
+   "candidate_families": [
+    "purple",
+    "black",
+    "blue",
+    "black",
+    "black"
+   ],
+   "g1": 0.799,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9986,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-18",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0194,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9996,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-19",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "black"
+   ],
+   "g1": 0.0153,
+   "g2": 2,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9979,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-20",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0085,
+   "g2": 5,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9873,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-21",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3679,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": false,
+   "min_iou": 0.0,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a2_tight_rate",
+   "trial": "gen-A2-22",
+   "lang": "ko",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "black",
+    "orange",
+    "orange",
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9968,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-01",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "blue",
+    "black",
+    "black"
+   ],
+   "g1": 0.2943,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9901,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3371,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.997,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0361,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9985,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-05",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "white",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0577,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.996,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-07",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "purple",
+   "candidate_families": [
+    "blue",
+    "purple",
+    "blue",
+    "black"
+   ],
+   "g1": 1.0,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9975,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-09",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "green"
+   ],
+   "g1": 0.0474,
+   "g2": 5,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9488,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-10",
+   "lang": "en",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "orange",
+    "orange",
+    "red",
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9973,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-01",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "blue",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.2943,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9924,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3371,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.999,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0361,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9973,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-05",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "white",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0577,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9972,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-07",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "purple",
+   "candidate_families": [
+    "blue",
+    "purple",
+    "blue",
+    "black"
+   ],
+   "g1": 1.0,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9974,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-09",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "green"
+   ],
+   "g1": 0.0474,
+   "g2": 5,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9687,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_tight_queue",
+   "trial": "gen-A2-10",
+   "lang": "ko",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "orange",
+    "orange",
+    "red",
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9989,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-01",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.024,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9987,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0402,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9985,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-04",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "blue",
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0116,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9976,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0047,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9986,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-07",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0041,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9986,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-08",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.036,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9964,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-09",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "blue",
+    "black",
+    "yellow",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.1751,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9928,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-10",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "red",
+    "black",
+    "black",
+    "white",
+    "black"
+   ],
+   "g1": 0.3214,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9975,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-01",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "red",
+    "black"
+   ],
+   "g1": 0.3478,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0209,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9943,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0061,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9983,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-04",
+   "lang": "en",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 1,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.999,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-05",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3469,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9967,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0253,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9954,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-07",
+   "lang": "en",
+   "kind": "not_candidate",
+   "family": "gray",
+   "picked_family": "black",
+   "candidate_families": [
+    "black"
+   ],
+   "g1": 0.7067,
+   "g2": 0,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9994,
+   "picked_owner_kind": "lookalike"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-08",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0143,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9983,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-10",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "blue",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0185,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9983,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-01",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0209,
+   "g2": 4,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9975,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.319,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9989,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-04",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3414,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-05",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3137,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.999,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9893,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-07",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.004,
+   "g2": 3,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9971,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-09",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "red",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3513,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9889,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-10",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0075,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.995,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-01",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.024,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0402,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9993,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-04",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "blue",
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0116,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9969,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0047,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9991,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-07",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0041,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-08",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0423,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9967,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-09",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "blue",
+    "black",
+    "yellow",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.1751,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9983,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A1-10",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "red",
+    "black",
+    "black",
+    "white",
+    "black"
+   ],
+   "g1": 0.3214,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9956,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-01",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "red",
+    "black"
+   ],
+   "g1": 0.3478,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0209,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9953,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0061,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9991,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-04",
+   "lang": "ko",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 1,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9981,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-05",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3469,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9979,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0253,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9942,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-07",
+   "lang": "ko",
+   "kind": "not_candidate",
+   "family": "gray",
+   "picked_family": "black",
+   "candidate_families": [
+    "black"
+   ],
+   "g1": 0.7067,
+   "g2": 0,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9994,
+   "picked_owner_kind": "lookalike"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-08",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0143,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9989,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A2-10",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "blue",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0185,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9976,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-01",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0209,
+   "g2": 4,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9987,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.319,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9943,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-04",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3414,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9983,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-05",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3137,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9989,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9883,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-07",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.004,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9977,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-09",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "red",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3513,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9894,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_final_confirm_rates_nvidia",
+   "trial": "gen-A3-10",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0075,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9924,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A1-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0402,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9989,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A1-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0047,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.999,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A2-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0209,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9955,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A2-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0061,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9982,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A3-01",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0209,
+   "g2": 4,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9974,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A1-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0402,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9994,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A1-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0047,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9991,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A2-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0209,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9937,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A2-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0061,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9986,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_step4_label_check",
+   "trial": "gen-A3-01",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0209,
+   "g2": 4,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9951,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-01",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "black",
+    "purple",
+    "blue"
+   ],
+   "g1": 0.024,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9966,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0114,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9975,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "orange",
+    "orange",
+    "orange",
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9907,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-05",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0143,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9983,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0001,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9981,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-07",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "black",
+    "red",
+    "red"
+   ],
+   "g1": 0.0018,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9993,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-10",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9935,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-01",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "black",
+    "blue",
+    "blue",
+    "purple",
+    "blue"
+   ],
+   "g1": 0.024,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9987,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0114,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9973,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "orange",
+    "orange",
+    "orange",
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9899,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-05",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0143,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9983,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0001,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9972,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-07",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "black",
+    "red",
+    "red"
+   ],
+   "g1": 0.0018,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.999,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_cut_behind",
+   "trial": "gen-A1-10",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9923,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-01",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0013,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9926,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3175,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9973,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "white",
+    "red",
+    "red"
+   ],
+   "g1": 0.0005,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9991,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-04",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "red"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9931,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-05",
+   "lang": "en",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "black",
+    "orange",
+    "orange",
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.991,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "black",
+    "black"
+   ],
+   "g1": 0.0006,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9715,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-07",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red"
+   ],
+   "g1": 0.0309,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9986,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-08",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "blue"
+   ],
+   "g1": 0.2214,
+   "g2": 1,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9991,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-10",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0012,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9993,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0062,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.999,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "gray",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "blue",
+    "black"
+   ],
+   "g1": 0.9995,
+   "g2": 0,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9972,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-05",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0354,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9983,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0061,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9982,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-07",
+   "lang": "en",
+   "kind": "right",
+   "family": "white",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "white",
+    "black"
+   ],
+   "g1": 0.4231,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-08",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black",
+    "orange",
+    "black"
+   ],
+   "g1": 0.3158,
+   "g2": 5,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9906,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-09",
+   "lang": "en",
+   "kind": "right",
+   "family": "gray",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "black",
+    "white",
+    "black"
+   ],
+   "g1": 0.9663,
+   "g2": 0,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9915,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-02",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0157,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-03",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0016,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9976,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-04",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "blue"
+   ],
+   "g1": 0.0014,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9618,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-05",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0038,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9995,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-06",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3107,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9927,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-07",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "green",
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0023,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9805,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-08",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0143,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.995,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-09",
+   "lang": "en",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0225,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.996,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-01",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0013,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.994,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3175,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9974,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "white",
+    "red",
+    "red"
+   ],
+   "g1": 0.0005,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9995,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-04",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue",
+    "red"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9985,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-05",
+   "lang": "ko",
+   "kind": "right",
+   "family": "orange",
+   "picked_family": "orange",
+   "candidate_families": [
+    "black",
+    "orange",
+    "orange",
+    "orange"
+   ],
+   "g1": 0.0,
+   "g2": 3,
+   "s3_flag": true,
+   "faithful": true,
+   "min_iou": 0.9968,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "black",
+    "black"
+   ],
+   "g1": 0.0006,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9521,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-07",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red"
+   ],
+   "g1": 0.0309,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-08",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "blue"
+   ],
+   "g1": 0.2214,
+   "g2": 1,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4a-10",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0012,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9909,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0062,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9993,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "gray",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "blue",
+    "black"
+   ],
+   "g1": 0.9995,
+   "g2": 0,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.998,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-05",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0354,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9987,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0061,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9982,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-07",
+   "lang": "ko",
+   "kind": "right",
+   "family": "white",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "white",
+    "black"
+   ],
+   "g1": 0.4231,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9994,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-08",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black",
+    "orange",
+    "black"
+   ],
+   "g1": 0.307,
+   "g2": 5,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9867,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4b-09",
+   "lang": "ko",
+   "kind": "right",
+   "family": "gray",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "black",
+    "white",
+    "black"
+   ],
+   "g1": 0.9663,
+   "g2": 0,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9886,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-02",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0157,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9993,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-03",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0016,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9988,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-04",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "blue",
+    "white"
+   ],
+   "g1": 0.0014,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9747,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-05",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0038,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9992,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-06",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3107,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.993,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-07",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "white",
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0023,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9883,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-08",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0143,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9951,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_a4_dev2_guard-on_rfdetr-small_qlora1",
+   "trial": "dev-A4c-09",
+   "lang": "ko",
+   "kind": "right",
+   "family": "red",
+   "picked_family": "red",
+   "candidate_families": [
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "g1": 0.0225,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9994,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-001",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3133,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9977,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-002",
+   "lang": "en",
+   "kind": "right",
+   "family": "white",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "white",
+    "white"
+   ],
+   "g1": 0.2492,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9936,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-003",
+   "lang": "en",
+   "kind": "right",
+   "family": "white",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "green",
+    "white"
+   ],
+   "g1": 0.252,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9828,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-004",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0012,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9869,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-005",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.021,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9986,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-006",
+   "lang": "en",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0003,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9982,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-007",
+   "lang": "en",
+   "kind": "right",
+   "family": "white",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "white",
+    "white"
+   ],
+   "g1": 0.2673,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9988,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-008",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3125,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9951,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-009",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3154,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.998,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-010",
+   "lang": "en",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black",
+    "red"
+   ],
+   "g1": 0.329,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9962,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-001",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3133,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9987,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-002",
+   "lang": "ko",
+   "kind": "right",
+   "family": "white",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "white",
+    "white"
+   ],
+   "g1": 0.2492,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9924,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-003",
+   "lang": "ko",
+   "kind": "right",
+   "family": "white",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "green",
+    "white"
+   ],
+   "g1": 0.252,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9858,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-004",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.0012,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9986,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-005",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue"
+   ],
+   "g1": 0.021,
+   "g2": 2,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9993,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-006",
+   "lang": "ko",
+   "kind": "right",
+   "family": "blue",
+   "picked_family": "blue",
+   "candidate_families": [
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "g1": 0.0002,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9985,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-007",
+   "lang": "ko",
+   "kind": "right",
+   "family": "white",
+   "picked_family": "white",
+   "candidate_families": [
+    "white",
+    "white",
+    "white"
+   ],
+   "g1": 0.2673,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.999,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-008",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3107,
+   "g2": 3,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9984,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-009",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "g1": 0.3154,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9993,
+   "picked_owner_kind": "target"
+  },
+  {
+   "run": "config3_faux",
+   "trial": "faux-A4b-010",
+   "lang": "ko",
+   "kind": "right",
+   "family": "black",
+   "picked_family": "black",
+   "candidate_families": [
+    "black",
+    "black",
+    "black",
+    "black",
+    "red"
+   ],
+   "g1": 0.3212,
+   "g2": 4,
+   "s3_flag": false,
+   "faithful": true,
+   "min_iou": 0.9979,
+   "picked_owner_kind": "target"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+﻿fit: 256 flights, 256 with layer 1 features
+  k  1: objective 0.5371 with ['unmatched_s', 'vlm_low_conf', 'edge_close_px', 'box_shape']
+  k  5: objective 0.5185 with ['unmatched_ratio', 'vlm_low_conf']
+  k 10: objective 0.5185 with ['unmatched_ratio', 'vlm_low_conf']
+  k 20: objective 0.5185 with ['unmatched_ratio', 'vlm_low_conf']
+frozen: k 1, signals ['unmatched_s', 'vlm_low_conf', 'edge_close_px', 'box_shape'], dev tau 0.9996; fit: FA 0.0977, silent 10/18 (5 s 10, declared {'loss': 3, 'silent': 7}), loss 41/41 (5 s 41, declared {'loss': 9, 'silent': 32}), first_pick 18/18 (5 s 18, declared {'first_pick': 1, 'silent': 17})

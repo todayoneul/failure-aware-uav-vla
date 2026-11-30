@@ -1,0 +1,147 @@
+{
+ "model": "centroid",
+ "check_box": {
+  "right": 247,
+  "cars": 366,
+  "accuracy": 0.6749,
+  "confusion": {
+   "black": {
+    "black": 99,
+    "gray": 23,
+    "white": 1
+   },
+   "blue": {
+    "blue": 59,
+    "white": 4,
+    "gray": 10,
+    "black": 32,
+    "orange": 5
+   },
+   "gray": {
+    "white": 13,
+    "gray": 10,
+    "black": 4
+   },
+   "orange": {
+    "orange": 16,
+    "gray": 1
+   },
+   "red": {
+    "red": 30,
+    "black": 9,
+    "orange": 5,
+    "white": 2,
+    "gray": 2
+   },
+   "white": {
+    "white": 33,
+    "gray": 7,
+    "black": 1
+   }
+  }
+ },
+ "check_mask": {
+  "right": 287,
+  "cars": 366,
+  "accuracy": 0.7842,
+  "confusion": {
+   "black": {
+    "black": 121,
+    "gray": 2
+   },
+   "blue": {
+    "black": 34,
+    "gray": 5,
+    "blue": 71
+   },
+   "gray": {
+    "white": 9,
+    "gray": 12,
+    "black": 6
+   },
+   "orange": {
+    "orange": 17
+   },
+   "red": {
+    "red": 38,
+    "black": 6,
+    "orange": 4
+   },
+   "white": {
+    "white": 28,
+    "gray": 8,
+    "black": 5
+   }
+  }
+ },
+ "check_box_dev": {
+  "right": 47,
+  "cars": 61,
+  "accuracy": 0.7705,
+  "confusion": {
+   "black": {
+    "black": 13,
+    "gray": 8
+   },
+   "blue": {
+    "blue": 8,
+    "white": 1
+   },
+   "gray": {
+    "white": 2,
+    "gray": 1
+   },
+   "orange": {
+    "orange": 3,
+    "gray": 1
+   },
+   "red": {
+    "red": 10,
+    "black": 1,
+    "orange": 1
+   },
+   "white": {
+    "white": 12
+   }
+  }
+ },
+ "check_box_vlmdev": {
+  "right": 200,
+  "cars": 305,
+  "accuracy": 0.6557,
+  "confusion": {
+   "black": {
+    "black": 86,
+    "gray": 15,
+    "white": 1
+   },
+   "blue": {
+    "gray": 10,
+    "blue": 51,
+    "black": 32,
+    "white": 3,
+    "orange": 5
+   },
+   "gray": {
+    "white": 11,
+    "black": 4,
+    "gray": 9
+   },
+   "orange": {
+    "orange": 13
+   },
+   "red": {
+    "red": 20,
+    "white": 2,
+    "black": 8,
+    "orange": 4,
+    "gray": 2
+   },
+   "white": {
+    "gray": 7,
+    "white": 21,
+    "black": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "rule": {
+  "centre_frac": 0.9,
+  "light_pct": 50,
+  "chroma_min": 5.5,
+  "light_black": 55.0,
+  "light_white": 56.0
+ },
+ "check_box": {
+  "right": 324,
+  "cars": 366,
+  "accuracy": 0.8852,
+  "confusion": {
+   "black": {
+    "black": 121,
+    "green": 1,
+    "white": 1
+   },
+   "blue": {
+    "blue": 103,
+    "black": 3,
+    "purple": 3,
+    "green": 1
+   },
+   "gray": {
+    "white": 17,
+    "black": 10
+   },
+   "orange": {
+    "orange": 16,
+    "black": 1
+   },
+   "red": {
+    "red": 48
+   },
+   "white": {
+    "white": 36,
+    "black": 5
+   }
+  }
+ },
+ "check_mask": {
+  "right": 323,
+  "cars": 366,
+  "accuracy": 0.8825,
+  "confusion": {
+   "black": {
+    "black": 123
+   },
+   "blue": {
+    "blue": 104,
+    "black": 3,
+    "purple": 3
+   },
+   "gray": {
+    "white": 11,
+    "black": 16
+   },
+   "orange": {
+    "orange": 17
+   },
+   "red": {
+    "red": 48
+   },
+   "white": {
+    "white": 31,
+    "black": 10
+   }
+  }
+ },
+ "check_box_dev": {
+  "right": 57,
+  "cars": 61,
+  "accuracy": 0.9344,
+  "confusion": {
+   "black": {
+    "black": 21
+   },
+   "blue": {
+    "blue": 9
+   },
+   "gray": {
+    "white": 3
+   },
+   "orange": {
+    "orange": 3,
+    "black": 1
+   },
+   "red": {
+    "red": 12
+   },
+   "white": {
+    "white": 12
+   }
+  }
+ },
+ "check_box_vlmdev": {
+  "right": 267,
+  "cars": 305,
+  "accuracy": 0.8754,
+  "confusion": {
+   "black": {
+    "black": 100,
+    "green": 1,
+    "white": 1
+   },
+   "blue": {
+    "blue": 94,
+    "black": 3,
+    "purple": 3,
+    "green": 1
+   },
+   "gray": {
+    "white": 14,
+    "black": 10
+   },
+   "orange": {
+    "orange": 13
+   },
+   "red": {
+    "red": 36
+   },
+   "white": {
+    "white": 24,
+    "black": 5
+   }
+  }
+ }
+}

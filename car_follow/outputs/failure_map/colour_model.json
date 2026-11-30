@@ -1,0 +1,55 @@
+{
+ "model": "rule",
+ "rule": {
+  "centre_frac": 0.9,
+  "light_pct": 50,
+  "chroma_min": 5.5,
+  "light_black": 55.0,
+  "light_white": 56.0
+ },
+ "centroid_cv_fit_accuracy": 0.678,
+ "rule_fit_accuracy": 0.92,
+ "centroid_fit_in_sample": {
+  "right": 1681,
+  "cars": 2463,
+  "accuracy": 0.6825,
+  "confusion": {
+   "black": {
+    "black": 893,
+    "gray": 270,
+    "orange": 1,
+    "white": 3
+   },
+   "blue": {
+    "blue": 229,
+    "black": 136,
+    "white": 12,
+    "gray": 69,
+    "orange": 19,
+    "red": 1
+   },
+   "gray": {
+    "gray": 35,
+    "white": 26,
+    "black": 28
+   },
+   "orange": {
+    "orange": 123,
+    "white": 3,
+    "gray": 2
+   },
+   "red": {
+    "red": 225,
+    "gray": 57,
+    "orange": 32,
+    "black": 56,
+    "white": 5
+   },
+   "white": {
+    "black": 10,
+    "gray": 52,
+    "white": 176
+   }
+  }
+ }
+}

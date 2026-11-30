@@ -1,0 +1,319 @@
+﻿uv : W1130 00:29:41.041000 31544 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOT
+E: Redirects are currently not supported in Windows or MacOs.
+At line:1 char:302
++ ... tch {} } }; uv run python scripts/demo1_eval.py --config 3 --detector ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (W1130 00:29:41....ndows or MacOs.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-11-30 00:29:41] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+[2026-11-30 00:29:42] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\transformers\modeling_utils.py:3312: FutureWarning: `is
+_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`
+.
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:279: TracerWarning: Co
+nverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python va
+lues, so this value will be treated as a constant in the future. This means that the trace might not generalize to othe
+r inputs!
+  assert x.shape[2] % block_size == 0 and x.shape[3] % block_size == 0, (
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:442
+: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the dat
+a flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not
+ generalize to other inputs!
+  if height % divisor != 0 or width % divisor != 0:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:327
+: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the dat
+a flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not
+ generalize to other inputs!
+  if num_channels != self.num_channels:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:268: TracerWarning: Co
+nverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python va
+lues, so this value will be treated as a constant in the future. This means that the trace might not generalize to othe
+r inputs!
+  if num_patches == num_positions and (height, width) == shape:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\__init__.py:55: TracerWarning: C
+onverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python v
+alues, so this value will be treated as a constant in the future. This means that the trace might not generalize to oth
+er inputs!
+  if cross_attn_feats is None and pos.ndim == 4 and pos.shape[1] == 1:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:1031: TracerWarning: Conve
+rting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python value
+s, so this value will be treated as a constant in the future. This means that the trace might not generalize to other i
+nputs!
+  topk = min(self.num_queries, enc_outputs_class_unselected_gidx.shape[-2])
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:1140: TracerWarning: Conve
+rting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python value
+s, so this value will be treated as a constant in the future. This means that the trace might not generalize to other i
+nputs!
+  if refpoint_embed_subset.shape[-2] == 0:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:351: TracerWarning: Conver
+ting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values
+, so this value will be treated as a constant in the future. This means that the trace might not generalize to other in
+puts!
+  if pos_tensor.size(-1) == 2:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:353: TracerWarning: Conver
+ting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values
+, so this value will be treated as a constant in the future. This means that the trace might not generalize to other in
+puts!
+  elif pos_tensor.size(-1) == 4:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\torch\__init__.py:2253: TracerWarning: Converting a ten
+sor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this 
+value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if not condition:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:197: Tracer
+Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
+f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
+ize to other inputs!
+  if n_ref_levels not in (1, self.n_levels):
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:212: Tracer
+Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
+f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
+ize to other inputs!
+  if n_ref_levels == 1:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:214: Tracer
+Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
+f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
+ize to other inputs!
+  if reference_points.shape[-1] == 2:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:221: Tracer
+Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
+f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
+ize to other inputs!
+  elif reference_points.shape[-1] == 4:
+C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\functions\ms_deform_attn_func.py:78: 
+TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data 
+flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not g
+eneralize to other inputs!
+  value_l_ = value_list[level_index].view(batch_size * n_heads, head_dim, int(height), int(width))
+W1130 00:30:02.742000 31544 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting wil
+l not work for triton kernels
+
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/713 [00:00<11:03,  1.07it/s]
+Loading weights:   1%|          | 4/713 [00:01<02:24,  4.90it/s]
+Loading weights:   2%|▏         | 14/713 [00:01<00:35, 19.81it/s]
+Loading weights:   3%|▎         | 22/713 [00:01<00:22, 30.74it/s]
+Loading weights:   4%|▍         | 29/713 [00:01<00:17, 38.16it/s]
+Loading weights:   5%|▌         | 37/713 [00:01<00:14, 46.99it/s]
+Loading weights:   7%|▋         | 47/713 [00:01<00:11, 59.41it/s]
+Loading weights:   8%|▊         | 55/713 [00:01<00:10, 64.24it/s]
+Loading weights:   9%|▉         | 63/713 [00:01<00:09, 67.53it/s]
+Loading weights:  10%|▉         | 71/713 [00:01<00:09, 65.89it/s]
+Loading weights:  12%|█▏        | 82/713 [00:02<00:08, 71.18it/s]
+Loading weights:  13%|█▎        | 92/713 [00:02<00:08, 76.93it/s]
+Loading weights:  14%|█▍        | 102/713 [00:02<00:07, 81.63it/s]
+Loading weights:  16%|█▌        | 111/713 [00:02<00:07, 82.89it/s]
+Loading weights:  17%|█▋        | 120/713 [00:02<00:07, 79.35it/s]
+Loading weights:  18%|█▊        | 129/713 [00:02<00:07, 76.77it/s]
+Loading weights:  19%|█▉        | 137/713 [00:02<00:08, 70.46it/s]
+Loading weights:  21%|██        | 147/713 [00:02<00:07, 76.73it/s]
+Loading weights:  22%|██▏       | 157/713 [00:02<00:06, 81.37it/s]
+Loading weights:  23%|██▎       | 166/713 [00:03<00:06, 82.69it/s]
+Loading weights:  25%|██▍       | 175/713 [00:03<00:06, 77.83it/s]
+Loading weights:  26%|██▌       | 183/713 [00:03<00:07, 72.16it/s]
+Loading weights:  27%|██▋       | 191/713 [00:03<00:07, 71.41it/s]
+Loading weights:  28%|██▊       | 201/713 [00:03<00:06, 76.02it/s]
+Loading weights:  29%|██▉       | 209/713 [00:03<00:06, 74.60it/s]
+Loading weights:  30%|███       | 217/713 [00:03<00:06, 72.21it/s]
+Loading weights:  32%|███▏      | 225/713 [00:03<00:07, 64.10it/s]
+Loading weights:  33%|███▎      | 235/713 [00:04<00:06, 68.83it/s]
+Loading weights:  34%|███▍      | 245/713 [00:04<00:06, 73.06it/s]
+Loading weights:  35%|███▌      | 253/713 [00:04<00:06, 72.43it/s]
+Loading weights:  37%|███▋      | 261/713 [00:04<00:06, 69.76it/s]
+Loading weights:  38%|███▊      | 269/713 [00:04<00:06, 63.61it/s]
+Loading weights:  39%|███▉      | 279/713 [00:04<00:06, 69.62it/s]
+Loading weights:  41%|████      | 289/713 [00:04<00:05, 74.17it/s]
+Loading weights:  42%|████▏     | 297/713 [00:04<00:05, 73.22it/s]
+Loading weights:  43%|████▎     | 305/713 [00:05<00:06, 66.41it/s]
+Loading weights:  44%|████▍     | 312/713 [00:05<00:06, 60.67it/s]
+Loading weights:  45%|████▌     | 322/713 [00:05<00:06, 64.42it/s]
+Loading weights:  46%|████▌     | 329/713 [00:05<00:05, 64.21it/s]
+Loading weights:  47%|████▋     | 336/713 [00:05<00:06, 59.52it/s]
+Loading weights:  48%|████▊     | 345/713 [00:05<00:05, 63.87it/s]
+Loading weights:  50%|████▉     | 355/713 [00:05<00:05, 70.20it/s]
+Loading weights:  51%|█████     | 363/713 [00:05<00:05, 69.50it/s]
+Loading weights:  52%|█████▏    | 371/713 [00:06<00:05, 64.66it/s]
+Loading weights:  53%|█████▎    | 378/713 [00:06<00:05, 61.89it/s]
+Loading weights:  54%|█████▍    | 388/713 [00:06<00:04, 66.75it/s]
+Loading weights:  55%|█████▌    | 395/713 [00:06<00:04, 66.89it/s]
+Loading weights:  63%|██████▎   | 448/713 [00:06<00:01, 187.50it/s]
+Loading weights:  72%|███████▏  | 514/713 [00:06<00:00, 314.03it/s]
+Loading weights:  82%|████████▏ | 584/713 [00:06<00:00, 417.94it/s]
+Loading weights:  92%|█████████▏| 654/713 [00:06<00:00, 496.40it/s]
+Loading weights:  99%|█████████▉| 706/713 [00:07<00:00, 376.28it/s]
+Loading weights: 100%|██████████| 713/713 [00:07<00:00, 100.25it/s]
+[2026-11-30 00:30:17] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+[2026-11-30 00:30:17] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+fdev-A0-001_en: pick right (clear, 2 candidates, log ratio 11.831, 1.065 s), switches 0, hold 0.9783, distance error 1.009, horizontal 0.938, main 60.0 s, long occlusions [], climb 0.0 s / 0 events / max +0.0 m (path 0.0 s, LOS 0.0 s, unreachable 0.0 s), nearest 7.4 m, 23.0 ticks/s, (7223, 12227) MiB
+fdev-A0-001_ko: pick right (clear, 2 candidates, log ratio 11.109, 0.774 s), switches 0, hold 0.9783, distance error 1.013, horizontal 0.943, main 60.0 s, long occlusions [], climb 0.0 s / 0 events / max +0.0 m (path 0.0 s, LOS 0.0 s, unreachable 0.0 s), nearest 7.42 m, 24.3 ticks/s, (7223, 12227) MiB
+fdev-A1-001_en: pick right (clear, 4 candidates, log ratio 9.848, 0.769 s), switches 0, hold 0.9792, distance error 2.097, horizontal 1.719, main 60.0 s, long occlusions [], climb 0.0 s / 0 events / max +0.0 m (path 0.0 s, LOS 0.0 s, unreachable 0.0 s), nearest 8.4 m, 24.5 ticks/s, (7239, 12227) MiB
+fdev-A1-001_ko: pick right (clear, 4 candidates, log ratio 9.583, 0.779 s), switches 0, hold 0.9783, distance error 2.088, horizontal 1.716, main 60.0 s, long occlusions [], climb 0.0 s / 0 events / max +0.0 m (path 0.0 s, LOS 0.0 s, unreachable 0.0 s), nearest 8.35 m, 24.3 ticks/s, (7244, 12227) MiB
+fdev-A2-010_en: pick right (ambiguous, 5 candidates, log ratio 4.342, 0.775 s), switches 0, hold 0.9775, distance error 1.872, horizontal 1.823, main 60.0 s, long occlusions [], climb 7.15 s / 1 events / max +0.16 m (path 1.15 s, LOS 0.0 s, unreachable 0.0 s), nearest 9.06 m, 23.9 ticks/s, (7239, 12227) MiB
+fdev-A2-010_ko: pick right (ambiguous, 5 candidates, log ratio 3.117, 0.776 s), switches 0, hold 0.9783, distance error 1.913, horizontal 1.865, main 60.0 s, long occlusions [], climb 6.85 s / 1 events / max +0.15 m (path 1.15 s, LOS 0.0 s, unreachable 0.0 s), nearest 9.04 m, 24.0 ticks/s, (7239, 12227) MiB
+fdev-A2-014_en: pick right (clear, 2 candidates, log ratio 9.956, 0.755 s), switches 6, hold 0.4036, distance error 25.579, horizontal 25.537, main 41.75 s, long occlusions [11.65], after: reacquired False, climb 2.65 s / 1 events / max +0.32 m (path 0.45 s, LOS 0.05 s, unreachable 0.0 s), nearest 6.9 m, 24.8 ticks/s, (7239, 12227) MiB
+fdev-A2-014_ko: pick right (clear, 2 candidates, log ratio 9.625, 0.778 s), switches 0, hold 0.9508, distance error 3.63, horizontal 3.601, main 60.0 s, long occlusions [], climb 5.05 s / 2 events / max +0.25 m (path 1.0 s, LOS 0.0 s, unreachable 0.0 s), nearest 6.49 m, 25.0 ticks/s, (7239, 12227) MiB
+fdev-A2-028_en: pick WRONG (clear, 3 candidates, log ratio 9.814, 0.757 s), switches 0, hold 0.0, distance error 12.605, horizontal 12.603, main 5.8 s, long occlusions [9.3, 30.15], after: reacquired False, climb 26.5 s / 3 events / max +0.94 m (path 7.9 s, LOS 0.0 s, unreachable 0.0 s), nearest 3.68 m, 25.0 ticks/s, (7239, 12227) MiB
+fdev-A2-028_ko: pick WRONG (clear, 3 candidates, log ratio 10.121, 0.776 s), switches 0, hold 0.0, distance error 12.609, horizontal 12.606, main 5.8 s, long occlusions [9.3, 30.15], after: reacquired True, climb 26.65 s / 3 events / max +0.94 m (path 8.25 s, LOS 0.0 s, unreachable 0.0 s), nearest 3.65 m, 24.9 ticks/s, (7239, 12227) MiB
+fdev-A3-001_en: pick right (clear, 2 candidates, log ratio 10.972, 0.771 s), switches 0, hold 0.9501, distance error 1.868, horizontal 1.864, main 26.05 s, long occlusions [33.95], after: reacquired False, climb 34.4 s / 2 events / max +0.96 m (path 31.25 s, LOS 0.0 s, unreachable 34.05 s), nearest 3.05 m, 27.1 ticks/s, (7239, 12227) MiB
+fdev-A3-001_ko: pick right (clear, 2 candidates, log ratio 10.875, 0.774 s), switches 0, hold 0.9501, distance error 1.867, horizontal 1.864, main 26.05 s, long occlusions [33.95], after: reacquired False, climb 34.4 s / 2 events / max +0.96 m (path 31.25 s, LOS 0.0 s, unreachable 34.05 s), nearest 3.05 m, 27.2 ticks/s, (7239, 12227) MiB
+en {
+ "trials": 6,
+ "first_pick": 0.8333,
+ "switch_free": 0.8333,
+ "hold": 0.8584,
+ "distance_error_m": 5.649,
+ "horizontal_error_m": 5.52,
+ "switch_partners": {
+  "lookalike": 0,
+  "background": 0
+ },
+ "near_lookalike_s": 164.4,
+ "pass": {
+  "first_pick": false,
+  "switch_free": false,
+  "hold": false,
+  "distance_error_m": false
+ },
+ "after_long_occlusion": {
+  "trials": 3,
+  "reacquired": 0,
+  "switch_free": 1,
+  "hold": 0.0,
+  "distance_error_m": 53.323,
+  "horizontal_error_m": 53.318
+ },
+ "avoidance": {
+  "trials_climbing": 4,
+  "time_s": 70.7,
+  "events": 7,
+  "offset_max_m": 0.96,
+  "rise_max_m": 4.1,
+  "path_need_s": 40.8,
+  "path_beyond_max_s": 0.0,
+  "los_need_s": 0.1,
+  "los_unreachable_s": 34.0,
+  "nearest_min_m": 3.05,
+  "nearest_below_clearance_s": 0.0
+ }
+}
+en picks {
+ "picks": 6,
+ "no_pick": [],
+ "right": 5,
+ "wrong": [
+  {
+   "trial": "fdev-A2-028",
+   "picked": "distractor",
+   "target_was_a_candidate": true,
+   "track_started": true,
+   "signal": "clear",
+   "margin": 0.9999,
+   "log_ratio": 9.814
+  }
+ ],
+ "picked_without_position": [],
+ "handoff_lost": [],
+ "target_not_a_candidate": [],
+ "by_signal": {
+  "clear": {
+   "n": 5,
+   "right": 4
+  },
+  "ambiguous": {
+   "n": 1,
+   "right": 1
+  },
+  "cannot_verify": {
+   "n": 0,
+   "right": 0
+  }
+ },
+ "seconds_mean": 0.815,
+ "seconds_max": 1.065,
+ "over_delay_budget": 0,
+ "hold_after_lock": 0.8846
+}
+ko {
+ "trials": 6,
+ "first_pick": 0.8333,
+ "switch_free": 1.0,
+ "hold": 0.9487,
+ "distance_error_m": 2.17,
+ "horizontal_error_m": 2.052,
+ "switch_partners": {
+  "lookalike": 0,
+  "background": 0
+ },
+ "near_lookalike_s": 164.4,
+ "pass": {
+  "first_pick": false,
+  "switch_free": true,
+  "hold": false,
+  "distance_error_m": true
+ },
+ "after_long_occlusion": {
+  "trials": 2,
+  "reacquired": 1,
+  "switch_free": 1,
+  "hold": 0.0034,
+  "distance_error_m": 47.877,
+  "horizontal_error_m": 47.872
+ },
+ "avoidance": {
+  "trials_climbing": 4,
+  "time_s": 73.0,
+  "events": 8,
+  "offset_max_m": 0.96,
+  "rise_max_m": 4.11,
+  "path_need_s": 41.6,
+  "path_beyond_max_s": 0.0,
+  "los_need_s": 0.0,
+  "los_unreachable_s": 34.0,
+  "nearest_min_m": 3.05,
+  "nearest_below_clearance_s": 0.0
+ }
+}
+ko picks {
+ "picks": 6,
+ "no_pick": [],
+ "right": 5,
+ "wrong": [
+  {
+   "trial": "fdev-A2-028",
+   "picked": "distractor",
+   "target_was_a_candidate": true,
+   "track_started": true,
+   "signal": "clear",
+   "margin": 0.9999,
+   "log_ratio": 10.121
+  }
+ ],
+ "picked_without_position": [],
+ "handoff_lost": [],
+ "target_not_a_candidate": [],
+ "by_signal": {
+  "clear": {
+   "n": 5,
+   "right": 4
+  },
+  "ambiguous": {
+   "n": 1,
+   "right": 1
+  },
+  "cannot_verify": {
+   "n": 0,
+   "right": 0
+  }
+ },
+ "seconds_mean": 0.776,
+ "seconds_max": 0.779,
+ "over_delay_budget": 0,
+ "hold_after_lock": 0.9756
+}
+gate {"by_language": {"en": false, "ko": false}, "passed": false}
+wrote outputs\demo1_eval\config3_shadow_fdev.json, elapsed 639 s
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town10HD_Opt.bin 
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town05_Opt.bin 
+INFO:  Found the required file in cache!  Carla/Maps/TM/Town05_Opt.bin 

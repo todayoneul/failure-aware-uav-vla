@@ -67,6 +67,9 @@
 # Phase 2 (car_follow): run results stay local; publish only the pictures the docs use.
 /car_follow/outputs/*
 !/car_follow/outputs/examples/
+# Stage 4 monitor: the frozen rules, summary tables and logs (render/ and signals/ stay local).
+!/car_follow/outputs/failure_map/
+/car_follow/outputs/failure_map/*/
 
 # Downloaded simulator, datasets and model weights.
 /landing_vla/assets/
