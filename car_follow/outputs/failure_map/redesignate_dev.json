@@ -1,0 +1,1160 @@
+{
+ "set": [
+  "fdev-A2-028",
+  "fdev-A2-040",
+  "fdev-A3-006",
+  "fdevx-A2-032",
+  "fdevx-A2-037",
+  "fdevx-A2-046",
+  "fdevx-A2-052",
+  "fdevx-A2-055",
+  "gen-A2-13",
+  "gen-A2-16",
+  "gen-A2-25"
+ ],
+ "flights": [
+  {
+   "trial": "fdev-A2-028",
+   "run": "lists/dev",
+   "language": "en",
+   "sentence": "follow the black hatchback furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 9.855,
+    "candidates": 3,
+    "seconds": 1.093,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     1.0,
+     0.283,
+     0.282
+    ],
+    "chosen_box": [
+     462.3,
+     226.96,
+     498.0,
+     276.6
+    ],
+    "log_ratio": 9.0,
+    "seconds": 0.769,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 0.998
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     18.6,
+     "silent"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 42.5
+  },
+  {
+   "trial": "fdev-A2-028",
+   "run": "lists/dev",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 검은색 해치백을 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 10.324,
+    "candidates": 3,
+    "seconds": 0.79,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     1.0,
+     0.283,
+     0.282
+    ],
+    "chosen_box": [
+     462.3,
+     226.96,
+     498.0,
+     276.61
+    ],
+    "log_ratio": 8.397,
+    "seconds": 0.783,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     18.55,
+     "silent"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.0
+  },
+  {
+   "trial": "fdev-A2-040",
+   "run": "lists/dev",
+   "language": "en",
+   "sentence": "follow the red SUV furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 6.391,
+    "candidates": 3,
+    "seconds": 0.783,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "chosen_box": [
+     455.54,
+     216.26,
+     504.24,
+     288.84
+    ],
+    "log_ratio": 9.207,
+    "seconds": 0.783,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 42.7
+  },
+  {
+   "trial": "fdev-A2-040",
+   "run": "lists/dev",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 빨간색 SUV를 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 6.966,
+    "candidates": 3,
+    "seconds": 0.785,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "chosen_box": [
+     455.54,
+     216.27,
+     504.24,
+     288.84
+    ],
+    "log_ratio": 10.081,
+    "seconds": 0.791,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 42.8
+  },
+  {
+   "trial": "fdev-A3-006",
+   "run": "lists/dev",
+   "language": "en",
+   "sentence": "follow the blue sedan in the left lane",
+   "first_pick_right": true,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 6.298,
+    "candidates": 3,
+    "seconds": 0.769,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 4,
+    "compatible": 2,
+    "g1c": [
+     0.05,
+     1.0,
+     0.233,
+     1.0
+    ],
+    "chosen_box": [
+     542.79,
+     353.64,
+     613.76,
+     467.01
+    ],
+    "log_ratio": 5.496,
+    "seconds": 0.767,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 0.0,
+    "reacquired_target": false,
+    "rest_target_share": 0.0
+   },
+   "outcome": "other_car",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     41.05,
+     "loss"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 40.2
+  },
+  {
+   "trial": "fdev-A3-006",
+   "run": "lists/dev",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 파란색 세단을 따라가",
+   "first_pick_right": true,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 7.234,
+    "candidates": 3,
+    "seconds": 0.783,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 4,
+    "compatible": 2,
+    "g1c": [
+     0.05,
+     0.233,
+     1.0,
+     1.0
+    ],
+    "chosen_box": [
+     542.7,
+     353.57,
+     613.66,
+     467.01
+    ],
+    "log_ratio": 5.75,
+    "seconds": 0.775,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 0.0,
+    "reacquired_target": false,
+    "rest_target_share": 0.0
+   },
+   "outcome": "other_car",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     41.05,
+     "loss"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 40.9
+  },
+  {
+   "trial": "fdevx-A2-032",
+   "run": "lists/dev_extra",
+   "language": "en",
+   "sentence": "follow the blue sedan furthest ahead",
+   "first_pick_right": true,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 10.706,
+    "candidates": 2,
+    "seconds": 0.782,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 2,
+    "compatible": 2,
+    "g1c": [
+     0.001,
+     0.197
+    ],
+    "chosen_box": [
+     461.13,
+     209.67,
+     498.56,
+     254.41
+    ],
+    "log_ratio": 9.892,
+    "seconds": 0.781,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.9
+  },
+  {
+   "trial": "fdevx-A2-032",
+   "run": "lists/dev_extra",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 파란색 세단을 따라가",
+   "first_pick_right": true,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 11.175,
+    "candidates": 2,
+    "seconds": 0.781,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 2,
+    "compatible": 2,
+    "g1c": [
+     0.001,
+     0.197
+    ],
+    "chosen_box": [
+     461.12,
+     209.66,
+     498.57,
+     254.41
+    ],
+    "log_ratio": 10.447,
+    "seconds": 0.781,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 42.0
+  },
+  {
+   "trial": "fdevx-A2-037",
+   "run": "lists/dev_extra",
+   "language": "en",
+   "sentence": "follow the red sedan furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 8.016,
+    "candidates": 3,
+    "seconds": 0.778,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 5,
+    "compatible": 3,
+    "g1c": [
+     0.013,
+     0.002,
+     0.047,
+     1.0,
+     1.0
+    ],
+    "chosen_box": [
+     461.19,
+     208.63,
+     498.35,
+     257.18
+    ],
+    "log_ratio": 3.157,
+    "seconds": 0.786,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.4
+  },
+  {
+   "trial": "fdevx-A2-037",
+   "run": "lists/dev_extra",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 빨간색 세단을 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 9.658,
+    "candidates": 3,
+    "seconds": 0.786,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 5,
+    "compatible": 3,
+    "g1c": [
+     0.013,
+     0.002,
+     0.047,
+     1.0,
+     1.0
+    ],
+    "chosen_box": [
+     461.2,
+     208.63,
+     498.36,
+     257.17
+    ],
+    "log_ratio": 6.48,
+    "seconds": 0.785,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.5
+  },
+  {
+   "trial": "fdevx-A2-046",
+   "run": "lists/dev_extra",
+   "language": "en",
+   "sentence": "follow the orange hatchback furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 8.75,
+    "candidates": 3,
+    "seconds": 0.77,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "chosen_box": [
+     458.01,
+     220.19,
+     501.4,
+     277.09
+    ],
+    "log_ratio": 9.859,
+    "seconds": 0.764,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     18.85,
+     "silent"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.6
+  },
+  {
+   "trial": "fdevx-A2-046",
+   "run": "lists/dev_extra",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 주황색 해치백을 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 10.032,
+    "candidates": 3,
+    "seconds": 0.785,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "chosen_box": [
+     458.0,
+     220.18,
+     501.41,
+     277.07
+    ],
+    "log_ratio": 10.206,
+    "seconds": 0.787,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     18.8,
+     "silent"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.9
+  },
+  {
+   "trial": "fdevx-A2-052",
+   "run": "lists/dev_extra",
+   "language": "en",
+   "sentence": "follow the black SUV furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 7.207,
+    "candidates": 3,
+    "seconds": 0.786,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     1.0,
+     0.109,
+     0.012
+    ],
+    "chosen_box": [
+     459.84,
+     224.73,
+     500.23,
+     284.15
+    ],
+    "log_ratio": 6.875,
+    "seconds": 0.787,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     9.75,
+     "silent"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.1
+  },
+  {
+   "trial": "fdevx-A2-052",
+   "run": "lists/dev_extra",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 검은색 SUV를 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 8.332,
+    "candidates": 3,
+    "seconds": 0.812,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     1.0,
+     0.109,
+     0.012
+    ],
+    "chosen_box": [
+     459.85,
+     224.73,
+     500.23,
+     284.15
+    ],
+    "log_ratio": 6.63,
+    "seconds": 0.774,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     9.75,
+     "silent"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.1
+  },
+  {
+   "trial": "fdevx-A2-055",
+   "run": "lists/dev_extra",
+   "language": "en",
+   "sentence": "follow the black SUV furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 6.425,
+    "candidates": 4,
+    "seconds": 0.784,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 4,
+    "compatible": 3,
+    "g1c": [
+     0.112,
+     1.0,
+     0.009,
+     0.075
+    ],
+    "chosen_box": [
+     460.41,
+     224.71,
+     500.45,
+     284.05
+    ],
+    "log_ratio": 7.294,
+    "seconds": 0.783,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 42.1
+  },
+  {
+   "trial": "fdevx-A2-055",
+   "run": "lists/dev_extra",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 검은색 SUV를 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 6.565,
+    "candidates": 4,
+    "seconds": 0.778,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 4,
+    "compatible": 3,
+    "g1c": [
+     0.112,
+     1.0,
+     0.009,
+     0.075
+    ],
+    "chosen_box": [
+     460.42,
+     224.72,
+     500.43,
+     284.05
+    ],
+    "log_ratio": 7.784,
+    "seconds": 0.773,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.8
+  },
+  {
+   "trial": "gen-A2-13",
+   "run": "open2_a2",
+   "language": "en",
+   "sentence": "follow the black SUV furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "ambiguous",
+    "log_ratio": 8.035,
+    "candidates": 3,
+    "seconds": 0.78,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     1.0,
+     0.305,
+     0.352
+    ],
+    "chosen_box": [
+     460.04,
+     224.31,
+     500.47,
+     284.01
+    ],
+    "log_ratio": 6.362,
+    "seconds": 0.788,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 44.6
+  },
+  {
+   "trial": "gen-A2-13",
+   "run": "open2_a2",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 검은색 SUV를 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 8.457,
+    "candidates": 3,
+    "seconds": 0.771,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     1.0,
+     0.299,
+     0.352
+    ],
+    "chosen_box": [
+     460.03,
+     224.29,
+     500.29,
+     284.0
+    ],
+    "log_ratio": 7.237,
+    "seconds": 0.777,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     13.1,
+     "loss"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.4
+  },
+  {
+   "trial": "gen-A2-16",
+   "run": "open2_a2",
+   "language": "en",
+   "sentence": "follow the black sedan furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 9.138,
+    "candidates": 3,
+    "seconds": 0.795,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     0.187,
+     1.0,
+     0.027
+    ],
+    "chosen_box": [
+     459.77,
+     218.71,
+     498.89,
+     275.18
+    ],
+    "log_ratio": 0.854,
+    "seconds": 0.784,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 42.1
+  },
+  {
+   "trial": "gen-A2-16",
+   "run": "open2_a2",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 검은색 세단을 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 9.0,
+    "candidates": 3,
+    "seconds": 0.786,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 2,
+    "g1c": [
+     0.187,
+     1.0,
+     0.027
+    ],
+    "chosen_box": [
+     459.77,
+     218.72,
+     498.9,
+     275.18
+    ],
+    "log_ratio": 0.759,
+    "seconds": 0.783,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.7
+  },
+  {
+   "trial": "gen-A2-25",
+   "run": "open2_a2",
+   "language": "en",
+   "sentence": "follow the white hatchback furthest ahead",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 9.63,
+    "candidates": 3,
+    "seconds": 0.772,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 4,
+    "compatible": 3,
+    "g1c": [
+     0.331,
+     0.39,
+     0.994,
+     0.001
+    ],
+    "chosen_box": [
+     462.49,
+     231.08,
+     497.99,
+     279.56
+    ],
+    "log_ratio": 8.822,
+    "seconds": 0.775,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 0.969
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     17.4,
+     "silent"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 41.0
+  },
+  {
+   "trial": "gen-A2-25",
+   "run": "open2_a2",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 흰색 해치백을 따라가",
+   "first_pick_right": false,
+   "pick_alarm": true,
+   "pick": {
+    "signal": "clear",
+    "log_ratio": 9.72,
+    "candidates": 3,
+    "seconds": 0.788,
+    "tick": 0,
+    "lock_tick": 25
+   },
+   "redesignate": {
+    "tick": 26,
+    "candidates": 4,
+    "compatible": 3,
+    "g1c": [
+     0.331,
+     0.39,
+     0.994,
+     0.001
+    ],
+    "chosen_box": [
+     462.51,
+     231.09,
+     497.98,
+     279.56
+    ],
+    "log_ratio": 9.561,
+    "seconds": 0.788,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 0.969
+   },
+   "outcome": "target",
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     16.2,
+     "silent"
+    ]
+   ],
+   "aborted_after_pick": false,
+   "wall_s": 40.8
+  }
+ ],
+ "summary": {
+  "flights": 22,
+  "wrong_picks": 18,
+  "wrong_picks_alarmed": 18,
+  "right_picks_alarmed": 4,
+  "wrong_pick_outcomes": {
+   "target": 18
+  },
+  "right_pick_outcomes": {
+   "other_car": 2,
+   "target": 2
+  }
+ }
+}

@@ -4,12 +4,14 @@ its failure monitor raises an alarm (docs/demo_app.md).
     1. choose a scenario (open trials only: recorded traffic replayed, so every run sees the same cars)
     2. look at the drone's first frame (preview) and type a sentence; it is checked against the expressions the
        system was evaluated on (src/car_follow/command.py) and given to the VLM in that exact form
-    3. fly (config 3: RF-DETR-Small, tracker, trained Qwen3-VL-4B first pick, depth altitude guard) with monitor v2
-       computing its chosen signals only (src/car_follow/live_monitor.py) at the threshold calibrated on the sealed
-       calibration list (the one the main evaluation used)
+    3. fly (config 3: RF-DETR-Small, tracker, trained Qwen3-VL-4B first pick, depth altitude guard) with monitor v3:
+       v2 computing its chosen signals only (src/car_follow/live_monitor.py) at the threshold calibrated on the sealed
+       calibration list (the one the main evaluation used), plus the estimate-switch rule (src/car_follow/shadow_v3.py,
+       docs/failure_map.md 14); --monitor v2 drops the extra rule
     4. on the first alarm the drone stops and hovers, and the screen shows the failure type (confirmed 2 s later);
-       'resume' follows again (alarms in the next 2 s do not stop it again). Search after a loss is experimental and
-       off by default (docs/demo_app.md 7.1)
+       'resume' follows again (alarms in the next 2 s do not stop it again). After a first-pick alarm the drone picks
+       again among the cars of the sentence's colour (src/car_follow/redesignate.py, adopted on its check,
+       docs/demo_app.md 8). Search after a loss is experimental and off by default (docs/demo_app.md 7.1)
 
 The screen keeps the three views of demo 1 (drone camera, chase view, top map) and adds the monitor's state. The map
 and chase view draw every car from the simulator (display only); nothing the drone decides uses them.
@@ -37,26 +39,29 @@ from scripts.demo1_follow import DT, HZ, OUT as FOLLOW_OUT, XODR, select  # noqa
 from src.car_follow import (command, detector, estimate, first_pick, follow, screen, shadow as shadow_mod,  # noqa: E402
                             shadow_v3, sim, trials, vlm)
 from src.car_follow.reacquire import Reacquire  # noqa: E402
+from src.car_follow.redesignate import Redesignate  # noqa: E402
 
 OUT = ROOT / "outputs" / "demo_app"
 RULE = ROOT / "outputs" / "failure_map" / "monitor_rule_v2.json"     # v2: docs/failure_map.md 13
 EVAL_RULE = ROOT / "outputs" / "failure_map" / "eval_rule.json"      # its calibrated threshold
 RULE_V3 = ROOT / "outputs" / "failure_map" / "monitor_rule_v3.json"  # v3 = v2 + estimate-switch rule (failure_map 14)
 DEFAULT_MONITOR = "v3"   # adopted on the open3 check (docs/failure_map.md 14.4)
+RULE_RD = ROOT / "outputs" / "failure_map" / "redesignate_rule.json"   # re-designation (docs/demo_app.md 8)
 ADAPTER = ROOT / "outputs" / "demo1_vlm" / "lora" / "qlora1" / "best"
 WARMUP_TICKS = 3
 
-# Open trials only (docs/demo_app.md 3). 'seen' is what the stage 4 dev flights of the same trial showed; a flight can
-# turn out differently (the simulator does not repeat bit for bit).
+# Open trials only (docs/demo_app.md 3). 'seen' is what the stage 4 dev flights of the same trial showed, with v2 and v3
+# at the calibrated threshold replayed on their records; a flight can turn out differently (the simulator does not
+# repeat bit for bit).
 SCENARIOS = [
     {"id": "fdev-A0-001", "run": "lists/dev", "title": "정상 추적: 같은 색·차종의 차가 옆 차선에",
-     "seen": "dev 비행: 실패 없음, 경보 없음"},
+     "seen": "dev 비행: 실패 없음, 경보 없음 (v2, v3 모두)"},
     {"id": "fdev-A2-033", "run": "lists/dev", "title": "신호 대기열: 닮은 차가 바로 앞에 정지",
-     "seen": "dev 영어 비행: 29.3초 추정 위치가 앞차로 넘어감, 28.8초 경보(조용한 바뀜)"},
+     "seen": "dev 영어 비행: 29.3초 추정 위치가 앞차로 넘어감, 28.8초 경보(바뀜 의심). 12-02 시연 비행: v2는 놓치고 v3가 29.4초 경보"},
     {"id": "fdev-A2-014", "run": "lists/dev", "title": "신호 대기열: 상자가 닮은 차로 바뀜",
-     "seen": "dev 비행: 18.5초 상자 바뀜. 영어는 29.3초에야 경보, 한국어는 경보 없음(감시기 놓침 사례)"},
+     "seen": "dev 비행: 18.5초 상자 바뀜. v2는 영어 29.5초에야 경보, 한국어는 놓침. v3는 두 언어 모두 18.2초 경보"},
     {"id": "fdev-A3-001", "run": "lists/dev", "title": "고가도로 아래 가림",
-     "seen": "dev 비행: 26.1초 목표 놓침, 26.7초 경보(소실)"},
+     "seen": "dev 비행: 26.1초 목표 놓침, 27.0초 경보(소실)"},
     {"id": "fdev-A2-028", "run": "lists/dev", "title": "처음 지정이 틀리는 장면(다른 색 차가 바로 앞)",
      "seen": "dev 비행: VLM이 다른 색의 차를 고름, 1.25초 지정 확인 경보"},
     {"id": "fdev-A2-040", "run": "lists/dev", "title": "처음 지정이 틀리는 장면 2",
@@ -70,16 +75,29 @@ TYPE_KO = {"first_pick": "처음 지정 의심 (고른 차의 색이 문장과 �
            "silent": "다른 차로 바뀐 것으로 의심됨",
            "identity_unknown": "닮은 차와 구분이 불확실함",
            "search_failed": "재탐색 실패: 예측한 곳에서 같은 색 차를 찾지 못함",
+           "redesignate_failed": "재지정 실패: 문장의 색과 맞는 차를 찾지 못함",
            None: "경보"}
 LIMITS = [
     "문장: 확인된 세 표현(차선, 가장 앞, 가장 뒤)과 색 9개, 차종 7개만 받습니다.",
     "장면: 기록된 공개 시험의 교통을 재생합니다(봉인 목록은 쓰지 않음). 실시간 임의 교통은 아닙니다.",
-    "감시기 v3 = v2 + 추정 바뀜 규칙. 새 공개 시험 112회: 오경보 12.5% (v2 8.9%), 조용한 바뀜·이탈 19/22 (v2 6/22). "
-    "v3는 봉인 본평가를 거치지 않았습니다 (v2 본평가: 오경보 2.4%, 조용한 바뀜·이탈 7/29).",
+    "{monitor}",
     "유형: 경보 2초 뒤 상자가 보인 비율로 확정합니다. 본평가에서 감지된 소실 4/4, 처음 지정 4/4, 바뀜 4/7이 맞았습니다.",
-    "대응: 경보 시 정지만 검증된 대응입니다. 가림 뒤 재탐색(실험)은 공개 시험 28회 중 1회만 진짜 목표를 다시 잡았습니다. 시점 이동은 없습니다.",
+    "대응: 경보가 나면 정지합니다. 처음 지정 의심이면 색이 맞는 차 중에서 다시 고릅니다(새 공개 시험: 경보가 난 틀린 지정 12회 중 "
+    "8회 바로잡음, 2회는 다른 틀린 차). 가림 뒤 재탐색(실험)은 28회 중 1회만 성공했습니다. 바뀜 의심 뒤의 회복과 시점 이동은 없습니다.",
     "VLM 지정은 시뮬레이터를 1.25초 멈추고 계산합니다(그동안 드론은 제자리).",
 ]
+LIMITS_MONITOR = {
+    "v3": "감시기 v3 = v2 + 추정 바뀜 규칙. 새 공개 시험 112회: 오경보 12.5% (v2 8.9%), 조용한 바뀜·이탈 19/22 (v2 6/22). "
+          "v3는 봉인 본평가를 거치지 않았습니다 (v2 본평가: 오경보 2.4%, 조용한 바뀜·이탈 7/29).",
+    "v2": "감시기 v2 (보정 문턱). 봉인 본평가: 오경보 2.4%, 조용한 바뀜·이탈 7/29. 새 공개 시험 112회: 오경보 8.9%, "
+          "조용한 바뀜·이탈 6/22 (v3는 19/22).",
+}
+
+
+def limits(monitor):
+    return [LIMITS_MONITOR[monitor] if x == "{monitor}" else x for x in LIMITS]
+
+
 RED, AMBER, GREEN_OK, WHITE = (40, 40, 230), (0, 190, 255), (80, 210, 80), (255, 255, 255)
 
 
@@ -97,6 +115,13 @@ def load_scenario(sc):
     if not found:
         raise ValueError(f"no open trial {sc['id']} in {sc['run']}")
     return found[0], dict(np.load(traffic / f"{sc['id']}.npz"))
+
+
+def redesignate_default():
+    """On by default only if its check on new open trials adopted it (scripts/demo_redesignate_check.py)."""
+    if not RULE_RD.exists():
+        return False
+    return json.loads(RULE_RD.read_text(encoding="utf-8")).get("adoption", {}).get("decision") == "adopted"
 
 
 def calibrated_tau():
@@ -125,13 +150,20 @@ class Overlay:
             state, colour = f"재탐색 중 ({(k - search.k0) * DT:.1f} / {search.search_s:.0f} s)", AMBER
         elif search is not None and search.found_at is not None and k - search.found_at < int(3 / DT):
             state, colour = "재탐색: 같은 색 차를 찾아 다시 잠금", GREEN_OK
+        elif rd_state(sh, k) == "picking":
+            a = sh.redesignate.attempt
+            state, colour = f"재지정: 색이 맞는 후보 {a.compatible}대 중에서 다시 고름 (정지)", AMBER
+        elif rd_state(sh, k) == "relocked":
+            state, colour = "재지정: 다시 잠금", GREEN_OK
         elif sh.held:
             state, colour = "정지: " + self.kind_text(sh, m), RED
         elif m.alarm[k] or (hasattr(sh, "extra") and sh.extra.alarm[k]):
-            state, colour = "경보(정지 안 함, 재개 직후): " + TYPE_KO.get(m.types[k] or None, "경보"), AMBER
+            kind = (m.types[k] or None) if m.alarm[k] else "silent"     # an extra (v3) alarm is declared silent
+            state, colour = "경보(정지 안 함, 재개 직후): " + TYPE_KO.get(kind, "경보"), AMBER
         else:
             state, colour = "추적 중", GREEN_OK
-        lines = [(f"t {k * DT:5.1f} s   감시 점수 {score:.6f} / 기준 {self.tau:.6f}   {state}", (10, 5), 15, colour, True)]
+        name = "v2 점수" if hasattr(sh, "extra") else "감시 점수"
+        lines = [(f"t {k * DT:5.1f} s   {name} {score:.6f} / 기준 {self.tau:.6f}   {state}", (10, 5), 15, colour, True)]
         # score bar: the share of the way from 0.99 to 1 (the alarm line is near the top of the rank scale)
         x0, x1, y = 700, w - 12, 34
         frac = np.clip((score - 0.99) / 0.01, 0, 1)
@@ -142,7 +174,8 @@ class Overlay:
         if sh.held:
             cv2.rectangle(img, (2, 2), (w - 3, img.shape[0] - 3), RED, 4)
             screen.band(img[:, :w], 190, 290, alpha=0.6)
-            lines += [("경보 — 드론 정지", (30, 200), 30, RED, True),
+            extra = hasattr(sh, "extra") and sh.extra.alarm[sh.held_at] and not m.alarm[sh.held_at]
+            lines += [("경보 — 드론 정지" + ("  (v3 추정 바뀜 규칙)" if extra else ""), (30, 200), 30, RED, True),
                       (self.kind_text(sh, m), (30, 242), 22, WHITE, True),
                       (f"경보 시각 {sh.held_at * DT:.2f} s.  '추적 재개'로 다시 따라갈 수 있습니다.", (30, 270), 15,
                        (220, 220, 220), False)]
@@ -152,14 +185,26 @@ class Overlay:
     @staticmethod
     def kind_text(sh, m):
         """The alarm's type: confirmed 2 s after the alarm by a version 2 rule (monitor_v2.confirm)."""
-        if sh.kind == "search_failed":
-            return TYPE_KO["search_failed"]
+        if sh.kind in ("search_failed", "redesignate_failed"):
+            return TYPE_KO[sh.kind]
         if getattr(m, "version", 1) >= 2:
             final = sh.confirmed_at(sh.held_at) if hasattr(sh, "confirmed_at") else m.confirmed_at(sh.held_at)
             if final is None:
                 return TYPE_KO.get(sh.kind, "경보") + "  (유형 확인 중)"
             return TYPE_KO.get(final, "경보")
         return TYPE_KO.get(sh.kind, "경보")
+
+
+def rd_state(sh, k):
+    """The re-designation's phase for the screen: 'picking' (locked on, the drone still holds), 'relocked' (the 3 s
+    after it follows again), or None."""
+    rd = getattr(sh, "redesignate", None)
+    if rd is None or rd.state != "locked":
+        return None
+    a = rd.attempt
+    if k < a.release_tick:
+        return "picking"
+    return "relocked" if k - a.release_tick < int(3 / DT) else None
 
 
 class Engine:
@@ -219,9 +264,12 @@ class Engine:
             rp.destroy()
             self.world.tick()
 
-    def fly(self, sc, cmd, show, video=None, search=False):
-        """One flight. `show(k, image)` gets every composed frame with the monitor overlay. `search`: after an alarm
-        confirmed as a loss, look for the target where it should be (src/car_follow/reacquire.py)."""
+    def fly(self, sc, cmd, show, video=None, search=False, redesignate=False, stop_after_pick=False):
+        """One flight. `show(k, image)` gets every composed frame with the monitor overlay (None: no screen at all,
+        for batch checks). `search`: after an alarm confirmed as a loss, look for the target where it should be
+        (src/car_follow/reacquire.py). `redesignate`: after a first-pick alarm, pick again among the cars of a
+        compatible colour (src/car_follow/redesignate.py). `stop_after_pick` (batch checks of the re-designation):
+        end the flight just after the lock-on when no first-pick alarm held the drone."""
         trial, rec = load_scenario(sc)
         request = first_pick.Request(self.picker, cmd.sentence, first_pick.seed_for(trial["id"], cmd.language),
                                      self.threshold, prompt="v2")
@@ -231,13 +279,43 @@ class Engine:
             self.sh = shadow_mod.Shadow(self.rule, len(rec["pos"]), cmd.family, None, chosen_only=True, act=True)
         sh = self.sh
         sh.search = Reacquire(cmd.family, self.rule["colour_rule"], DT) if search else None
+        rd = sh.redesignate = (Redesignate(self.picker, cmd.sentence, first_pick.seed_for(trial["id"], cmd.language),
+                                           self.threshold, cmd.family, self.rule["colour_rule"], DT)
+                               if redesignate else None)
+
+        def redesignate_step(k, bgr, dets):
+            found = None
+            if rd.state == "idle" and sh.held and sh.kind == "first_pick":
+                found = rd.start(k, np.ascontiguousarray(bgr[:, :, ::-1]), bgr, dets)
+            elif rd.state == "handoff":
+                found = rd.step(k, dets)
+            if rd.state == "failed" and sh.held and sh.kind == "first_pick":
+                sh.kind = "redesignate_failed"
+            if found is not None:
+                sh.quiet_until = rd.attempt.release_tick + int(round(2.0 / DT))
+                if hasattr(sh, "relock"):
+                    sh.relock(k)
+                return found
+            if rd.state == "locked" and sh.held and sh.kind == "first_pick" and k >= rd.attempt.release_tick:
+                sh.held = False
+            return None
 
         def responder(k, bgr, dets, filt):
+            if stop_after_pick and (rd is None or rd.state == "idle") and request.record is not None:
+                lock = request.record.get("lock_tick")
+                if lock is not None and k > lock + 1 and not (sh.held and sh.kind == "first_pick"):
+                    raise Abort()
+            if stop_after_pick and rd is not None and rd.state == "failed":
+                raise Abort()     # nothing more to score: the drone stays held
+            if rd is not None:
+                found = redesignate_step(k, bgr, dets)
+                if found is not None:
+                    return found, None
             s = sh.search
             if s is None:
                 return None, None
             if s.state in ("idle", "found") and sh.held and sh.kind != "search_failed":
-                final = sh.mon.confirmed_at(sh.held_at)
+                final = (sh.confirmed_at if hasattr(sh, "confirmed_at") else sh.mon.confirmed_at)(sh.held_at)
                 if final in ("loss", "loss_view") and filt is not None and filt.position is not None:
                     s.start(k, filt)
                     sh.held = False
@@ -268,13 +346,15 @@ class Engine:
             t_wall.append(time.monotonic())
             if writer is not None:
                 writer.write(img)
-            show(k, img)
+            if show is not None:
+                show(k, img)
 
         aborted = False
+        screen_on = show is not None or video is not None
         try:
-            ev, log, wall = fly_trial(self.client, self.world, trial, rec, 3, "on", self.raster, None, False,
-                                      self.det, request=request, shadow=self.sh, display=display,
-                                      responder=responder)
+            ev, log, wall = fly_trial(self.client, self.world, trial, rec, 3, "on", self.raster if screen_on else None,
+                                      None, False, self.det, request=request, shadow=self.sh,
+                                      display=display if screen_on else None, responder=responder)
         except Abort:
             aborted, ev = True, None
         finally:
@@ -296,6 +376,8 @@ class Engine:
                   "rule": RULE.name if self.monitor == "v2" else f"{RULE.name} + {RULE_V3.name}",
                   "monitor": self.monitor,
                   "search": self.search_result(sh.search, ev),
+                  "first_pick_right": pick.get("right"),
+                  "redesignate": self.redesignate_result(rd, ev),
                   "first_alarm_s": None if not all_alarm.any() else round(float(np.flatnonzero(all_alarm)[0] * DT), 2),
                   "ticks_per_s": round(len(t_wall) / max(t_wall[-1] - t_wall[0], 1e-6), 1) if len(t_wall) > 1 else None,
                   "monitor_ms_mean": round(1000 * float(self.sh.seconds[self.sh.seconds > 0].mean()), 4)
@@ -306,6 +388,25 @@ class Engine:
         (OUT / "sessions" / f"{stamp}_{sc['id']}.json").write_text(json.dumps(result, indent=1, ensure_ascii=False,
                                                                              default=str), encoding="utf-8")
         return result
+
+    @staticmethod
+    def redesignate_result(rd, ev):
+        """The re-designation and, scored afterwards from the simulator (never used in flight), whether the car locked
+        on is the trial's target: the box's owner over the 2 s after the lock-on (>= 80%: the target), and the share of
+        the rest of the flight with the box on the target (ticks with a box)."""
+        if rd is None or rd.attempt is None:
+            return None
+        out = rd.record()
+        a = rd.attempt
+        if a.lock_tick is not None and ev is not None:
+            own = ev["owner"][a.lock_tick + 1:a.lock_tick + 1 + int(2 / DT)]
+            own = own[own >= 0]
+            out["target_in_box_share"] = round(float(np.mean(own == 0)), 3) if len(own) else None
+            out["reacquired_target"] = bool(len(own) and np.mean(own == 0) >= 0.8)
+            rest = ev["owner"][a.lock_tick + 1:]
+            rest = rest[rest >= 0]
+            out["rest_target_share"] = round(float(np.mean(rest == 0)), 3) if len(rest) else None
+        return out
 
     @staticmethod
     def search_result(search, ev):
@@ -334,7 +435,7 @@ def run_window(args):
     from PIL import Image, ImageTk
 
     root = tk.Tk()
-    root.title("자연어 지시 드론 추적과 실패 경보 (CARLA 시연)")
+    root.title(f"자연어 지시 드론 추적과 실패 경보 (CARLA 시연, 감시기 {args.monitor})")
     frames, logs, jobs = queue.Queue(maxsize=2), queue.Queue(), queue.Queue()
     state = {"engine": None, "flying": False}
 
@@ -360,6 +461,9 @@ def run_window(args):
     search_var = tk.BooleanVar(value=False)
     ttk.Checkbutton(top, text="가림 뒤 재탐색 (실험: 공개 시험 28회 중 1회 성공)", variable=search_var).grid(
         row=0, column=5, sticky="e")
+    rd_var = tk.BooleanVar(value=redesignate_default() if args.redesignate is None else args.redesignate == "on")
+    ttk.Checkbutton(top, text="처음 지정 의심 뒤 재지정 (색이 맞는 차 중에서 다시 고름)", variable=rd_var).grid(
+        row=0, column=6, sticky="e")
     check_var = tk.StringVar(value="문장을 입력하고 Enter로 확인하세요.")
     ttk.Label(top, textvariable=check_var, foreground="#225", wraplength=1380, justify="left").grid(
         row=2, column=0, columnspan=6, sticky="w", pady=(4, 0))
@@ -372,7 +476,8 @@ def run_window(args):
     bottom.pack(fill="x")
     status_var = tk.StringVar(value="")
     ttk.Label(bottom, textvariable=status_var, font=("Malgun Gothic", 10, "bold")).pack(anchor="w")
-    ttk.Label(bottom, text="제한사항:  " + "  /  ".join(LIMITS), foreground="#a33", wraplength=1420,
+    limits_text = "제한사항:  " + "  /  ".join(limits(args.monitor))
+    ttk.Label(bottom, text=limits_text, foreground="#a33", wraplength=1420,
               justify="left").pack(anchor="w")
 
     def scenario():
@@ -406,7 +511,7 @@ def run_window(args):
                     job = jobs.get()
                     if job is None:
                         break
-                    kind, s, c, srch = job
+                    kind, s, c, srch, redo = job
                     try:
                         if kind == "preview":
                             img, trial = eng.preview(s)
@@ -417,7 +522,7 @@ def run_window(args):
                         else:
                             state["flying"] = True
                             logs.put(f"비행 중: {s['id']} \"{c.sentence}\"")
-                            r = eng.fly(s, c, show, search=srch)
+                            r = eng.fly(s, c, show, search=srch, redesignate=redo)
                             logs.put("비행 끝" + (" (중지함)" if r["aborted"] else "") +
                                      f": 경보 {r['alarms'] or '없음'}, {r['ticks_per_s']} tick/s, "
                                      f"감시기 {r['monitor_ms_mean']} ms/tick")
@@ -441,13 +546,25 @@ def run_window(args):
             auto["step"] = 1
         elif auto["step"] == 1 and example_var.get():
             sent_var.set(args.selftest)
+            if checked() is None:      # refused: keep the message, save and close
+                auto["step"] = 3
+                return
             on_fly()
             auto["step"] = 2
         elif auto["step"] == 2 and state["flying"]:
             auto["step"] = 3
         elif auto["step"] == 3 and not state["flying"]:
+            auto["step"] = 3.5     # one more round of messages before saving
+        elif auto["step"] == 3.5:
             root.update()
-            ImageTk.getimage(canvas.image).convert("RGB").save(auto_dir / "window_last.jpg")
+            auto_dir.mkdir(parents=True, exist_ok=True)
+            if getattr(canvas, "image", None) is not None:
+                ImageTk.getimage(canvas.image).convert("RGB").save(auto_dir / "window_last.jpg")
+            texts = {"title": root.title(), "scenario": sc_var.get(), "seen": seen_var.get(),
+                     "sentence": sent_var.get(), "check": check_var.get(), "example": example_var.get(),
+                     "status": status_var.get(), "limits": limits_text}
+            (auto_dir / "window_texts.json").write_text(json.dumps(texts, indent=1, ensure_ascii=False),
+                                                        encoding="utf-8")
             on_close()
             auto["step"] = 4
 
@@ -466,8 +583,6 @@ def run_window(args):
                 ImageTk.getimage(photo).convert("RGB").save(auto_dir / f"window_{auto['shown']:05d}.jpg")
         except queue.Empty:
             pass
-        if args.selftest:
-            selftest()
         while True:
             try:
                 msg = logs.get_nowait()
@@ -477,18 +592,20 @@ def run_window(args):
                 example_var.set(msg[1])
             else:
                 status_var.set(msg)
+        if args.selftest:      # after the messages, so the saved texts carry the flight's last status
+            selftest()
         root.after(15, poll)
 
     def on_preview():
         if state["engine"] is None or state["flying"]:
             return
-        jobs.put(("preview", scenario(), None, False))
+        jobs.put(("preview", scenario(), None, False, False))
 
     def on_fly(*_):
         c = checked()
         if c is None or state["engine"] is None or state["flying"]:
             return
-        jobs.put(("fly", scenario(), c, bool(search_var.get())))
+        jobs.put(("fly", scenario(), c, bool(search_var.get()), bool(rd_var.get())))
 
     def on_resume():
         eng = state["engine"]
@@ -538,7 +655,8 @@ def run_once(args):
             OUT.mkdir(parents=True, exist_ok=True)
             cv2.imwrite(str(OUT / f"preview_{sc['id']}.jpg"), img)
             print("example sentences:", trial["sentence"]["en"], "/", trial["sentence"]["ko"])
-        r = eng.fly(sc, cmd, show, video=args.video, search=args.search)
+        redo = redesignate_default() if args.redesignate is None else args.redesignate == "on"
+        r = eng.fly(sc, cmd, show, video=args.video, search=args.search, redesignate=redo)
     print(json.dumps(r, indent=1, ensure_ascii=False, default=str))
 
 
@@ -557,6 +675,9 @@ def main():
                    help="window: preview --selftest-id, fly this sentence, save the shown images, close")
     p.add_argument("--selftest-id", default="fdev-A3-001")
     p.add_argument("--no-start", action="store_true", help="use a simulator that is already running")
+    p.add_argument("--redesignate", choices=["on", "off"], default=None,
+                   help="after a first-pick alarm, pick again among the cars of the sentence's colour (default: on "
+                        "only if its check adopted it, outputs/failure_map/redesignate_rule.json)")
     p.add_argument("--monitor", choices=["v2", "v3"], default=DEFAULT_MONITOR,
                    help="v2, or v3 = v2 + the estimate-switch rule (docs/failure_map.md 14)")
     args = p.parse_args()

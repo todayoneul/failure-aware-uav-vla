@@ -1,0 +1,68 @@
+{
+ "params": {
+  "colour_max": 0.5,
+  "seed_shift": 7919,
+  "delay_s": 1.25,
+  "monitor": "v3"
+ },
+ "dev": {
+  "flights": 22,
+  "wrong_picks": 18,
+  "wrong_picks_alarmed": 18,
+  "right_picks_alarmed": 4,
+  "wrong_pick_outcomes": {
+   "target": 18
+  },
+  "right_pick_outcomes": {
+   "other_car": 2,
+   "target": 2
+  }
+ },
+ "dev_set": [
+  "fdev-A2-028",
+  "fdev-A2-040",
+  "fdev-A3-006",
+  "fdevx-A2-032",
+  "fdevx-A2-037",
+  "fdevx-A2-046",
+  "fdevx-A2-052",
+  "fdevx-A2-055",
+  "gen-A2-13",
+  "gen-A2-16",
+  "gen-A2-25"
+ ],
+ "check_run": "open4_a2",
+ "selection": "Designed before any flight: the VLM chooses among the candidates of a compatible colour (G1c < 0.5, the search's gate), one candidate is taken as it is, none leaves the drone held. Dev (22 flights): the 18 alarmed wrong picks all ended on the target; of the 4 alarmed right picks, 2 kept the target and 2 (fdev-A3-006, the target's colour misread in the overpass shade) moved to another car. A gate at the frozen VLM ambiguity threshold (log(p1/p2) 8.173) was looked at and not used: it would stop both moves but also 10 of the 18 recoveries (re-pick log ratios 0.76-7.78), and a lower value would be fitted to one trial. No parameter was changed after the dev flights.",
+ "check_generation": "make_failure_trials.py pilot --conditions A2 --count 40 --seed-offset 7600 --name open4_a2 (generated after this file is written)",
+ "adoption_rule": "Written before the check trials exist. On the check flights whose first pick raised the alarm: (1) re-designation locks on to the trial's target in at least half of the alarmed wrong picks, and (2) it moves fewer flights from the target to another car (alarmed right picks ending on another car) than it moves onto the target. Both: the demo program re-designates after a first-pick alarm by default; otherwise it only stops, and the result is recorded as it is.",
+ "code_sha256": {
+  "src/car_follow/redesignate.py": "4cf74a9d3931765027a9c4cc7028042e82aaf757fa83d6904afd0a10b6d17a03",
+  "scripts/demo_redesignate_check.py": "0f22aebefb7a49fad8e898dbea970afb28435d89960add5b4b46b9a2f5c29298",
+  "src/car_follow/shadow_v3.py": "e546c67452ee164a7f488757fc318c9b9e742b64935b9aa3da43faa924743523"
+ },
+ "check_runs_log": [
+  {
+   "run": "open4_a2",
+   "date": "2026-12-03 15:04",
+   "summary": {
+    "flights": 80,
+    "wrong_picks": 20,
+    "wrong_picks_alarmed": 12,
+    "right_picks_alarmed": 2,
+    "wrong_pick_outcomes": {
+     "other_car": 2,
+     "target": 8,
+     "failed": 2
+    },
+    "right_pick_outcomes": {
+     "target": 2
+    }
+   }
+  }
+ ],
+ "adoption": {
+  "target_at_least_half": true,
+  "harm_less_than_gain": true,
+  "decision": "adopted"
+ }
+}

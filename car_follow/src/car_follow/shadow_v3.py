@@ -46,6 +46,13 @@ class ShadowV3(shadow.Shadow):
         while self.pending3 and self.pending3[0] + self.defer <= k:
             self._confirm(self.pending3.pop(0), k)
 
+    def relock(self, k):
+        """A new target track (re-designation, src/car_follow/redesignate.py): the extra rule's residual baseline
+        belonged to the old track, so it starts again from this tick."""
+        self.extra.good = []
+        self.extra.run = 0
+        self.extra.set_lock(k)
+
     def _confirm(self, a, k):
         self.confirmed3.append((a, "silent", monitor_v2.confirm("silent", a, self.mon.box_present[:k + 1], None,
                                                                 self.mon.tau)))
