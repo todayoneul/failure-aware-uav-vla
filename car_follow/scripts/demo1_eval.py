@@ -57,11 +57,14 @@ WARMUP_TICKS = 2   # camera warm-up before each trial (see fly_trial)
 
 
 def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, video=None, measure=False,
-              det=None, probe=None, request=None, shadow=None):
+              det=None, probe=None, request=None, shadow=None, display=None, responder=None):
     """`det`: the config 2 and 3 detector (detector.make). `request`: config 3's first pick (first_pick.Request).
     `probe(k, bgr, ids_img, replay, rec, state)`: called every tick with the drone's RGB frame
     (scripts/demo1_detector_check.py). `shadow`: stage 4's monitor, record only (src/car_follow/shadow.py); it reads
-    the tick's fields and frame and changes nothing."""
+    the tick's fields and frame and changes nothing, unless it holds the drone (`shadow.held`, the demo program's stop
+    on alarm: scripts/demo_app.py). `display(k, image)`: gets the composed screen every tick (the demo program).
+    `responder(k, bgr, dets, follow_filter)` (the demo program's search after a loss, src/car_follow/reacquire.py)
+    returns (a detection to lock on to, or None; a (position, yaw, aim) to follow meanwhile, or None)."""
     """One trial on replayed traffic. Returns the per-tick evidence, the drone log and the wall time."""
     ticks = len(rec["pos"])
     cam = trials.CAMERA
@@ -90,19 +93,24 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
     if guard is not None:
         cams["depth"] = sim.camera(world, "sensor.camera.depth", dcam.width, dcam.height, dcam.fov, depth_pose())
     writer = scr = view = None
-    need_rgb = bool(video) or probe is not None or config == 3 or (config == 2 and det is not None
-                                                                   and det.name != "gt")
+    map_car = 0     # the car the map and chase view mark (the trial's target; the demo program: the followed car)
+    need_rgb = (bool(video) or display is not None or probe is not None or config == 3
+                or (config == 2 and det is not None and det.name != "gt"))
     if need_rgb:
         cams["rgb"] = sim.camera(world, "sensor.camera.rgb", cam["width"], cam["height"], cam["fov"], pose())
-    if video:
+    if video or display is not None:
         cams["chase"] = sim.camera(world, "sensor.camera.rgb", *screen.SIDE, cam["fov"], pose())
-        writer = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*"mp4v"), HZ, screen.SIZE)
+        if video:
+            writer = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*"mp4v"), HZ, screen.SIZE)
         given = None
+        sentences = (trial["sentence"]["en"], trial["sentence"]["ko"])
         if request is not None:   # config 3 flies one language: show that sentence and the pick (display only)
-            given = "ko" if request.sentence == trial["sentence"]["ko"] else "en"
+            given = "ko" if any("가" <= c <= "힣" for c in request.sentence) else "en"
+            sentences = (request.sentence, sentences[1]) if given == "en" else (sentences[0], request.sentence)
             view = pick_view.PickView(request.threshold, request.delay_s, DT)
-        scr = screen.Screen(raster, trial["sentence"]["en"], trial["sentence"]["ko"], hz=HZ, fov=cam["fov"],
-                            given=given)
+            if display is not None:
+                view.lost_note = ["추적 트랙 없음"]
+        scr = screen.Screen(raster, *sentences, hz=HZ, fov=cam["fov"], given=given)
     ev = {"owner": np.full(ticks, -1), "share": np.zeros(ticks), "target_px": np.zeros(ticks, int),
           "box": np.full((ticks, 4), np.nan), "perceive_s": np.zeros(ticks), "hidden_by": np.full(ticks, -1),
           "offset": np.zeros(ticks), "need_path": np.zeros(ticks), "need_los": np.zeros(ticks),
@@ -208,6 +216,12 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
                     ev["target_score"][k] = live.score
                 ev["track_id"][k] = target_track_id if live is not None else -1
                 flog.after(k, dets, mot.tracks, target_track_id)
+                override = None
+                if responder is not None:
+                    found, override = responder(k, bgr, dets, follow_filter)
+                    picked = mot.adopt(found, DT) if found is not None else None
+                    if picked is not None:
+                        target_track_id, follow_filter, override = picked.id, picked.filter, None
                 if follow_filter is not None:
                     tpos = follow_filter.position
                     tyaw = follow_filter.yaw if follow_filter.yaw is not None else state.yaw
@@ -215,6 +229,8 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
                     ev["est_pos"][k] = tpos
                 else:
                     tpos = None
+                if override is not None:      # searching: follow the predicted point (not an estimate)
+                    tpos, tyaw, aim = override[0], (override[1] if override[1] is not None else state.yaw), override[2]
             ev["perceive_s"][k] = time.monotonic() - p0
             offset = 0.0
             if guard is not None and tpos is not None:
@@ -253,8 +269,14 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
                 log[key][k] = val
             log["yaw"][k], log["pitch"][k] = state.yaw, state.pitch
             if shadow is not None:
-                shadow.step(k, shadow_mod.row_at(k, ev, flog, log), np.ascontiguousarray(bgr[:, :, ::-1]))
-            if writer is not None:
+                shadow.step(k, shadow_mod.row_at(k, ev, flog, log),
+                            np.ascontiguousarray(bgr[:, :, ::-1]) if shadow.frame else None)
+                if getattr(shadow, "held", False):   # the demo program's stop on alarm: hover where it is
+                    cmd, goal = drone.Command(np.zeros(3), state.yaw, state.pitch), state.position.copy()
+                    log["goal"][k], log["command"][k] = goal, cmd.velocity
+            if scr is not None:
+                if display is not None and ev["owner"][k] >= 0:   # the demo: the map marks the car in the box
+                    map_car = int(ev["owner"][k])
                 cars = [(rec["pos"][k, i], rec["rot"][k, i], rec["box_center"][i], rec["box_extent"][i],
                          str(rec["kind"][i])) for i in range(len(rp.ids))]
                 err = float(np.linalg.norm(state.position - follow.goal_point(track["position"][k], track["yaw"][k])
@@ -270,21 +292,24 @@ def fly_trial(client, world, trial, rec, config, guard_mode="on", raster=None, v
                     # the pick's tick: what the VLM saw in its first question, with its answer (display only)
                     still = pick_view.still(bgr.copy(), request.record, request.threshold, request.sentence, given)
                     ok, png = cv2.imencode(".png", still)
-                    if ok:
+                    if ok and video:
                         Path(video).with_name(Path(video).stem + "_pick.png").write_bytes(png.tobytes())
                 status = (f"t {k * DT:4.1f} s    config {config}    box on "
                           f"{'target' if owner == 0 else ('none' if owner < 0 else rec['kind'][owner])}"
                           f"    goal error {err:4.1f} m{climb}")
                 img = scr.frame(bgr, sim.bgr(sim.frame_at(cams["chase"][1], frame)),
                                 screen.Camera(eye, cyaw, cpitch, *screen.SIDE, cam["fov"]), state.position,
-                                state.yaw, state.pitch, cars, 0, *lock_label(config, ev, k, target_id, box,
+                                state.yaw, state.pitch, cars, map_car, *lock_label(config, ev, k, target_id, box,
                                                                               state.position, aim),
                                 status, goal, **lock_overrides(config, box, state.position, aim))
                 if view is not None:
                     view.carry(request.record, dets)
                     view.draw(img[:, :screen.FIRST[0]], k, request.record, bool(ev["track_id"][k] >= 0),
                               pick_view.climb(offset, scorer.ACTIVE_M))
-                writer.write(img)
+                if writer is not None:
+                    writer.write(img)
+                if display is not None:
+                    display(k, img)
             state = drone.step(state, cmd, limits, DT)
         wall = time.monotonic() - w0
     finally:
@@ -457,6 +482,8 @@ def main():
                    help="with --failure-run: only the trials whose event happened (default), or all")
     p.add_argument("--shadow", default=None, nargs="?", const="outputs/failure_map/monitor_rule.json",
                    help="config 3: run the frozen stage 4 monitor in flight, record only (docs/monitor_plan.md 4.6)")
+    p.add_argument("--shadow-chosen", action="store_true",
+                   help="with --shadow: compute only the chosen signals (src/car_follow/live_monitor.py)")
     p.add_argument("--no-start", action="store_true")
     args = p.parse_args()
     args.detector = args.detector or ("rfdetr-small" if args.config == 3 else "gt")
@@ -501,7 +528,7 @@ def main():
         if args.shadow:
             from src.car_follow.appearance import Appearance
             shadow_rule = json.loads((ROOT / args.shadow).read_text(encoding="utf-8"))
-            shadow_app = Appearance()
+            shadow_app = None if args.shadow_chosen else Appearance()
         for trial in chosen if chosen is not None else select(args.split, args.ids, args.open_sealed):
             rec = dict(np.load(traffic / f"{trial['id']}.npz"))
             for lang in langs:
@@ -512,7 +539,8 @@ def main():
                     picker, trial["sentence"][lang], first_pick.seed_for(trial["id"], lang), threshold,
                     prompt=args.prompt)
                 shadow = None if shadow_rule is None else shadow_mod.Shadow(
-                    shadow_rule, len(rec["pos"]), colour_check.sentence_family(trial["sentence"]["en"]), shadow_app)
+                    shadow_rule, len(rec["pos"]), colour_check.sentence_family(trial["sentence"]["en"]), shadow_app,
+                    chosen_only=args.shadow_chosen)
                 ev, log, wall = fly_trial(client, world, trial, rec, args.config, args.guard, raster, video,
                                           args.measure, det, request=request, shadow=shadow)
                 row = flight_row(rec, ev, log, wall, args.config, args.guard, request)
@@ -547,6 +575,7 @@ def main():
         result["failure_run"] = args.failure_run
     if args.shadow:
         result["shadow_rule"] = args.shadow
+        result["shadow_chosen"] = bool(args.shadow_chosen)
     (OUT / f"{name}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     print(f"wrote {(OUT / f'{name}.json').relative_to(ROOT)}, elapsed {time.monotonic() - t0:.0f} s")
 

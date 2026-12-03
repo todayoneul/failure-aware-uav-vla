@@ -1,0 +1,49 @@
+{
+ "runs": {
+  "config3_fdev": "fit",
+  "config3_fdevx": "fit",
+  "config3_a2_tight_rate": "check",
+  "config3_tight_queue": "check",
+  "config3_final_confirm_rates_nvidia": "check",
+  "config3_step4_label_check": "check",
+  "config3_cut_behind": "check",
+  "config3_a4_dev2_guard-on_rfdetr-small_qlora1": "check",
+  "config3_faux": "check"
+ },
+ "differences": [],
+ "fit": {
+  "flights_with_lock": 256,
+  "false_alarm_flights": 24,
+  "alarm_ticks": 37137
+ },
+ "check": {
+  "flights_with_lock": 196,
+  "false_alarm_flights": 11,
+  "alarm_ticks": 16369
+ },
+ "frozen": {
+  "fit_false_alarm": {
+   "k": 24,
+   "n": 256,
+   "rate": 0.0938,
+   "ci95": [
+    0.061,
+    0.1363
+   ]
+  },
+  "check_false_alarm": {
+   "k": 11,
+   "n": 196,
+   "rate": 0.0561,
+   "ci95": [
+    0.0283,
+    0.0982
+   ]
+  }
+ },
+ "ms_per_tick": {
+  "live": 0.0643,
+  "monitor_stream_layers_2_3": 0.1757,
+  "ticks": 542400
+ }
+}

@@ -77,6 +77,8 @@ class PickView:
         self.text = screen.Text()
         self.threshold, self.delay_s, self.dt = threshold, delay_s, dt
         self.boxes = None
+        self.lost_note = ["목표를 놓침: 마지막 추정 위치 뒤에서 대기", "(다시 찾기는 데모 1 범위 밖)"]   # the demo program
+        # replaces it: it shows its own monitor state (scripts/demo_app.py)
 
     def carry(self, record, dets):
         """Keep the numbered boxes on their cars while the drone waits for the lock."""
@@ -113,7 +115,7 @@ class PickView:
                     + (f"log(p1/p2) {record['log_ratio']:.2f}" if record["log_ratio"] is not None else "log(p1/p2) 없음")
                     + f" · {SIGNAL[record['signal']]}"]
             if ph == TRACK and not tracking:
-                body += ["목표를 놓침: 마지막 추정 위치 뒤에서 대기", "(다시 찾기는 데모 1 범위 밖)"]
+                body += self.lost_note
             self.panel(image, lines, body, size=14)
             if ph == LOCK:
                 self.banner(image, lines, "락온", w)

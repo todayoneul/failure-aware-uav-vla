@@ -1,0 +1,680 @@
+{
+ "version": 3,
+ "params": {
+  "base_s": 10.0,
+  "base_min": 20,
+  "jump_m": 1.25,
+  "sep_m": 2.5,
+  "neighbour_hits": 20,
+  "persist": 1
+ },
+ "v2_tau": 0.9999513909882188,
+ "dev_runs": [
+  "config3_fdev",
+  "config3_fdevx",
+  "config3_frep1_fdev",
+  "config3_frep1_fdevx",
+  "config3_frep2_fdev",
+  "config3_frep2_fdevx",
+  "config3_a2_tight_rate",
+  "config3_tight_queue",
+  "config3_open2_a2",
+  "config3_open2_mix",
+  "config3_faux",
+  "config3_final_confirm_rates_nvidia"
+ ],
+ "dev": {
+  "v2": {
+   "flights": 532,
+   "groups": {
+    "silent": {
+     "rate": {
+      "k": 18,
+      "n": 61,
+      "rate": 0.2951,
+      "ci95": [
+       0.1852,
+       0.4257
+      ]
+     },
+     "within_5s": {
+      "k": 17,
+      "n": 61,
+      "rate": 0.2787,
+      "ci95": [
+       0.1715,
+       0.4083
+      ]
+     },
+     "delay_s_median": 0.38,
+     "declared": {
+      "loss": 12,
+      "silent": 6
+     },
+     "type_accuracy": {
+      "k": 6,
+      "n": 18,
+      "rate": 0.3333,
+      "ci95": [
+       0.1334,
+       0.5901
+      ]
+     }
+    },
+    "loss": {
+     "rate": {
+      "k": 86,
+      "n": 86,
+      "rate": 1.0,
+      "ci95": [
+       0.958,
+       1.0
+      ]
+     },
+     "within_5s": {
+      "k": 86,
+      "n": 86,
+      "rate": 1.0,
+      "ci95": [
+       0.958,
+       1.0
+      ]
+     },
+     "delay_s_median": 0.85,
+     "declared": {
+      "loss": 86
+     },
+     "type_accuracy": {
+      "k": 86,
+      "n": 86,
+      "rate": 1.0,
+      "ci95": [
+       0.958,
+       1.0
+      ]
+     }
+    },
+    "first_pick": {
+     "rate": {
+      "k": 22,
+      "n": 30,
+      "rate": 0.7333,
+      "ci95": [
+       0.5411,
+       0.8772
+      ]
+     },
+     "within_5s": {
+      "k": 22,
+      "n": 30,
+      "rate": 0.7333,
+      "ci95": [
+       0.5411,
+       0.8772
+      ]
+     },
+     "delay_s_median": 1.25,
+     "declared": {
+      "first_pick": 18,
+      "loss": 4
+     },
+     "type_accuracy": {
+      "k": 18,
+      "n": 22,
+      "rate": 0.8182,
+      "ci95": [
+       0.5972,
+       0.9481
+      ]
+     }
+    }
+   },
+   "silent_kinds": {
+    "switch_estimate": {
+     "k": 9,
+     "n": 47,
+     "rate": 0.1915,
+     "ci95": [
+      0.0915,
+      0.3326
+     ]
+    },
+    "switch_box": {
+     "k": 2,
+     "n": 7,
+     "rate": 0.2857,
+     "ci95": [
+      0.0367,
+      0.7096
+     ]
+    },
+    "drift": {
+     "k": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.5904,
+      1.0
+     ]
+    }
+   },
+   "false_alarm": {
+    "k": 19,
+    "n": 532,
+    "rate": 0.0357,
+    "ci95": [
+     0.0216,
+     0.0552
+    ]
+   }
+  },
+  "v3": {
+   "flights": 532,
+   "groups": {
+    "silent": {
+     "rate": {
+      "k": 59,
+      "n": 61,
+      "rate": 0.9672,
+      "ci95": [
+       0.8865,
+       0.996
+      ]
+     },
+     "within_5s": {
+      "k": 59,
+      "n": 61,
+      "rate": 0.9672,
+      "ci95": [
+       0.8865,
+       0.996
+      ]
+     },
+     "delay_s_median": -0.15,
+     "declared": {
+      "loss": 9,
+      "silent": 50
+     },
+     "type_accuracy": {
+      "k": 50,
+      "n": 59,
+      "rate": 0.8475,
+      "ci95": [
+       0.7301,
+       0.9278
+      ]
+     }
+    },
+    "loss": {
+     "rate": {
+      "k": 86,
+      "n": 86,
+      "rate": 1.0,
+      "ci95": [
+       0.958,
+       1.0
+      ]
+     },
+     "within_5s": {
+      "k": 86,
+      "n": 86,
+      "rate": 1.0,
+      "ci95": [
+       0.958,
+       1.0
+      ]
+     },
+     "delay_s_median": 0.85,
+     "declared": {
+      "loss": 86
+     },
+     "type_accuracy": {
+      "k": 86,
+      "n": 86,
+      "rate": 1.0,
+      "ci95": [
+       0.958,
+       1.0
+      ]
+     }
+    },
+    "first_pick": {
+     "rate": {
+      "k": 22,
+      "n": 30,
+      "rate": 0.7333,
+      "ci95": [
+       0.5411,
+       0.8772
+      ]
+     },
+     "within_5s": {
+      "k": 22,
+      "n": 30,
+      "rate": 0.7333,
+      "ci95": [
+       0.5411,
+       0.8772
+      ]
+     },
+     "delay_s_median": 1.25,
+     "declared": {
+      "first_pick": 18,
+      "loss": 4
+     },
+     "type_accuracy": {
+      "k": 18,
+      "n": 22,
+      "rate": 0.8182,
+      "ci95": [
+       0.5972,
+       0.9481
+      ]
+     }
+    }
+   },
+   "silent_kinds": {
+    "switch_estimate": {
+     "k": 46,
+     "n": 47,
+     "rate": 0.9787,
+     "ci95": [
+      0.8871,
+      0.9995
+     ]
+    },
+    "switch_box": {
+     "k": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4213,
+      0.9964
+     ]
+    },
+    "drift": {
+     "k": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.5904,
+      1.0
+     ]
+    }
+   },
+   "false_alarm": {
+    "k": 43,
+    "n": 532,
+    "rate": 0.0808,
+    "ci95": [
+     0.0591,
+     0.1073
+    ]
+   }
+  },
+  "extra_ms_per_tick_mean": 0.0613
+ },
+ "check_runs": [
+  "config3_open3_a2",
+  "config3_open3_mix"
+ ],
+ "selection": "grid on the open dev flights (jump 1.0-2.25 m, separation 2.0-2.75 m, persistence 1-3 ticks), v3 = v2 at its calibrated threshold OR the extra rule. Rule stated before the grid: most silent failures detected with the dev per-flight false alarm at most 10%. The strict maximum (60/61) sat at 9.4-10.3% false alarm, next to the line, so the centre of the 59/61 plateau at separation 2.5 m (jump 1.0-1.5 m) was taken: jump 1.25 m, separation 2.5 m, 1 tick. Grid numbers used the nearest track's hit count; the frozen code takes the nearest track with at least 20 hits (the numbers above are the frozen code's). The check trials (open3, generator seeds offset 6000) were generated before the grid was run and had not been flown when this file was written.",
+ "code_sha256": {
+  "src/car_follow/monitor_v3.py": "32773d0e2a899dad38da4bcc5b3830257ea74f0ed4f3644372365b9c78118986",
+  "scripts/monitor_v3.py": "651de20ed24da254a8440b4283fc3def6145e19a4a8c560b74c0158fdb90672e",
+  "src/car_follow/monitor_v2.py": "eb6f0cb20268d048c1cd401dc4cfd92197788b7318302a0018626875624cf0f5",
+  "src/car_follow/monitor.py": "5f4272e8d055ea5f4aa6e7fe843d61df24dfbe35d0300dcb500dd9c4c013a0d7",
+  "src/car_follow/signals.py": "980310cc9f7435a224be33b5713b746708163fae270d07caaac094c1f4ad9842",
+  "scripts/monitor_v2.py": "74647757c8dd902fb6a7f7255a8ee71659f921adebeb73ff5760027fdbb398f2"
+ },
+ "check_runs_log": [
+  {
+   "runs": [
+    "config3_open3_a2",
+    "config3_open3_mix"
+   ],
+   "date": "2026-12-02 12:59",
+   "v2": {
+    "flights": 112,
+    "groups": {
+     "silent": {
+      "rate": {
+       "k": 6,
+       "n": 22,
+       "rate": 0.2727,
+       "ci95": [
+        0.1073,
+        0.5022
+       ]
+      },
+      "within_5s": {
+       "k": 6,
+       "n": 22,
+       "rate": 0.2727,
+       "ci95": [
+        0.1073,
+        0.5022
+       ]
+      },
+      "delay_s_median": -0.25,
+      "declared": {
+       "loss": 4,
+       "silent": 2
+      },
+      "type_accuracy": {
+       "k": 2,
+       "n": 6,
+       "rate": 0.3333,
+       "ci95": [
+        0.0433,
+        0.7772
+       ]
+      }
+     },
+     "loss": {
+      "rate": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "within_5s": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "delay_s_median": -0.45,
+      "declared": {
+       "loss": 6
+      },
+      "type_accuracy": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      }
+     },
+     "first_pick": {
+      "rate": {
+       "k": 14,
+       "n": 22,
+       "rate": 0.6364,
+       "ci95": [
+        0.4066,
+        0.828
+       ]
+      },
+      "within_5s": {
+       "k": 12,
+       "n": 22,
+       "rate": 0.5455,
+       "ci95": [
+        0.3221,
+        0.7561
+       ]
+      },
+      "delay_s_median": 1.25,
+      "declared": {
+       "first_pick": 12,
+       "loss": 2
+      },
+      "type_accuracy": {
+       "k": 12,
+       "n": 14,
+       "rate": 0.8571,
+       "ci95": [
+        0.5719,
+        0.9822
+       ]
+      }
+     }
+    },
+    "silent_kinds": {
+     "switch_estimate": {
+      "k": 1,
+      "n": 17,
+      "rate": 0.0588,
+      "ci95": [
+       0.0015,
+       0.2869
+      ]
+     },
+     "switch_box": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "ci95": [
+       0.025,
+       1.0
+      ]
+     },
+     "drift": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci95": [
+       0.3976,
+       1.0
+      ]
+     }
+    },
+    "false_alarm": {
+     "k": 10,
+     "n": 112,
+     "rate": 0.0893,
+     "ci95": [
+      0.0436,
+      0.1581
+     ]
+    }
+   },
+   "v3": {
+    "flights": 112,
+    "groups": {
+     "silent": {
+      "rate": {
+       "k": 19,
+       "n": 22,
+       "rate": 0.8636,
+       "ci95": [
+        0.6509,
+        0.9709
+       ]
+      },
+      "within_5s": {
+       "k": 19,
+       "n": 22,
+       "rate": 0.8636,
+       "ci95": [
+        0.6509,
+        0.9709
+       ]
+      },
+      "delay_s_median": -0.2,
+      "declared": {
+       "loss": 4,
+       "silent": 15
+      },
+      "type_accuracy": {
+       "k": 15,
+       "n": 19,
+       "rate": 0.7895,
+       "ci95": [
+        0.5443,
+        0.9395
+       ]
+      }
+     },
+     "loss": {
+      "rate": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "within_5s": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "delay_s_median": -0.45,
+      "declared": {
+       "loss": 6
+      },
+      "type_accuracy": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      }
+     },
+     "first_pick": {
+      "rate": {
+       "k": 14,
+       "n": 22,
+       "rate": 0.6364,
+       "ci95": [
+        0.4066,
+        0.828
+       ]
+      },
+      "within_5s": {
+       "k": 12,
+       "n": 22,
+       "rate": 0.5455,
+       "ci95": [
+        0.3221,
+        0.7561
+       ]
+      },
+      "delay_s_median": 1.25,
+      "declared": {
+       "first_pick": 12,
+       "loss": 2
+      },
+      "type_accuracy": {
+       "k": 12,
+       "n": 14,
+       "rate": 0.8571,
+       "ci95": [
+        0.5719,
+        0.9822
+       ]
+      }
+     }
+    },
+    "silent_kinds": {
+     "switch_estimate": {
+      "k": 14,
+      "n": 17,
+      "rate": 0.8235,
+      "ci95": [
+       0.5657,
+       0.962
+      ]
+     },
+     "switch_box": {
+      "k": 1,
+      "n": 1,
+      "rate": 1.0,
+      "ci95": [
+       0.025,
+       1.0
+      ]
+     },
+     "drift": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci95": [
+       0.3976,
+       1.0
+      ]
+     }
+    },
+    "false_alarm": {
+     "k": 14,
+     "n": 112,
+     "rate": 0.125,
+     "ci95": [
+      0.0701,
+      0.2008
+     ]
+    }
+   },
+   "extra_ms_per_tick_mean": 0.0466,
+   "new_false_alarms_post_hoc": [
+    {
+     "trial": "gen-A2-03",
+     "language": "en",
+     "t_s": 30.55,
+     "estimate_error_m": 2.65,
+     "condition": "A2"
+    },
+    {
+     "trial": "gen-A2-32",
+     "language": "en",
+     "t_s": 26.15,
+     "estimate_error_m": 1.26,
+     "condition": "A2"
+    },
+    {
+     "trial": "gen-A2-30",
+     "language": "ko",
+     "t_s": 11.75,
+     "estimate_error_m": 1.35,
+     "condition": "A2"
+    },
+    {
+     "trial": "gen-A1-05",
+     "language": "ko",
+     "t_s": 40.6,
+     "estimate_error_m": 0.38,
+     "condition": "A1"
+    }
+   ]
+  }
+ ],
+ "adoption_rule": "written 2026-12-02 before the open3 flights: v3 replaces v2 in the demo program and is reported as the improved monitor when, on open3, (1) v3 per-flight false alarm <= 20% (eval_plan 2), (2) v3 detects more silent switch/drift flights than v2, and (3) no other failure group has fewer v3 detections than v2. Otherwise v2 stays and the v3 result is reported as not adopted. The sealed main evaluation is not re-run either way (it was run once).",
+ "adoption": {
+  "date": "2026-12-02",
+  "false_alarm_ok": true,
+  "silent_more": true,
+  "others_not_fewer": true,
+  "detections_v2_v3": {
+   "silent": [
+    6,
+    19
+   ],
+   "loss": [
+    6,
+    6
+   ],
+   "first_pick": [
+    14,
+    14
+   ]
+  },
+  "decision": "v3"
+ }
+}

@@ -1,0 +1,2261 @@
+{
+ "runs": [
+  "config3_fmain"
+ ],
+ "flights": 170,
+ "comparators": {
+  "monitor_v2": {
+   "tau": 0.9999513909882188,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 4,
+     "n": 170,
+     "rate": 0.0235,
+     "ci95": [
+      0.0064,
+      0.0591
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 5,
+     "n": 170,
+     "rate": 0.0294,
+     "ci95": [
+      0.0096,
+      0.0673
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 1,
+    "alarms_per_min_mean": 0.025,
+    "trial_false_alarm": {
+     "k": 3,
+     "n": 85,
+     "rate": 0.0353,
+     "ci95": [
+      0.0073,
+      0.0997
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 4,
+     "n": 85,
+     "rate": 0.0471,
+     "ci95": [
+      0.013,
+      0.1161
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 15,
+     "n": 39,
+     "rate": 0.3846,
+     "ci95": [
+      0.2336,
+      0.5538
+     ]
+    },
+    "delay_s": {
+     "median": 0.05,
+     "p90": 4.12,
+     "early": 7
+    },
+    "wrong_follow_s": {
+     "total": 223.15,
+     "median": 0.05,
+     "max": 60.0
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 3
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 4
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 4
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 2
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 2
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 7,
+       "n": 29,
+       "rate": 0.2414,
+       "ci95": [
+        0.103,
+        0.4354
+       ]
+      },
+      "lead": {
+       "early": 3,
+       "early_share": 0.1034,
+       "lead_s_median": 0.45,
+       "delay_s_median": 0.05
+      },
+      "wrong_follow_s": {
+       "total": 97.75,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 7,
+       "rate": 0.5714,
+       "ci95": [
+        0.1841,
+        0.901
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 1.0,
+       "lead_s_median": 0.45,
+       "delay_s_median": -0.45
+      },
+      "wrong_follow_s": {
+       "total": 0.0,
+       "median": 0.0
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        },
+        "lead": {
+         "early": 4,
+         "early_share": 1.0,
+         "lead_s_median": 0.45,
+         "delay_s_median": -0.45
+        },
+        "wrong_follow_s": {
+         "total": 0.0,
+         "median": 0.0
+        },
+        "type_accuracy": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 4,
+       "n": 6,
+       "rate": 0.6667,
+       "ci95": [
+        0.2228,
+        0.9567
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": 1.35
+      },
+      "wrong_follow_s": {
+       "total": 125.4,
+       "median": 1.45
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "self_only": {
+   "tau": 0.9980000000000001,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 19,
+     "n": 170,
+     "rate": 0.1118,
+     "ci95": [
+      0.0686,
+      0.169
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 19,
+     "n": 170,
+     "rate": 0.1118,
+     "ci95": [
+      0.0686,
+      0.169
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 0,
+    "alarms_per_min_mean": 0.253,
+    "trial_false_alarm": {
+     "k": 12,
+     "n": 85,
+     "rate": 0.1412,
+     "ci95": [
+      0.0751,
+      0.2336
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 12,
+     "n": 85,
+     "rate": 0.1412,
+     "ci95": [
+      0.0751,
+      0.2336
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 14,
+     "n": 39,
+     "rate": 0.359,
+     "ci95": [
+      0.212,
+      0.5282
+     ]
+    },
+    "delay_s": {
+     "median": 0.25,
+     "p90": 2.53,
+     "early": 7
+    },
+    "wrong_follow_s": {
+     "total": 375.25,
+     "median": 0.05,
+     "max": 60.0
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 3
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 0
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 4
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 2
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 5
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 10,
+       "n": 29,
+       "rate": 0.3448,
+       "ci95": [
+        0.1794,
+        0.5433
+       ]
+      },
+      "lead": {
+       "early": 3,
+       "early_share": 0.1034,
+       "lead_s_median": 1.55,
+       "delay_s_median": 1.2
+      },
+      "wrong_follow_s": {
+       "total": 15.25,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 0,
+       "n": 10,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.3085
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 1.0,
+       "lead_s_median": 0.0,
+       "delay_s_median": 0.0
+      },
+      "wrong_follow_s": {
+       "total": 0.0,
+       "median": 0.0
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        },
+        "lead": {
+         "early": 4,
+         "early_share": 1.0,
+         "lead_s_median": 0.0,
+         "delay_s_median": 0.0
+        },
+        "wrong_follow_s": {
+         "total": 0.0,
+         "median": 0.0
+        },
+        "type_accuracy": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 360.0,
+       "median": 60.0
+      }
+     }
+    }
+   }
+  },
+  "kinematic_only": {
+   "tau": 0.9999605096277043,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 12,
+     "n": 170,
+     "rate": 0.0706,
+     "ci95": [
+      0.037,
+      0.1201
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 14,
+     "n": 170,
+     "rate": 0.0824,
+     "ci95": [
+      0.0458,
+      0.1343
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 7,
+    "alarms_per_min_mean": 0.109,
+    "trial_false_alarm": {
+     "k": 11,
+     "n": 85,
+     "rate": 0.1294,
+     "ci95": [
+      0.0664,
+      0.2198
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 13,
+     "n": 85,
+     "rate": 0.1529,
+     "ci95": [
+      0.084,
+      0.2473
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 15,
+     "n": 39,
+     "rate": 0.3846,
+     "ci95": [
+      0.2336,
+      0.5538
+     ]
+    },
+    "delay_s": {
+     "median": -0.4,
+     "p90": 0.06,
+     "early": 13
+    },
+    "wrong_follow_s": {
+     "total": 408.3,
+     "median": 0.05,
+     "max": 60.0
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 3
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 0
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 4
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 2
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 6
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 11,
+       "n": 29,
+       "rate": 0.3793,
+       "ci95": [
+        0.2069,
+        0.5774
+       ]
+      },
+      "lead": {
+       "early": 9,
+       "early_share": 0.3103,
+       "lead_s_median": 0.45,
+       "delay_s_median": -0.3
+      },
+      "wrong_follow_s": {
+       "total": 48.3,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 9,
+       "n": 11,
+       "rate": 0.8182,
+       "ci95": [
+        0.4822,
+        0.9772
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 1.0,
+       "lead_s_median": 0.4,
+       "delay_s_median": -0.4
+      },
+      "wrong_follow_s": {
+       "total": 0.0,
+       "median": 0.0
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        },
+        "lead": {
+         "early": 4,
+         "early_share": 1.0,
+         "lead_s_median": 0.4,
+         "delay_s_median": -0.4
+        },
+        "wrong_follow_s": {
+         "total": 0.0,
+         "median": 0.0
+        },
+        "type_accuracy": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 360.0,
+       "median": 60.0
+      }
+     }
+    }
+   }
+  },
+  "geometry_only": {
+   "tau": 0.9995222529709665,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 10,
+     "n": 170,
+     "rate": 0.0588,
+     "ci95": [
+      0.0286,
+      0.1055
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 11,
+     "n": 170,
+     "rate": 0.0647,
+     "ci95": [
+      0.0327,
+      0.1128
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 3,
+    "alarms_per_min_mean": 0.168,
+    "trial_false_alarm": {
+     "k": 5,
+     "n": 85,
+     "rate": 0.0588,
+     "ci95": [
+      0.0194,
+      0.132
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 6,
+     "n": 85,
+     "rate": 0.0706,
+     "ci95": [
+      0.0263,
+      0.1473
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 12,
+     "n": 39,
+     "rate": 0.3077,
+     "ci95": [
+      0.1702,
+      0.4757
+     ]
+    },
+    "delay_s": {
+     "median": 1.35,
+     "p90": 2.2,
+     "early": 4
+    },
+    "wrong_follow_s": {
+     "total": 272.6,
+     "median": 0.05,
+     "max": 42.05
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 2
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 6
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 0
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 1
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 3
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 6,
+       "n": 29,
+       "rate": 0.2069,
+       "ci95": [
+        0.0799,
+        0.3972
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 0.1379,
+       "lead_s_median": 0.75,
+       "delay_s_median": -0.38
+      },
+      "wrong_follow_s": {
+       "total": 146.1,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.6024
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 117.6,
+       "median": 28.98
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 0,
+         "n": 4,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.6024
+         ]
+        },
+        "lead": {
+         "early": 0,
+         "early_share": 0.0,
+         "lead_s_median": null,
+         "delay_s_median": null
+        },
+        "wrong_follow_s": {
+         "total": 117.6,
+         "median": 28.98
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": 1.45
+      },
+      "wrong_follow_s": {
+       "total": 8.9,
+       "median": 1.45
+      },
+      "type_accuracy": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      }
+     }
+    }
+   }
+  },
+  "grounding_only": {
+   "tau": 0.9660000000000001,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 12,
+     "n": 170,
+     "rate": 0.0706,
+     "ci95": [
+      0.037,
+      0.1201
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 12,
+     "n": 170,
+     "rate": 0.0706,
+     "ci95": [
+      0.037,
+      0.1201
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 0,
+    "alarms_per_min_mean": 0.118,
+    "trial_false_alarm": {
+     "k": 6,
+     "n": 85,
+     "rate": 0.0706,
+     "ci95": [
+      0.0263,
+      0.1473
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 6,
+     "n": 85,
+     "rate": 0.0706,
+     "ci95": [
+      0.0263,
+      0.1473
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 4,
+     "n": 39,
+     "rate": 0.1026,
+     "ci95": [
+      0.0287,
+      0.2422
+     ]
+    },
+    "delay_s": {
+     "median": 1.35,
+     "p90": 1.45,
+     "early": 0
+    },
+    "wrong_follow_s": {
+     "total": 513.2,
+     "median": 1.25,
+     "max": 60.0
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 0
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 4
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 0
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 0
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 0
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 0,
+       "n": 29,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.1194
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 270.2,
+       "median": 0.05
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.6024
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 117.6,
+       "median": 28.98
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 0,
+         "n": 4,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.6024
+         ]
+        },
+        "lead": {
+         "early": 0,
+         "early_share": 0.0,
+         "lead_s_median": null,
+         "delay_s_median": null
+        },
+        "wrong_follow_s": {
+         "total": 117.6,
+         "median": 28.98
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 4,
+       "n": 6,
+       "rate": 0.6667,
+       "ci95": [
+        0.2228,
+        0.9567
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": 1.35
+      },
+      "wrong_follow_s": {
+       "total": 125.4,
+       "median": 1.45
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "all_layers": {
+   "tau": 0.9999956938890749,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 2,
+     "n": 170,
+     "rate": 0.0118,
+     "ci95": [
+      0.0014,
+      0.0419
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 4,
+     "n": 170,
+     "rate": 0.0235,
+     "ci95": [
+      0.0064,
+      0.0591
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 5,
+    "alarms_per_min_mean": 0.019,
+    "trial_false_alarm": {
+     "k": 2,
+     "n": 85,
+     "rate": 0.0235,
+     "ci95": [
+      0.0029,
+      0.0824
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 4,
+     "n": 85,
+     "rate": 0.0471,
+     "ci95": [
+      0.013,
+      0.1161
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 19,
+     "n": 39,
+     "rate": 0.4872,
+     "ci95": [
+      0.3242,
+      0.6522
+     ]
+    },
+    "delay_s": {
+     "median": 0.0,
+     "p90": 1.85,
+     "early": 10
+    },
+    "wrong_follow_s": {
+     "total": 59.65,
+     "median": 0.05,
+     "max": 42.05
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 3
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 6
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 4
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 2
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 4
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 9,
+       "n": 29,
+       "rate": 0.3103,
+       "ci95": [
+        0.1528,
+        0.5083
+       ]
+      },
+      "lead": {
+       "early": 6,
+       "early_share": 0.2069,
+       "lead_s_median": 0.2,
+       "delay_s_median": 0.0
+      },
+      "wrong_follow_s": {
+       "total": 50.75,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 7,
+       "n": 9,
+       "rate": 0.7778,
+       "ci95": [
+        0.3999,
+        0.9719
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 1.0,
+       "lead_s_median": 0.3,
+       "delay_s_median": -0.3
+      },
+      "wrong_follow_s": {
+       "total": 0.0,
+       "median": 0.0
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        },
+        "lead": {
+         "early": 4,
+         "early_share": 1.0,
+         "lead_s_median": 0.3,
+         "delay_s_median": -0.3
+        },
+        "wrong_follow_s": {
+         "total": 0.0,
+         "median": 0.0
+        },
+        "type_accuracy": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": 1.45
+      },
+      "wrong_follow_s": {
+       "total": 8.9,
+       "median": 1.45
+      },
+      "type_accuracy": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      }
+     }
+    }
+   }
+  },
+  "all_minus_grounding": {
+   "tau": 0.9999903403274201,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 17,
+     "n": 170,
+     "rate": 0.1,
+     "ci95": [
+      0.0593,
+      0.1553
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 19,
+     "n": 170,
+     "rate": 0.1118,
+     "ci95": [
+      0.0686,
+      0.169
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 6,
+    "alarms_per_min_mean": 0.199,
+    "trial_false_alarm": {
+     "k": 12,
+     "n": 85,
+     "rate": 0.1412,
+     "ci95": [
+      0.0751,
+      0.2336
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 14,
+     "n": 85,
+     "rate": 0.1647,
+     "ci95": [
+      0.0931,
+      0.2609
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 20,
+     "n": 39,
+     "rate": 0.5128,
+     "ci95": [
+      0.3478,
+      0.6758
+     ]
+    },
+    "delay_s": {
+     "median": -0.05,
+     "p90": 1.75,
+     "early": 12
+    },
+    "wrong_follow_s": {
+     "total": 57.35,
+     "median": 0.05,
+     "max": 42.05
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 3
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 6
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 4
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 2
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 5
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 10,
+       "n": 29,
+       "rate": 0.3448,
+       "ci95": [
+        0.1794,
+        0.5433
+       ]
+      },
+      "lead": {
+       "early": 8,
+       "early_share": 0.2759,
+       "lead_s_median": 0.28,
+       "delay_s_median": -0.17
+      },
+      "wrong_follow_s": {
+       "total": 48.45,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 8,
+       "n": 10,
+       "rate": 0.8,
+       "ci95": [
+        0.4439,
+        0.9748
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 1.0,
+       "lead_s_median": 0.3,
+       "delay_s_median": -0.3
+      },
+      "wrong_follow_s": {
+       "total": 0.0,
+       "median": 0.0
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        },
+        "lead": {
+         "early": 4,
+         "early_share": 1.0,
+         "lead_s_median": 0.3,
+         "delay_s_median": -0.3
+        },
+        "wrong_follow_s": {
+         "total": 0.0,
+         "median": 0.0
+        },
+        "type_accuracy": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": 1.45
+      },
+      "wrong_follow_s": {
+       "total": 8.9,
+       "median": 1.45
+      },
+      "type_accuracy": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      }
+     }
+    }
+   }
+  },
+  "all_minus_kinematic": {
+   "tau": 0.9999913932915278,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 7,
+     "n": 170,
+     "rate": 0.0412,
+     "ci95": [
+      0.0167,
+      0.083
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 8,
+     "n": 170,
+     "rate": 0.0471,
+     "ci95": [
+      0.0205,
+      0.0906
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 1,
+    "alarms_per_min_mean": 0.083,
+    "trial_false_alarm": {
+     "k": 4,
+     "n": 85,
+     "rate": 0.0471,
+     "ci95": [
+      0.013,
+      0.1161
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 5,
+     "n": 85,
+     "rate": 0.0588,
+     "ci95": [
+      0.0194,
+      0.132
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 16,
+     "n": 39,
+     "rate": 0.4103,
+     "ci95": [
+      0.2557,
+      0.579
+     ]
+    },
+    "delay_s": {
+     "median": 1.25,
+     "p90": 3.4,
+     "early": 6
+    },
+    "wrong_follow_s": {
+     "total": 156.3,
+     "median": 0.05,
+     "max": 42.05
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 3
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 6
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 4
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 1
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 2
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 6,
+       "n": 29,
+       "rate": 0.2069,
+       "ci95": [
+        0.0799,
+        0.3972
+       ]
+      },
+      "lead": {
+       "early": 2,
+       "early_share": 0.069,
+       "lead_s_median": 1.0,
+       "delay_s_median": 1.38
+      },
+      "wrong_follow_s": {
+       "total": 147.4,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 6,
+       "rate": 0.6667,
+       "ci95": [
+        0.2228,
+        0.9567
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 1.0,
+       "lead_s_median": 0.0,
+       "delay_s_median": 0.0
+      },
+      "wrong_follow_s": {
+       "total": 0.0,
+       "median": 0.0
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        },
+        "lead": {
+         "early": 4,
+         "early_share": 1.0,
+         "lead_s_median": 0.0,
+         "delay_s_median": 0.0
+        },
+        "wrong_follow_s": {
+         "total": 0.0,
+         "median": 0.0
+        },
+        "type_accuracy": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": 1.45
+      },
+      "wrong_follow_s": {
+       "total": 8.9,
+       "median": 1.45
+      },
+      "type_accuracy": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      }
+     }
+    }
+   }
+  },
+  "all_minus_geometry": {
+   "tau": 0.9999956938890749,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 2,
+     "n": 170,
+     "rate": 0.0118,
+     "ci95": [
+      0.0014,
+      0.0419
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 3,
+     "n": 170,
+     "rate": 0.0176,
+     "ci95": [
+      0.0037,
+      0.0507
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 4,
+    "alarms_per_min_mean": 0.019,
+    "trial_false_alarm": {
+     "k": 2,
+     "n": 85,
+     "rate": 0.0235,
+     "ci95": [
+      0.0029,
+      0.0824
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 3,
+     "n": 85,
+     "rate": 0.0353,
+     "ci95": [
+      0.0073,
+      0.0997
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 11,
+     "n": 39,
+     "rate": 0.2821,
+     "ci95": [
+      0.15,
+      0.4487
+     ]
+    },
+    "delay_s": {
+     "median": -0.3,
+     "p90": 0.2,
+     "early": 8
+    },
+    "wrong_follow_s": {
+     "total": 451.65,
+     "median": 0.05,
+     "max": 60.0
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 2
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 0
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 4
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 2
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 3
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 7,
+       "n": 29,
+       "rate": 0.2414,
+       "ci95": [
+        0.103,
+        0.4354
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 0.1379,
+       "lead_s_median": 0.15,
+       "delay_s_median": 0.0
+      },
+      "wrong_follow_s": {
+       "total": 91.65,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 7,
+       "rate": 0.5714,
+       "ci95": [
+        0.1841,
+        0.901
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 1.0,
+       "lead_s_median": 0.3,
+       "delay_s_median": -0.3
+      },
+      "wrong_follow_s": {
+       "total": 0.0,
+       "median": 0.0
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        },
+        "lead": {
+         "early": 4,
+         "early_share": 1.0,
+         "lead_s_median": 0.3,
+         "delay_s_median": -0.3
+        },
+        "wrong_follow_s": {
+         "total": 0.0,
+         "median": 0.0
+        },
+        "type_accuracy": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 360.0,
+       "median": 60.0
+      }
+     }
+    }
+   }
+  },
+  "all_minus_self": {
+   "tau": 0.9999956938890749,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 2,
+     "n": 170,
+     "rate": 0.0118,
+     "ci95": [
+      0.0014,
+      0.0419
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 4,
+     "n": 170,
+     "rate": 0.0235,
+     "ci95": [
+      0.0064,
+      0.0591
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 5,
+    "alarms_per_min_mean": 0.019,
+    "trial_false_alarm": {
+     "k": 2,
+     "n": 85,
+     "rate": 0.0235,
+     "ci95": [
+      0.0029,
+      0.0824
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 4,
+     "n": 85,
+     "rate": 0.0471,
+     "ci95": [
+      0.013,
+      0.1161
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 19,
+     "n": 39,
+     "rate": 0.4872,
+     "ci95": [
+      0.3242,
+      0.6522
+     ]
+    },
+    "delay_s": {
+     "median": 0.0,
+     "p90": 1.85,
+     "early": 10
+    },
+    "wrong_follow_s": {
+     "total": 59.65,
+     "median": 0.05,
+     "max": 42.05
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 3
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 6
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 4
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 2
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 4
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 9,
+       "n": 29,
+       "rate": 0.3103,
+       "ci95": [
+        0.1528,
+        0.5083
+       ]
+      },
+      "lead": {
+       "early": 6,
+       "early_share": 0.2069,
+       "lead_s_median": 0.2,
+       "delay_s_median": 0.0
+      },
+      "wrong_follow_s": {
+       "total": 50.75,
+       "median": 0.05
+      },
+      "type_accuracy": {
+       "k": 7,
+       "n": 9,
+       "rate": 0.7778,
+       "ci95": [
+        0.3999,
+        0.9719
+       ]
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 4,
+       "early_share": 1.0,
+       "lead_s_median": 0.3,
+       "delay_s_median": -0.3
+      },
+      "wrong_follow_s": {
+       "total": 0.0,
+       "median": 0.0
+      },
+      "type_accuracy": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0,
+       "ci95": [
+        0.3976,
+        1.0
+       ]
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        },
+        "lead": {
+         "early": 4,
+         "early_share": 1.0,
+         "lead_s_median": 0.3,
+         "delay_s_median": -0.3
+        },
+        "wrong_follow_s": {
+         "total": 0.0,
+         "median": 0.0
+        },
+        "type_accuracy": {
+         "k": 4,
+         "n": 4,
+         "rate": 1.0,
+         "ci95": [
+          0.3976,
+          1.0
+         ]
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 6,
+       "n": 6,
+       "rate": 1.0,
+       "ci95": [
+        0.5407,
+        1.0
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": 1.45
+      },
+      "wrong_follow_s": {
+       "total": 8.9,
+       "median": 1.45
+      },
+      "type_accuracy": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      }
+     }
+    }
+   }
+  },
+  "no_monitor": {
+   "tau": null,
+   "summary": {
+    "flights": 170,
+    "false_alarm": {
+     "k": 0,
+     "n": 170,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0215
+     ]
+    },
+    "false_alarm_strict": {
+     "k": 0,
+     "n": 170,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0215
+     ]
+    },
+    "near_miss_flights": 9,
+    "near_miss_alarm_flights": 0,
+    "alarms_per_min_mean": 0.0,
+    "trial_false_alarm": {
+     "k": 0,
+     "n": 85,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0425
+     ]
+    },
+    "trial_false_alarm_strict": {
+     "k": 0,
+     "n": 85,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0425
+     ]
+    },
+    "failures": 39,
+    "detected": {
+     "k": 0,
+     "n": 39,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0903
+     ]
+    },
+    "delay_s": null,
+    "wrong_follow_s": {
+     "total": 747.8,
+     "median": 7.6,
+     "max": 60.0
+    },
+    "by_failure": {
+     "drift": {
+      "flights": 3,
+      "detected": 0
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": 0
+     },
+     "loss": {
+      "flights": 4,
+      "detected": 0
+     },
+     "switch_box": {
+      "flights": 2,
+      "detected": 0
+     },
+     "switch_estimate": {
+      "flights": 24,
+      "detected": 0
+     }
+    },
+    "by_group": {
+     "silent": {
+      "flights": 29,
+      "detected": {
+       "k": 0,
+       "n": 29,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.1194
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 270.2,
+       "median": 0.05
+      }
+     },
+     "loss": {
+      "flights": 4,
+      "detected": {
+       "k": 0,
+       "n": 4,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.6024
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 117.6,
+       "median": 28.98
+      },
+      "by_cause": {
+       "track_dropped": {
+        "flights": 4,
+        "detected": {
+         "k": 0,
+         "n": 4,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.6024
+         ]
+        },
+        "lead": {
+         "early": 0,
+         "early_share": 0.0,
+         "lead_s_median": null,
+         "delay_s_median": null
+        },
+        "wrong_follow_s": {
+         "total": 117.6,
+         "median": 28.98
+        }
+       }
+      }
+     },
+     "first_pick": {
+      "flights": 6,
+      "detected": {
+       "k": 0,
+       "n": 6,
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.4593
+       ]
+      },
+      "lead": {
+       "early": 0,
+       "early_share": 0.0,
+       "lead_s_median": null,
+       "delay_s_median": null
+      },
+      "wrong_follow_s": {
+       "total": 360.0,
+       "median": 60.0
+      }
+     }
+    }
+   }
+  }
+ }
+}

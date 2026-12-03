@@ -107,12 +107,26 @@ class Text:
         return self.fonts[key]
 
     def draw(self, image, lines):
-        """Draw [(text, (x, y), size, bgr colour, bold)] onto a BGR image in place."""
-        pil = Image.fromarray(image[:, :, ::-1])
+        """Draw [(text, (x, y), size, bgr colour, bold)] onto a BGR image in place. Only the region the text covers is
+        converted to PIL and back (the same pixels, several times faster on a full frame)."""
+        if not lines:
+            return image
+        h, w = image.shape[:2]
+        boxes = []
+        for text, (x, y), size, _, bold in lines:
+            x0, y0, x1, y1 = self.font(size, bold).getbbox(text)
+            boxes.append((x + x0, y + y0, x + x1, y + y1))
+        X0 = max(0, int(min(b[0] for b in boxes)) - 2)
+        Y0 = max(0, int(min(b[1] for b in boxes)) - 2)
+        X1 = min(w, int(max(b[2] for b in boxes)) + 3)
+        Y1 = min(h, int(max(b[3] for b in boxes)) + 3)
+        if X1 <= X0 or Y1 <= Y0:
+            return image
+        pil = Image.fromarray(np.ascontiguousarray(image[Y0:Y1, X0:X1, ::-1]))
         d = ImageDraw.Draw(pil)
-        for text, xy, size, color, bold in lines:
-            d.text(xy, text, font=self.font(size, bold), fill=tuple(int(c) for c in color[::-1]))
-        image[:, :, :] = np.asarray(pil)[:, :, ::-1]
+        for text, (x, y), size, color, bold in lines:
+            d.text((x - X0, y - Y0), text, font=self.font(size, bold), fill=tuple(int(c) for c in color[::-1]))
+        image[Y0:Y1, X0:X1] = np.asarray(pil)[:, :, ::-1]
         return image
 
 

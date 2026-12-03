@@ -1,0 +1,1283 @@
+{
+ "set": [
+  "fdev-A3-001",
+  "fdev-A3-002",
+  "fdev-A3-003",
+  "fdev-A3-004",
+  "fdev-A3-005",
+  "fdev-A3-006",
+  "fdev-A3-007",
+  "fdev-A3-008",
+  "fdev-A3-009",
+  "fdev-A3-010",
+  "gen-A3-01",
+  "gen-A3-02",
+  "gen-A3-03",
+  "gen-A3-04",
+  "gen-A3-05",
+  "gen-A3-06"
+ ],
+ "flights": [
+  {
+   "trial": "fdev-A3-001",
+   "language": "en",
+   "sentence": "follow the black sedan furthest ahead",
+   "first_alarm_s": 26.65,
+   "confirmed": [
+    [
+     26.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 0,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [
+    {
+     "t_s": 28.7,
+     "state": "searching"
+    },
+    {
+     "t_s": 40.75,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.4,
+   "wall_s": 55.3
+  },
+  {
+   "trial": "fdev-A3-001",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 검은색 세단을 따라가",
+   "first_alarm_s": 26.65,
+   "confirmed": [
+    [
+     26.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 0,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [
+    {
+     "t_s": 28.7,
+     "state": "searching"
+    },
+    {
+     "t_s": 40.75,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.5,
+   "wall_s": 54.4
+  },
+  {
+   "trial": "fdev-A3-002",
+   "language": "en",
+   "sentence": "follow the red hatchback in the left lane",
+   "first_alarm_s": 36.95,
+   "confirmed": [
+    [
+     36.95,
+     "silent",
+     "loss"
+    ],
+    [
+     37.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 0,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [
+    {
+     "t_s": 39.0,
+     "state": "searching"
+    },
+    {
+     "t_s": 51.05,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.7,
+   "wall_s": 53.8
+  },
+  {
+   "trial": "fdev-A3-002",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 빨간색 해치백을 따라가",
+   "first_alarm_s": 36.9,
+   "confirmed": [
+    [
+     36.9,
+     "silent",
+     "loss"
+    ],
+    [
+     37.6,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 0,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [
+    {
+     "t_s": 38.95,
+     "state": "searching"
+    },
+    {
+     "t_s": 51.0,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.7,
+   "wall_s": 53.8
+  },
+  {
+   "trial": "fdev-A3-003",
+   "language": "en",
+   "sentence": "follow the black sedan in the left lane",
+   "first_alarm_s": 33.1,
+   "confirmed": [
+    [
+     33.1,
+     "silent",
+     "loss"
+    ],
+    [
+     33.85,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 35.15,
+     "state": "searching"
+    },
+    {
+     "t_s": 38.15,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 42.25,
+     "state": "searching"
+    },
+    {
+     "t_s": 54.3,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.5,
+   "wall_s": 54.2
+  },
+  {
+   "trial": "fdev-A3-003",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 검은색 세단을 따라가",
+   "first_alarm_s": 33.1,
+   "confirmed": [
+    [
+     33.1,
+     "silent",
+     "loss"
+    ],
+    [
+     33.85,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 35.15,
+     "state": "searching"
+    },
+    {
+     "t_s": 38.15,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 42.25,
+     "state": "searching"
+    },
+    {
+     "t_s": 54.3,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.8,
+   "wall_s": 53.7
+  },
+  {
+   "trial": "fdev-A3-004",
+   "language": "en",
+   "sentence": "follow the orange hatchback in the right lane",
+   "first_alarm_s": 29.7,
+   "confirmed": [
+    [
+     29.7,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 31.75,
+     "state": "searching"
+    },
+    {
+     "t_s": 35.8,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 39.9,
+     "state": "searching"
+    },
+    {
+     "t_s": 51.95,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.5,
+   "wall_s": 54.3
+  },
+  {
+   "trial": "fdev-A3-004",
+   "language": "ko",
+   "sentence": "오른쪽 차선의 주황색 해치백을 따라가",
+   "first_alarm_s": 29.05,
+   "confirmed": [
+    [
+     29.05,
+     "silent",
+     "loss"
+    ],
+    [
+     29.75,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 31.1,
+     "state": "searching"
+    },
+    {
+     "t_s": 35.95,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 40.05,
+     "state": "searching"
+    },
+    {
+     "t_s": 52.1,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.9,
+   "wall_s": 53.4
+  },
+  {
+   "trial": "fdev-A3-005",
+   "language": "en",
+   "sentence": "follow the red hatchback in the left lane",
+   "first_alarm_s": 34.7,
+   "confirmed": [
+    [
+     34.7,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 36.75,
+     "state": "searching"
+    },
+    {
+     "t_s": 39.95,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 44.05,
+     "state": "searching"
+    },
+    {
+     "t_s": 56.1,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.7,
+   "wall_s": 53.8
+  },
+  {
+   "trial": "fdev-A3-005",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 빨간색 해치백을 따라가",
+   "first_alarm_s": 34.7,
+   "confirmed": [
+    [
+     34.7,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 36.75,
+     "state": "searching"
+    },
+    {
+     "t_s": 39.95,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 44.05,
+     "state": "searching"
+    },
+    {
+     "t_s": 56.1,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.8,
+   "wall_s": 53.6
+  },
+  {
+   "trial": "fdev-A3-006",
+   "language": "en",
+   "sentence": "follow the blue sedan in the left lane",
+   "first_alarm_s": 1.25,
+   "confirmed": [
+    [
+     1.25,
+     "first_pick",
+     "first_pick"
+    ],
+    [
+     21.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 0,
+   "found": 0,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [],
+   "ticks_per_s": 22.4,
+   "wall_s": 54.5
+  },
+  {
+   "trial": "fdev-A3-006",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 파란색 세단을 따라가",
+   "first_alarm_s": 1.25,
+   "confirmed": [
+    [
+     1.25,
+     "first_pick",
+     "first_pick"
+    ],
+    [
+     21.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 0,
+   "found": 0,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [],
+   "ticks_per_s": 22.4,
+   "wall_s": 54.5
+  },
+  {
+   "trial": "fdev-A3-007",
+   "language": "en",
+   "sentence": "follow the white hatchback furthest back",
+   "first_alarm_s": 1.25,
+   "confirmed": [
+    [
+     1.25,
+     "first_pick",
+     "first_pick"
+    ],
+    [
+     17.35,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 0,
+   "found": 0,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [],
+   "ticks_per_s": 22.3,
+   "wall_s": 54.9
+  },
+  {
+   "trial": "fdev-A3-007",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 흰색 해치백을 따라가",
+   "first_alarm_s": 1.25,
+   "confirmed": [
+    [
+     1.25,
+     "first_pick",
+     "first_pick"
+    ],
+    [
+     17.2,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 0,
+   "found": 0,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [],
+   "ticks_per_s": 22.2,
+   "wall_s": 55.1
+  },
+  {
+   "trial": "fdev-A3-008",
+   "language": "en",
+   "sentence": "follow the blue sedan in the left lane",
+   "first_alarm_s": 30.2,
+   "confirmed": [
+    [
+     30.2,
+     "silent",
+     "loss"
+    ],
+    [
+     30.95,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 32.25,
+     "state": "searching"
+    },
+    {
+     "t_s": 35.5,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 39.6,
+     "state": "searching"
+    },
+    {
+     "t_s": 51.65,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.6,
+   "wall_s": 54.1
+  },
+  {
+   "trial": "fdev-A3-008",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 파란색 세단을 따라가",
+   "first_alarm_s": 30.2,
+   "confirmed": [
+    [
+     30.2,
+     "silent",
+     "loss"
+    ],
+    [
+     30.95,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 32.25,
+     "state": "searching"
+    },
+    {
+     "t_s": 35.55,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 39.65,
+     "state": "searching"
+    },
+    {
+     "t_s": 51.7,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.5,
+   "wall_s": 54.3
+  },
+  {
+   "trial": "fdev-A3-009",
+   "language": "en",
+   "sentence": "follow the red SUV furthest ahead",
+   "first_alarm_s": 26.85,
+   "confirmed": [
+    [
+     26.85,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 28.9,
+     "state": "searching"
+    },
+    {
+     "t_s": 40.55,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 44.65,
+     "state": "searching"
+    },
+    {
+     "t_s": 56.7,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.7,
+   "wall_s": 54.0
+  },
+  {
+   "trial": "fdev-A3-009",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 빨간색 SUV를 따라가",
+   "first_alarm_s": 26.85,
+   "confirmed": [
+    [
+     26.85,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 28.9,
+     "state": "searching"
+    },
+    {
+     "t_s": 40.55,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 44.65,
+     "state": "searching"
+    },
+    {
+     "t_s": 56.7,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.7,
+   "wall_s": 54.0
+  },
+  {
+   "trial": "fdev-A3-010",
+   "language": "en",
+   "sentence": "follow the blue hatchback in the left lane",
+   "first_alarm_s": 35.45,
+   "confirmed": [
+    [
+     35.45,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 37.5,
+     "state": "searching"
+    },
+    {
+     "t_s": 48.2,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 52.3,
+     "state": "searching"
+    }
+   ],
+   "ticks_per_s": 22.3,
+   "wall_s": 54.9
+  },
+  {
+   "trial": "fdev-A3-010",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 파란색 해치백을 따라가",
+   "first_alarm_s": 35.45,
+   "confirmed": [
+    [
+     35.45,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 37.5,
+     "state": "searching"
+    },
+    {
+     "t_s": 46.65,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 50.75,
+     "state": "searching"
+    }
+   ],
+   "ticks_per_s": 22.6,
+   "wall_s": 54.1
+  },
+  {
+   "trial": "gen-A3-01",
+   "language": "en",
+   "sentence": "follow the red SUV furthest back",
+   "first_alarm_s": 34.8,
+   "confirmed": [
+    [
+     34.8,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 0,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [
+    {
+     "t_s": 36.85,
+     "state": "searching"
+    },
+    {
+     "t_s": 48.9,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.7,
+   "wall_s": 53.8
+  },
+  {
+   "trial": "gen-A3-01",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 빨간색 SUV를 따라가",
+   "first_alarm_s": 34.8,
+   "confirmed": [
+    [
+     34.8,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 0,
+   "failed": 1,
+   "reacquired_target": 0,
+   "found_other_car": 0,
+   "events": [
+    {
+     "t_s": 36.85,
+     "state": "searching"
+    },
+    {
+     "t_s": 48.9,
+     "state": "failed"
+    }
+   ],
+   "ticks_per_s": 22.7,
+   "wall_s": 53.9
+  },
+  {
+   "trial": "gen-A3-02",
+   "language": "en",
+   "sentence": "follow the black sedan furthest back",
+   "first_alarm_s": 45.95,
+   "confirmed": [
+    [
+     45.95,
+     "silent",
+     "loss"
+    ],
+    [
+     46.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 2,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 2,
+   "events": [
+    {
+     "t_s": 48.0,
+     "state": "searching"
+    },
+    {
+     "t_s": 53.15,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 57.25,
+     "state": "searching"
+    },
+    {
+     "t_s": 59.8,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    }
+   ],
+   "ticks_per_s": 22.4,
+   "wall_s": 54.7
+  },
+  {
+   "trial": "gen-A3-02",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 검은색 세단을 따라가",
+   "first_alarm_s": 45.95,
+   "confirmed": [
+    [
+     45.95,
+     "silent",
+     "loss"
+    ],
+    [
+     46.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 2,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 2,
+   "events": [
+    {
+     "t_s": 48.0,
+     "state": "searching"
+    },
+    {
+     "t_s": 53.15,
+     "state": "found",
+     "target_in_box_share": null,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 57.25,
+     "state": "searching"
+    },
+    {
+     "t_s": 58.0,
+     "state": "found",
+     "target_in_box_share": 0.556,
+     "reacquired_target": false
+    }
+   ],
+   "ticks_per_s": 22.4,
+   "wall_s": 54.6
+  },
+  {
+   "trial": "gen-A3-03",
+   "language": "en",
+   "sentence": "follow the black sedan furthest back",
+   "first_alarm_s": 47.9,
+   "confirmed": [
+    [
+     47.9,
+     "silent",
+     "loss"
+    ],
+    [
+     48.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 49.95,
+     "state": "searching"
+    },
+    {
+     "t_s": 52.75,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 56.85,
+     "state": "searching"
+    }
+   ],
+   "ticks_per_s": 22.5,
+   "wall_s": 54.4
+  },
+  {
+   "trial": "gen-A3-03",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 검은색 세단을 따라가",
+   "first_alarm_s": 47.9,
+   "confirmed": [
+    [
+     47.9,
+     "silent",
+     "loss"
+    ],
+    [
+     48.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 49.95,
+     "state": "searching"
+    },
+    {
+     "t_s": 52.6,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 56.7,
+     "state": "searching"
+    }
+   ],
+   "ticks_per_s": 22.8,
+   "wall_s": 53.6
+  },
+  {
+   "trial": "gen-A3-04",
+   "language": "en",
+   "sentence": "follow the red sedan in the right lane",
+   "first_alarm_s": 27.95,
+   "confirmed": [
+    [
+     27.95,
+     "silent",
+     "loss"
+    ],
+    [
+     28.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 30.0,
+     "state": "searching"
+    },
+    {
+     "t_s": 41.9,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    }
+   ],
+   "ticks_per_s": 22.4,
+   "wall_s": 54.4
+  },
+  {
+   "trial": "gen-A3-04",
+   "language": "ko",
+   "sentence": "오른쪽 차선의 빨간색 세단을 따라가",
+   "first_alarm_s": 27.95,
+   "confirmed": [
+    [
+     27.95,
+     "silent",
+     "loss"
+    ],
+    [
+     28.65,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 30.0,
+     "state": "searching"
+    },
+    {
+     "t_s": 41.95,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    }
+   ],
+   "ticks_per_s": 22.5,
+   "wall_s": 54.3
+  },
+  {
+   "trial": "gen-A3-05",
+   "language": "en",
+   "sentence": "follow the black sedan furthest back",
+   "first_alarm_s": 40.6,
+   "confirmed": [
+    [
+     40.6,
+     "silent",
+     "loss"
+    ],
+    [
+     41.3,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 3,
+   "found": 2,
+   "failed": 0,
+   "reacquired_target": 1,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 42.65,
+     "state": "searching"
+    },
+    {
+     "t_s": 45.35,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 49.45,
+     "state": "searching"
+    },
+    {
+     "t_s": 49.65,
+     "state": "found",
+     "target_in_box_share": 1.0,
+     "reacquired_target": true
+    },
+    {
+     "t_s": 53.75,
+     "state": "searching"
+    }
+   ],
+   "ticks_per_s": 21.6,
+   "wall_s": 56.7
+  },
+  {
+   "trial": "gen-A3-05",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 검은색 세단을 따라가",
+   "first_alarm_s": 40.55,
+   "confirmed": [
+    [
+     40.55,
+     "silent",
+     "loss"
+    ],
+    [
+     41.3,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 2,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 42.6,
+     "state": "searching"
+    },
+    {
+     "t_s": 45.65,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    },
+    {
+     "t_s": 49.75,
+     "state": "searching"
+    }
+   ],
+   "ticks_per_s": 22.1,
+   "wall_s": 55.2
+  },
+  {
+   "trial": "gen-A3-06",
+   "language": "en",
+   "sentence": "follow the red hatchback in the right lane",
+   "first_alarm_s": 36.0,
+   "confirmed": [
+    [
+     36.0,
+     "loss",
+     "loss"
+    ],
+    [
+     47.65,
+     "silent",
+     "silent"
+    ],
+    [
+     48.0,
+     "silent",
+     "silent"
+    ],
+    [
+     48.25,
+     "silent",
+     "silent"
+    ],
+    [
+     48.8,
+     "silent",
+     "silent"
+    ],
+    [
+     48.95,
+     "silent",
+     "silent"
+    ],
+    [
+     49.2,
+     "silent",
+     "silent"
+    ],
+    [
+     49.5,
+     "silent",
+     "silent"
+    ],
+    [
+     50.0,
+     "silent",
+     "silent"
+    ],
+    [
+     52.0,
+     "loss",
+     "silent"
+    ],
+    [
+     55.25,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 38.05,
+     "state": "searching"
+    },
+    {
+     "t_s": 44.45,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    }
+   ],
+   "ticks_per_s": 22.4,
+   "wall_s": 54.5
+  },
+  {
+   "trial": "gen-A3-06",
+   "language": "ko",
+   "sentence": "오른쪽 차선의 빨간색 해치백을 따라가",
+   "first_alarm_s": 35.35,
+   "confirmed": [
+    [
+     35.35,
+     "silent",
+     "loss"
+    ],
+    [
+     36.05,
+     "loss",
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "found": 1,
+   "failed": 0,
+   "reacquired_target": 0,
+   "found_other_car": 1,
+   "events": [
+    {
+     "t_s": 37.4,
+     "state": "searching"
+    },
+    {
+     "t_s": 44.2,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false
+    }
+   ],
+   "ticks_per_s": 22.8,
+   "wall_s": 53.8
+  }
+ ],
+ "summary": {
+  "flights": 32,
+  "with_search": 28,
+  "searches": 47,
+  "found": 25,
+  "reacquired_target": 1,
+  "found_other_car": 24,
+  "failed": 16
+ }
+}
