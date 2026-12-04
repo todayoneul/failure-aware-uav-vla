@@ -113,7 +113,11 @@ v3는 대기열에서 관찰한 오류에 두 조건을 추가했다. 첫째, �
 
 ## 3. 시연
 
-[세 가지 실패 상황과 대응 영상](car_follow/outputs/examples/readme_highlights.mp4) · [시나리오 선택부터 비행까지의 실제 조작 영상](car_follow/outputs/examples/demo_operation.mp4)
+세 가지 실패 상황과 대응 (42초):
+
+https://github.com/user-attachments/assets/04bba4d6-f1b3-438f-85f9-634949f0fc64
+
+[시나리오 선택부터 비행까지의 실제 조작 영상](car_follow/outputs/examples/demo_operation.mp4)
 
 ```powershell
 cd car_follow
