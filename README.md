@@ -80,6 +80,8 @@ flowchart LR
 
 ## 3. 시연
 
+<video controls src="https://github.com/todayoneul/failure-aware-uav-vla/raw/refs/heads/main/car_follow/outputs/examples/demo_operation.mp4"></video>
+
 [시연 프로그램 조작 영상 · MP4, 42초](car_follow/outputs/examples/demo_operation.mp4)
 
 공개 시나리오에서 “follow the black hatchback furthest ahead”를 입력하고 비행을 시작했다. 영상에는 목표 문장 확인, 차량 선택, 추적과 경보가 나타나는 실제 프로그램 창을 담았다. 시뮬레이터 로딩과 조작 사이의 대기 구간은 편집했다.
