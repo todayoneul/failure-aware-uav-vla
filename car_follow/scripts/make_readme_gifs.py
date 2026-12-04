@@ -19,11 +19,11 @@ FONT = "C:/Windows/Fonts/malgunbd.ttf"
 
 # (name, recording, parts); a part is (start s, end s, speed) or a card text
 GIFS = [
-    ("demo_gif_switch_alarm", "check_v3_A2-033.mp4",
+    ("demo_gif_switch_alarm", "ui_A2-033.mp4",
      [(0.0, 2.5, 1.0), "25초 뒤: 흰 승합차 대기열", (27.5, 31.0, 1.0)]),
-    ("demo_gif_occlusion_loss", "check_A3.mp4",
-     [(0.0, 3.0, 1.0), "22초 뒤: 목표가 고가도로 아래로 들어감", (25.0, 29.0, 1.0)]),
-    ("demo_gif_redesignate", "check_rd_A2-028.mp4",
+    ("demo_gif_occlusion_loss", "ui_A3-001.mp4",
+     [(0.0, 3.0, 1.0), "22초 뒤: 목표가 고가도로 아래로 들어감", (25.0, 30.0, 1.0)]),
+    ("demo_gif_redesignate", "ui_A2-028.mp4",
      [(0.0, 4.5, 0.75)]),
 ]
 SRC_FPS = 20.0

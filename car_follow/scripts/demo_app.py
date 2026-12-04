@@ -36,8 +36,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.demo1_eval import failure_selection, fly_trial  # noqa: E402
 from scripts.demo1_follow import DT, HZ, OUT as FOLLOW_OUT, XODR, select  # noqa: E402
-from src.car_follow import (command, detector, estimate, first_pick, follow, screen, shadow as shadow_mod,  # noqa: E402
-                            shadow_v3, sim, trials, vlm)
+from src.car_follow import (command, detector, estimate, first_pick, follow, pick_view, screen,  # noqa: E402
+                            shadow as shadow_mod, shadow_v3, sim, trials, vlm)
 from src.car_follow.reacquire import Reacquire  # noqa: E402
 from src.car_follow.redesignate import Redesignate  # noqa: E402
 
@@ -130,69 +130,81 @@ def calibrated_tau():
     return float(rule["calibration"]["comparators"]["monitor_v2"]["threshold"]["tau"])
 
 
+TYPE_SHORT = {"first_pick": "고른 차의 색이 문장과 다름", "loss": "목표를 놓침", "loss_view": "목표가 화면 밖으로 나감",
+              "silent": "다른 차로 바뀐 것 같음", "identity_unknown": "닮은 차와 구분이 불확실함",
+              "search_failed": "재탐색 실패", "redesignate_failed": "색이 맞는 차가 없음", None: "경보"}
+
+
 class Overlay:
-    """The monitor's state drawn over the composed screen (the status band of the drone camera, a score bar, and a
-    banner while the drone is held)."""
+    """The monitor's state drawn over the composed screen: one short status line with a risk bar (the monitor score
+    against its threshold), and a two-line banner while the drone is held. The last state is kept in `status` for the
+    window's side panel."""
 
     def __init__(self, tau):
         self.text = screen.Text()
         self.tau = tau
+        self.status = {"state": "대기", "colour": WHITE, "kind": None, "alarm_s": None, "t": 0.0}
 
     def draw(self, img, k, sh, request):
         w = screen.FIRST[0]
         m = sh.mon
-        img[0:28, :w] = 0      # replaces demo 1's status line (it names the ground-truth owner of the box)
+        img[0:30, :w] = 0      # replaces demo 1's status line (it names the ground-truth owner of the box)
         score = float(m.score[k])
         search = getattr(sh, "search", None)
+        kind = None
         if request.record is None or m.lock is None:
-            state, colour = ("VLM이 차를 고르는 중" if request.record is None else "고른 차에 잠그는 중"), WHITE
+            state, colour = ("VLM 선택 중" if request.record is None else "락온 중"), WHITE
         elif search is not None and search.state == "searching":
-            state, colour = f"재탐색 중 ({(k - search.k0) * DT:.1f} / {search.search_s:.0f} s)", AMBER
+            state, colour = f"재탐색 중 {(k - search.k0) * DT:.1f} s", AMBER
         elif search is not None and search.found_at is not None and k - search.found_at < int(3 / DT):
-            state, colour = "재탐색: 같은 색 차를 찾아 다시 잠금", GREEN_OK
+            state, colour = "재탐색: 다시 잠금", GREEN_OK
         elif rd_state(sh, k) == "picking":
-            a = sh.redesignate.attempt
-            state, colour = f"재지정: 색이 맞는 후보 {a.compatible}대 중에서 다시 고름 (정지)", AMBER
+            state, colour = f"재지정: 색이 맞는 {sh.redesignate.attempt.compatible}대 중 다시 고름", AMBER
         elif rd_state(sh, k) == "relocked":
             state, colour = "재지정: 다시 잠금", GREEN_OK
         elif sh.held:
-            state, colour = "정지: " + self.kind_text(sh, m), RED
+            kind = self.kind_text(sh, m, short=True)
+            state, colour = "정지", RED
         elif m.alarm[k] or (hasattr(sh, "extra") and sh.extra.alarm[k]):
-            kind = (m.types[k] or None) if m.alarm[k] else "silent"     # an extra (v3) alarm is declared silent
-            state, colour = "경보(정지 안 함, 재개 직후): " + TYPE_KO.get(kind, "경보"), AMBER
+            state, colour = "경보 (재개 직후, 정지 안 함)", AMBER
         else:
             state, colour = "추적 중", GREEN_OK
-        name = "v2 점수" if hasattr(sh, "extra") else "감시 점수"
-        lines = [(f"t {k * DT:5.1f} s   {name} {score:.6f} / 기준 {self.tau:.6f}   {state}", (10, 5), 15, colour, True)]
-        # score bar: the share of the way from 0.99 to 1 (the alarm line is near the top of the rank scale)
-        x0, x1, y = 700, w - 12, 34
+        lines = [(f"{k * DT:5.1f} s", (10, 6), 15, (200, 200, 200), True),
+                 (state, (90, 5), 16, colour, True)]
+        # risk bar: the monitor score from 0.99 to 1 with the alarm threshold marked (the scale is a rank)
+        x0, x1, y = w - 250, w - 14, 11
+        lines.append(("위험도", (x0 - 52, 6), 14, (200, 200, 200), True))
         frac = np.clip((score - 0.99) / 0.01, 0, 1)
-        cv2.rectangle(img, (x0, y), (x1, y + 8), (60, 60, 60), -1)
-        cv2.rectangle(img, (x0, y), (x0 + int((x1 - x0) * frac), y + 8), colour, -1)
+        cv2.rectangle(img, (x0, y), (x1, y + 9), (60, 60, 60), -1)
+        cv2.rectangle(img, (x0, y), (x0 + int((x1 - x0) * frac), y + 9), colour, -1)
         tx = x0 + int((x1 - x0) * np.clip((self.tau - 0.99) / 0.01, 0, 1))
-        cv2.line(img, (tx, y - 3), (tx, y + 11), WHITE, 2)
+        cv2.line(img, (tx, y - 4), (tx, y + 13), WHITE, 2)
+        alarm_s = None
         if sh.held:
+            alarm_s = sh.held_at * DT
             cv2.rectangle(img, (2, 2), (w - 3, img.shape[0] - 3), RED, 4)
-            screen.band(img[:, :w], 190, 290, alpha=0.6)
+            screen.band(img[:, :w], 200, 278, alpha=0.6)
             extra = hasattr(sh, "extra") and sh.extra.alarm[sh.held_at] and not m.alarm[sh.held_at]
-            lines += [("경보 — 드론 정지" + ("  (v3 추정 바뀜 규칙)" if extra else ""), (30, 200), 30, RED, True),
-                      (self.kind_text(sh, m), (30, 242), 22, WHITE, True),
-                      (f"경보 시각 {sh.held_at * DT:.2f} s.  '추적 재개'로 다시 따라갈 수 있습니다.", (30, 270), 15,
-                       (220, 220, 220), False)]
+            pending = self.kind_text(sh, m).endswith("(유형 확인 중)")
+            lines += [(f"정지 · {kind}", (30, 208), 28, RED, True),
+                      (f"경보 {alarm_s:.1f} s" + (" · 유형 확인 중" if pending else ""),
+                       (32, 248), 16, (225, 225, 225), False)]
+        self.status = {"state": state, "colour": colour, "kind": kind, "alarm_s": alarm_s, "t": k * DT}
         self.text.draw(img, lines)
         return img
 
     @staticmethod
-    def kind_text(sh, m):
+    def kind_text(sh, m, short=False):
         """The alarm's type: confirmed 2 s after the alarm by a version 2 rule (monitor_v2.confirm)."""
+        names = TYPE_SHORT if short else TYPE_KO
         if sh.kind in ("search_failed", "redesignate_failed"):
-            return TYPE_KO[sh.kind]
+            return names[sh.kind]
         if getattr(m, "version", 1) >= 2:
             final = sh.confirmed_at(sh.held_at) if hasattr(sh, "confirmed_at") else m.confirmed_at(sh.held_at)
             if final is None:
-                return TYPE_KO.get(sh.kind, "경보") + "  (유형 확인 중)"
-            return TYPE_KO.get(final, "경보")
-        return TYPE_KO.get(sh.kind, "경보")
+                return names.get(sh.kind, "경보") + ("" if short else "  (유형 확인 중)")
+            return names.get(final, "경보")
+        return names.get(sh.kind, "경보")
 
 
 def rd_state(sh, k):
@@ -226,6 +238,8 @@ class Engine:
         self.ctx = None
         self.abort = threading.Event()
         self.sh = None
+        self.overlay = None
+        pick_view.PickView.compact = True     # one short line per step in the demo program (display only)
 
     def __enter__(self):
         self.log("시뮬레이터를 켜는 중 (약 1분)...")
@@ -331,7 +345,7 @@ class Engine:
                 return None, None
             p = s.predicted(k)
             return None, (p, s.yaw, p + np.array([0.0, 0.0, estimate.AIM_ABOVE_M]))
-        overlay = Overlay(self.tau)
+        overlay = self.overlay = Overlay(self.tau)
         writer = None
         if video:
             Path(video).parent.mkdir(parents=True, exist_ok=True)
@@ -435,66 +449,161 @@ def run_window(args):
     from PIL import Image, ImageTk
 
     root = tk.Tk()
-    root.title(f"자연어 지시 드론 추적과 실패 경보 (CARLA 시연, 감시기 {args.monitor})")
+    root.title("자연어 지시 드론 추적 · 실패 감지")
     frames, logs, jobs = queue.Queue(maxsize=2), queue.Queue(), queue.Queue()
     state = {"engine": None, "flying": False}
 
-    top = ttk.Frame(root, padding=6)
+    BG, PANEL, INK, SUB, ACCENT = "#f3f3f1", "#ffffff", "#1d1d1b", "#6b6b68", "#2a78d6"
+    UI = ("Malgun Gothic", 10)
+    root.configure(bg=BG)
+    style = ttk.Style(root)
+    style.theme_use("clam")
+    style.configure(".", background=BG, foreground=INK, font=UI, fieldbackground=PANEL)
+    style.configure("TFrame", background=BG)
+    style.configure("Panel.TFrame", background=PANEL)
+    style.configure("TLabel", background=BG, foreground=INK)
+    style.configure("Panel.TLabel", background=PANEL, foreground=INK)
+    style.configure("Sub.TLabel", background=BG, foreground=SUB)
+    style.configure("PanelSub.TLabel", background=PANEL, foreground=SUB, font=("Malgun Gothic", 9))
+    style.configure("Head.TLabel", background=PANEL, foreground=SUB, font=("Malgun Gothic", 9, "bold"))
+    style.configure("TButton", background="#e4e4e1", foreground=INK, borderwidth=0, padding=(12, 5))
+    style.map("TButton", background=[("active", "#d6d6d2")])
+    style.configure("Go.TButton", background=ACCENT, foreground="white")
+    style.map("Go.TButton", background=[("active", "#3d8be6")])
+    style.configure("Panel.TCheckbutton", background=PANEL, foreground=INK)
+    style.map("Panel.TCheckbutton", background=[("active", PANEL)])
+    style.configure("TCombobox", fieldbackground=PANEL, background=PANEL, foreground=INK, arrowcolor=INK)
+    root.option_add("*TCombobox*Listbox.background", PANEL)
+    root.option_add("*TCombobox*Listbox.foreground", INK)
+    style.configure("TEntry", fieldbackground=PANEL, foreground=INK, insertcolor=INK)
+
+    top = ttk.Frame(root, padding=(10, 8, 10, 4))
     top.pack(fill="x")
-    ttk.Label(top, text="시나리오").grid(row=0, column=0, sticky="w")
     names = [f"{s['id']}  {s['title']}" for s in SCENARIOS]
     sc_var = tk.StringVar(value=names[0])
-    sc_box = ttk.Combobox(top, textvariable=sc_var, values=names, width=60, state="readonly")
+    ttk.Label(top, text="장면", style="Sub.TLabel").grid(row=0, column=0, sticky="w", padx=(0, 6))
+    sc_box = ttk.Combobox(top, textvariable=sc_var, values=names, width=44, state="readonly")
     sc_box.grid(row=0, column=1, sticky="w")
-    seen_var = tk.StringVar()
-    ttk.Label(top, textvariable=seen_var, foreground="#555").grid(row=0, column=2, columnspan=3, sticky="w", padx=8)
-    ttk.Label(top, text="목표 문장").grid(row=1, column=0, sticky="w")
+    ttk.Label(top, text="목표 문장", style="Sub.TLabel").grid(row=0, column=2, sticky="w", padx=(14, 6))
     sent_var = tk.StringVar()
-    entry = ttk.Entry(top, textvariable=sent_var, width=62, font=("Malgun Gothic", 11))
-    entry.grid(row=1, column=1, sticky="w")
-    btn_prev = ttk.Button(top, text="첫 화면 보기")
-    btn_fly = ttk.Button(top, text="비행 시작")
+    entry = ttk.Entry(top, textvariable=sent_var, width=46, font=("Malgun Gothic", 12))
+    entry.grid(row=0, column=3, sticky="we", ipady=3)
+    btn_prev = ttk.Button(top, text="첫 화면")
+    btn_fly = ttk.Button(top, text="비행 시작", style="Go.TButton")
     btn_resume = ttk.Button(top, text="추적 재개")
     btn_stop = ttk.Button(top, text="중지")
     for i, b in enumerate((btn_prev, btn_fly, btn_resume, btn_stop)):
-        b.grid(row=1, column=2 + i, padx=3)
-    search_var = tk.BooleanVar(value=False)
-    ttk.Checkbutton(top, text="가림 뒤 재탐색 (실험: 공개 시험 28회 중 1회 성공)", variable=search_var).grid(
-        row=0, column=5, sticky="e")
-    rd_var = tk.BooleanVar(value=redesignate_default() if args.redesignate is None else args.redesignate == "on")
-    ttk.Checkbutton(top, text="처음 지정 의심 뒤 재지정 (색이 맞는 차 중에서 다시 고름)", variable=rd_var).grid(
-        row=0, column=6, sticky="e")
+        b.grid(row=0, column=4 + i, padx=(8 if i == 0 else 3, 0))
     check_var = tk.StringVar(value="문장을 입력하고 Enter로 확인하세요.")
-    ttk.Label(top, textvariable=check_var, foreground="#225", wraplength=1380, justify="left").grid(
-        row=2, column=0, columnspan=6, sticky="w", pady=(4, 0))
+    check_lbl = ttk.Label(top, textvariable=check_var, style="Sub.TLabel")
+    check_lbl.grid(row=1, column=3, columnspan=5, sticky="w", pady=(4, 0))
     example_var = tk.StringVar()
-    ttk.Label(top, textvariable=example_var, foreground="#555").grid(row=3, column=0, columnspan=6, sticky="w")
+    example_lbl = ttk.Label(top, textvariable=example_var, style="Sub.TLabel", cursor="hand2")
+    example_lbl.grid(row=1, column=0, columnspan=3, sticky="w", pady=(4, 0))
 
-    canvas = tk.Label(root, bg="black")
-    canvas.pack()
-    bottom = ttk.Frame(root, padding=6)
-    bottom.pack(fill="x")
-    status_var = tk.StringVar(value="")
-    ttk.Label(bottom, textvariable=status_var, font=("Malgun Gothic", 10, "bold")).pack(anchor="w")
+    body = ttk.Frame(root, padding=(10, 4, 10, 8))
+    body.pack(fill="both", expand=True)
+    # the composed screen is shown stacked (drone camera over [chase view | map]): a squarer, larger window
+    cam_w, cam_h = screen.FIRST
+    fit = min(1.25, (root.winfo_screenheight() - 190) / (cam_h + cam_h // 2)) * args.scale
+    view_w, view_h = int(cam_w * fit), int((cam_h + cam_h // 2) * fit)
+    from PIL import ImageDraw, ImageFont
+    note = Image.new("RGB", (view_w, view_h), (32, 33, 36))
+    draw = ImageDraw.Draw(note)
+    for i, (t, size, col) in enumerate((("시뮬레이터를 켜는 중입니다 (약 1분)", 26, (235, 235, 232)),
+                                        ("준비되면 고른 장면의 드론 첫 화면이 여기에 나옵니다.", 18, (170, 172, 175)),
+                                        ("화면 속 차를 보고 목표 문장을 입력하세요. 위의 예시를 눌러 넣을 수도 있습니다.", 18,
+                                         (170, 172, 175)))):
+        f = ImageFont.truetype("C:/Windows/Fonts/malgunbd.ttf" if i == 0 else "C:/Windows/Fonts/malgun.ttf", size)
+        w_t = draw.textbbox((0, 0), t, font=f)[2]
+        draw.text(((view_w - w_t) / 2, view_h / 2 - 50 + i * 40), t, font=f, fill=col)
+    blank = ImageTk.PhotoImage(note)
+    canvas = tk.Label(body, image=blank, bg="black", bd=0)
+    canvas.image = blank
+    canvas.pack(side="left", anchor="n")
+    side = ttk.Frame(body, style="Panel.TFrame", padding=12, width=300)
+    side.pack(side="left", fill="y", padx=(10, 0))
+    side.pack_propagate(False)
+
+    def head(text):
+        ttk.Label(side, text=text, style="Head.TLabel").pack(anchor="w", pady=(10, 2))
+
+    head("상태")
+    badge = tk.Label(side, text="대기", font=("Malgun Gothic", 16, "bold"), bg="#8a8c8f", fg="white",
+                     padx=10, pady=6, anchor="w")
+    badge.pack(fill="x")
+    kind_var = tk.StringVar(value="")
+    ttk.Label(side, textvariable=kind_var, style="Panel.TLabel", wraplength=270,
+              font=("Malgun Gothic", 11, "bold")).pack(anchor="w", pady=(6, 0))
+    time_var = tk.StringVar(value="")
+    ttk.Label(side, textvariable=time_var, style="PanelSub.TLabel").pack(anchor="w")
+    head("경보 기록")
+    alarms = tk.Listbox(side, height=5, bg="#f6f6f4", fg=INK, bd=0, highlightthickness=0, font=UI,
+                        selectbackground="#f6f6f4", selectforeground=INK, activestyle="none")
+    alarms.pack(fill="x")
+    head("이 장면")
+    seen_var = tk.StringVar()
+    ttk.Label(side, textvariable=seen_var, style="PanelSub.TLabel", wraplength=270, justify="left").pack(anchor="w")
+    head("대응")
+    rd_var = tk.BooleanVar(value=redesignate_default() if args.redesignate is None else args.redesignate == "on")
+    ttk.Checkbutton(side, text="처음 지정 의심 시 재지정", variable=rd_var, style="Panel.TCheckbutton").pack(anchor="w")
+    search_var = tk.BooleanVar(value=False)
+    ttk.Checkbutton(side, text="가림 뒤 재탐색 (실험)", variable=search_var, style="Panel.TCheckbutton").pack(anchor="w")
     limits_text = "제한사항:  " + "  /  ".join(limits(args.monitor))
-    ttk.Label(bottom, text=limits_text, foreground="#a33", wraplength=1420,
-              justify="left").pack(anchor="w")
+
+    def show_limits():
+        from tkinter import messagebox
+        messagebox.showinfo("제한사항", "\n\n".join(limits(args.monitor)), parent=root)
+
+    ttk.Button(side, text="제한사항 보기", command=show_limits).pack(anchor="w", pady=(14, 0))
+    status_var = tk.StringVar(value="")
+    ttk.Label(side, textvariable=status_var, style="PanelSub.TLabel", wraplength=270, justify="left").pack(
+        side="bottom", anchor="w")
+
+    def hexcol(bgr):
+        return "#%02x%02x%02x" % (int(bgr[2] * 0.8), int(bgr[1] * 0.8), int(bgr[0] * 0.8))
+
+    seen_alarms = set()
+
+    def update_panel():
+        eng = state["engine"]
+        ov = getattr(eng, "overlay", None) if eng is not None else None
+        if ov is None or not state["flying"]:
+            return
+        st = ov.status
+        badge.configure(text=st["state"], bg=hexcol(st["colour"]))
+        kind_var.set(st["kind"] or "")
+        time_var.set(f"비행 {st['t']:.1f} s" + (f"  ·  경보 {st['alarm_s']:.1f} s" if st["alarm_s"] is not None else ""))
+        if st["alarm_s"] is not None and st["alarm_s"] not in seen_alarms:
+            seen_alarms.add(st["alarm_s"])
+            alarms.insert("end", f"{st['alarm_s']:5.1f} s   {st['kind'] or '경보'}")
+
+    def reset_panel():
+        seen_alarms.clear()
+        alarms.delete(0, "end")
+        badge.configure(text="비행 준비", bg="#8a8c8f")
+        kind_var.set("")
+        time_var.set("")
 
     def scenario():
         return SCENARIOS[names.index(sc_var.get())]
 
     def on_scenario(*_):
         s = scenario()
-        seen_var.set(s["seen"] + "  (비행마다 다를 수 있음)")
+        seen_var.set(s["seen"] + " (비행마다 다를 수 있음)")
         example_var.set("")
+        if state["engine"] is not None and not args.selftest:
+            on_preview()      # the drone's first view of the chosen scene, so the sentence can be written from it
 
     def checked():
         try:
             c = command.parse(sent_var.get())
         except command.Refused as e:
             check_var.set("받지 않는 문장: " + str(e))
+            check_lbl.configure(foreground="#c0392b")
             return None
-        check_var.set(f"확인됨 ({'한국어' if c.language == 'ko' else '영어'}): {c.describe()}  →  VLM에 주는 문장: \"{c.sentence}\"")
+        check_var.set(f"확인됨 ({'한국어' if c.language == 'ko' else '영어'}) · {c.describe()}  →  \"{c.sentence}\"")
+        check_lbl.configure(foreground="#1f8a3a")
         return c
 
     def show(k, img):
@@ -516,15 +625,15 @@ def run_window(args):
                         if kind == "preview":
                             img, trial = eng.preview(s)
                             show(0, img)
-                            logs.put(("example", f"이 시험의 예시 문장: \"{trial['sentence']['en']}\"  /  "
-                                                 f"\"{trial['sentence']['ko']}\""))
-                            logs.put("첫 화면입니다. 문장을 입력하고 '비행 시작'을 누르세요.")
+                            logs.put(("example", f"예시 (눌러서 넣기): {trial['sentence']['ko']}"))
+                            state["example"] = trial["sentence"]["ko"]
+                            logs.put("드론의 첫 화면입니다. 따라갈 차를 문장으로 입력하고 '비행 시작'을 누르세요.")
                         else:
                             state["flying"] = True
                             logs.put(f"비행 중: {s['id']} \"{c.sentence}\"")
                             r = eng.fly(s, c, show, search=srch, redesignate=redo)
                             logs.put("비행 끝" + (" (중지함)" if r["aborted"] else "") +
-                                     f": 경보 {r['alarms'] or '없음'}, {r['ticks_per_s']} tick/s, "
+                                     f" · 경보 {len(r['alarms'])}회 · {r['ticks_per_s']} tick/s · "
                                      f"감시기 {r['monitor_ms_mean']} ms/tick")
                     except Exception as e:   # keep the window alive; report the error
                         logs.put(f"오류: {type(e).__name__}: {e}")
@@ -571,9 +680,15 @@ def run_window(args):
     def poll():
         try:
             img = frames.get_nowait()
-            rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-            if args.scale != 1.0:
-                rgb = cv2.resize(rgb, None, fx=args.scale, fy=args.scale, interpolation=cv2.INTER_AREA)
+            cam = cv2.resize(img[:, :cam_w], (cam_w, cam_h)) if img.shape[1] >= cam_w else cv2.resize(img, (cam_w, cam_h))
+            side_w = img.shape[1] - cam_w
+            if side_w > 0:     # the flight's composed screen: [chase view | map] under the camera
+                lower = np.hstack([img[:cam_h // 2, cam_w:], img[cam_h // 2:cam_h // 2 * 2, cam_w:]])
+                lower = cv2.resize(lower, (cam_w, cam_h // 2))
+            else:              # the first view of a scene: the camera only
+                lower = np.full((cam_h // 2, cam_w, 3), 36, np.uint8)
+            rgb = cv2.cvtColor(np.vstack([cam, lower]), cv2.COLOR_BGR2RGB)
+            rgb = cv2.resize(rgb, (view_w, view_h), interpolation=cv2.INTER_AREA if fit < 1 else cv2.INTER_LINEAR)
             photo = ImageTk.PhotoImage(Image.fromarray(rgb))
             canvas.configure(image=photo)
             canvas.image = photo
@@ -592,6 +707,10 @@ def run_window(args):
                 example_var.set(msg[1])
             else:
                 status_var.set(msg)
+        update_panel()
+        if state["engine"] is not None and not state.get("previewed") and not args.selftest:
+            state["previewed"] = True
+            on_preview()      # show the first scene as soon as the simulator is ready
         if args.selftest:      # after the messages, so the saved texts carry the flight's last status
             selftest()
         root.after(15, poll)
@@ -605,6 +724,7 @@ def run_window(args):
         c = checked()
         if c is None or state["engine"] is None or state["flying"]:
             return
+        reset_panel()
         jobs.put(("fly", scenario(), c, bool(search_var.get()), bool(rd_var.get())))
 
     def on_resume():
@@ -624,6 +744,8 @@ def run_window(args):
 
     sc_box.bind("<<ComboboxSelected>>", on_scenario)
     entry.bind("<Return>", lambda e: checked())
+    example_lbl.bind("<Button-1>", lambda e: (sent_var.set(state.get("example", "")), checked()) if state.get("example")
+                     else None)
     btn_prev.configure(command=on_preview)
     btn_fly.configure(command=on_fly)
     btn_resume.configure(command=on_resume)
@@ -670,7 +792,7 @@ def main():
     p.add_argument("--preview", action="store_true", help="no window: save the first frame first")
     p.add_argument("--search", action="store_true",
                    help="experimental: search after a confirmed loss (default: stop on alarm only)")
-    p.add_argument("--scale", type=float, default=0.95, help="window: image scale")
+    p.add_argument("--scale", type=float, default=1.0, help="window: extra image scale (the view fits the screen)")
     p.add_argument("--selftest", default=None, metavar="SENTENCE",
                    help="window: preview --selftest-id, fly this sentence, save the shown images, close")
     p.add_argument("--selftest-id", default="fdev-A3-001")

@@ -71,7 +71,10 @@ def answer_lines(record, threshold):
 
 
 class PickView:
-    """Per flight: the candidate boxes carried for display, and the text renderer."""
+    """Per flight: the candidate boxes carried for display, and the text renderer. `compact` (set by the demo
+    program) keeps one short line per step instead of the probabilities and the model notes of the demo 1 videos."""
+
+    compact = False
 
     def __init__(self, threshold, delay_s, dt):
         self.text = screen.Text()
@@ -99,6 +102,18 @@ class PickView:
         h, w = image.shape[:2]
         ph = phase(k, record, self.dt)
         lines = []
+        if self.compact:
+            if ph == CHOOSING:
+                self.panel(image, lines, [f"VLM이 고르는 중 · 후보 {record['candidates']}대"], avoid=self.boxes or ())
+                self.marks(image, lines, None)
+            elif ph == ANSWERED:
+                self.panel(image, lines, [f"VLM 선택: {record['top'] + 1}번 · {SIGNAL[record['signal']]}"],
+                           avoid=self.boxes or ())
+                self.marks(image, lines, record["top"])
+            elif ph == LOCK:
+                self.banner(image, lines, "락온", w)
+            self.strip(image, lines, step_states(ph, tracking, climb_m), climb_m, (12, h - 54))
+            return self.text.draw(image, lines)
         if ph in (CHOOSING, ANSWERED):
             if ph == CHOOSING:
                 body = [f"VLM 선택 중  ({MODEL})",
