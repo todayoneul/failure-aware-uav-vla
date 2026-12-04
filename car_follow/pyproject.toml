@@ -3,7 +3,8 @@
 [project]
 name = "drone-car-follow"
 version = "0.1.0"
-description = "A drone that finds a car named in natural language, locks on and follows it at a set distance, in CARLA."
+description = "Failure-aware language-guided aerial target following in CARLA: a drone picks the car named in a sentence, follows it, and detects, diagnoses and responds to designation errors, target loss and ID switches."
+license = "MIT"
 readme = "README.md"
 # carla 0.9.16 ships wheels for CPython 3.10-3.12 only.
 requires-python = ">=3.12,<3.13"

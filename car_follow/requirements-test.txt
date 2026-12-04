@@ -1,0 +1,6 @@
+# Light install for the unit tests (no GPU, no simulator server, no model weights).
+# The full environment is pyproject.toml (uv sync); see docs/setup.md.
+carla==0.9.16
+numpy>=2
+opencv-python-headless>=4.11
+pillow>=11

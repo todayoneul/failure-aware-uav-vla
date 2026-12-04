@@ -28,6 +28,8 @@ CARLA에서 영어·한국어 지시로 동작하는 차량 추종 시스템과 
 
 ### 연구의 위치와 구현 범위
 
+**텀 프로젝트 범위.** 이 저장소의 제출 범위는 Phase 2(`car_follow/`, 자연어 지시 차량 추적과 실패 감지·대응)이다. Phase 1(`landing_vla/`, 자연어 지시 착륙 VLA)은 앞서 수행한 선행 연구로, 7절에 요약만 남긴다.
+
 이 연구에서 RF-DETR은 화면의 차량 후보를 검출하며, Qwen3-VL은 번호가 붙은 후보 중 지시문과 맞는 차량을 고른다. 이후의 추적은 깊이 영상과 ByteTrack 방식의 트랙 연결을 사용한다. 자연어 해석과 연속 비행 제어를 분리한 덕분에 처음 선택한 후보, 화면의 추적 상자, 제어기가 받은 위치를 서로 대조할 수 있다. 선행 작업인 Phase 1에서는 착륙·접근을 위한 VLA를 평가했다. 이 문서의 주 실험은 Phase 2의 모듈형 차량 추종 시스템을 대상으로 한다. 두 단계의 임무와 성능 지표는 별도로 보고한다. [모델·알고리즘 참고 문헌](#참고-문헌)
 
 연구에서 직접 구성한 부분은 지시문과 학습 장면의 생성, 항공 시점의 3차원 추적과 비행 제어, 교통 재생에 기반한 실패 시험, 실패 시점의 자동 채점, 비행 중 감시 및 유형별 대응이다. 아래 표에 각 구성 요소를 어느 자료로 확인했는지 정리했다.
@@ -245,14 +247,40 @@ v2의 비행당 오경보율 2.4%에 대한 보고된 95% 구간은 0.6–5.9%�
 
 ## 6. 실행
 
+### 6.1 필요한 것
+
+| 단계 | 필요한 것 | 받는 곳 |
+|---|---|---|
+| 단위 테스트 | Python 3.12, `carla==0.9.16` 클라이언트, NumPy, OpenCV, Pillow | `car_follow/requirements-test.txt` (GPU, 시뮬레이터, 가중치 불필요) |
+| 시연 프로그램 | NVIDIA GPU (RTX 5070 12 GB에서 확인, 약 7.4 GB 사용), CUDA 12.8 PyTorch | `uv sync` |
+| | CARLA 0.9.16 시뮬레이터 (Windows 패키지) | [setup.md](car_follow/docs/setup.md) 3~4절 |
+| | Qwen3-VL-4B-Instruct 기반 모델 (약 9 GB) | Hugging Face, `fetch_assets.py`가 받음 |
+| | QLoRA 어댑터와 모호성 기준 | [gyann/failure-aware-car-follow-qlora](https://huggingface.co/gyann/failure-aware-car-follow-qlora) |
+| | 공개 `dev` 시험 목록과 교통 기록 | [gyann/failure-aware-car-follow-scenes](https://huggingface.co/datasets/gyann/failure-aware-car-follow-scenes) |
+| | RF-DETR-Small 가중치 | 처음 실행할 때 자동으로 받음 |
+
+봉인 평가 목록(`main`, `calibration`)은 공개하지 않는다. 시연과 공개 목록 스크립트는 공개 `dev` 목록만으로 동작한다.
+
+### 6.2 테스트만 실행 (GPU 없이)
+
+```powershell
+cd car_follow
+pip install -r requirements-test.txt
+python -m unittest discover -s tests                 # 단위 테스트 200개, 시뮬레이터 없이 수 초
+```
+
+같은 테스트가 push마다 GitHub Actions(`.github/workflows/tests.yml`, Ubuntu)에서 실행된다.
+
+### 6.3 시연 프로그램 실행
+
 ```powershell
 cd car_follow
 uv sync                                               # Python 3.12, PyTorch(CUDA 12.8), RF-DETR, bitsandbytes
-uv run python -m unittest discover -s tests          # 시뮬레이터 없이 실행되는 단위 테스트 200개
-uv run python scripts/demo_app.py                    # 시연 프로그램 (CARLA 0.9.16, VLM 가중치, LoRA 어댑터 필요)
+uv run python scripts/fetch_assets.py                 # 기반 VLM, QLoRA 어댑터, 공개 dev 장면을 제자리에 받음
+uv run python scripts/demo_app.py                     # CARLA 0.9.16을 먼저 띄운 뒤 실행
 ```
 
-CARLA 패키지, 모델 가중치, QLoRA 어댑터, 실행 원자료는 저장소에 포함하지 않는다. 환경 구성 절차는 [setup.md](car_follow/docs/setup.md)와 [car_follow README 6절](car_follow/README.md#6-실행-방법)에 정리되어 있다. 실행 환경은 RTX 5070(12 GB) 기준이며 시뮬레이터와 모델을 동시에 올릴 때 약 7.4 GB를 사용한다. 본 문서의 GIF와 그래프는 `car_follow/scripts/make_readme_gifs.py`와 `make_readme_figures.py`로 재생성할 수 있다.
+어댑터와 장면만 받으려면 `fetch_assets.py --skip-base`를 쓴다. CARLA 설치와 실행은 [setup.md](car_follow/docs/setup.md)와 [car_follow README 6절](car_follow/README.md#6-실행-방법)에 정리되어 있다. 본 문서의 GIF, 하이라이트 영상, 그래프는 `car_follow/scripts/make_readme_gifs.py`, `make_readme_video.py`, `make_readme_figures.py`로 다시 만들 수 있다.
 
 ## 7. Phase 1: 자연어 지시 착륙·접근 VLA (종료)
 
@@ -367,4 +395,4 @@ Phase 2의 인식 모델(`RF-DETR-Small`, `Qwen3-VL-4B`)은 실기 배포 가능
 
 ### 저장소 라이선스
 
-별도의 `LICENSE` 파일을 추가하기 전까지 본 저장소 코드는 연구·열람 목적의 공개 저장소로 관리한다. 서드파티 시뮬레이터, 사전학습 모델 가중치, 라이브러리는 위 표에 명시된 각 원저작자의 라이선스를 따른다.
+본 저장소의 코드와 문서는 [MIT License](LICENSE)를 따른다. Hugging Face에 공개한 QLoRA 어댑터는 기반 모델과 같은 Apache-2.0, 공개 `dev` 장면 자료는 MIT이다. 서드파티 시뮬레이터, 사전학습 모델 가중치, 라이브러리는 위 표에 명시된 각 원저작자의 라이선스를 따르며, Phase 1의 Project AirSim 설정은 `landing_vla/configs/ProjectAirSim-LICENSE`를 따른다. 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 정리되어 있다.

@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: car_follow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: car_follow/requirements-test.txt
+      - name: Install the light test dependencies
+        run: pip install -r requirements-test.txt
+      - name: Run the unit tests (no simulator, no GPU)
+        run: python -m unittest discover -s tests -v
