@@ -80,7 +80,7 @@ flowchart LR
 
 ## 3. 시연
 
-<video controls src="https://github.com/todayoneul/failure-aware-uav-vla/raw/refs/heads/main/car_follow/outputs/examples/demo_operation.mp4"></video>
+[![시연 프로그램에서 목표 문장을 입력한 뒤 차량을 선택하고 추적하는 과정](car_follow/outputs/examples/demo_operation.webp)](car_follow/outputs/examples/demo_operation.mp4)
 
 [시연 프로그램 조작 영상 · MP4, 42초](car_follow/outputs/examples/demo_operation.mp4)
 
