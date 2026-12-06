@@ -171,12 +171,12 @@ class Overlay:
         elif search is not None and search.state == "searching":
             state, colour = f"도로 경로 재탐색 중 {(k - search.k0) * DT:.1f} s", AMBER
         elif search is not None and search.found_at is not None and k - search.found_at < int(3 / DT):
-            state, colour = "재탐색: 다시 잠금", GREEN_OK
+            state, colour = "재탐색: 목표 재획득", GREEN_OK
         elif rd_phase == "picking":
             kind = self.kind_text(sh, m, short=True)
             state, colour = f"재지정: 색이 맞는 {sh.redesignate.attempt.compatible}대 중 다시 고름", AMBER
         elif rd_phase == "relocked":
-            state, colour = "재지정: 다시 잠금", GREEN_OK
+            state, colour = "재지정: 목표 재지정 완료", GREEN_OK
         elif sh.held:
             kind = self.kind_text(sh, m, short=True)
             state, colour = "정지", RED
