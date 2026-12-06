@@ -6,83 +6,83 @@ At line:1 char:302
     + CategoryInfo          : NotSpecified: (W1130 00:29:41....ndows or MacOs.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-[2026-11-30 00:29:41] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
-[2026-11-30 00:29:42] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\transformers\modeling_utils.py:3312: FutureWarning: `is
+[2026-11-30 00:29:41] [INFO] rf-detr - File <repo>\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+[2026-11-30 00:29:42] [INFO] rf-detr - File <repo>\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+<repo>\car_follow\.venv\Lib\site-packages\transformers\modeling_utils.py:3312: FutureWarning: `is
 _gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
   warnings.warn(
 [transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`
 .
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:279: TracerWarning: Co
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:279: TracerWarning: Co
 nverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python va
 lues, so this value will be treated as a constant in the future. This means that the trace might not generalize to othe
 r inputs!
   assert x.shape[2] % block_size == 0 and x.shape[3] % block_size == 0, (
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:442
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:442
 : TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the dat
 a flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not
  generalize to other inputs!
   if height % divisor != 0 or width % divisor != 0:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:327
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:327
 : TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the dat
 a flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not
  generalize to other inputs!
   if num_channels != self.num_channels:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:268: TracerWarning: Co
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:268: TracerWarning: Co
 nverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python va
 lues, so this value will be treated as a constant in the future. This means that the trace might not generalize to othe
 r inputs!
   if num_patches == num_positions and (height, width) == shape:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\__init__.py:55: TracerWarning: C
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\backbone\__init__.py:55: TracerWarning: C
 onverting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python v
 alues, so this value will be treated as a constant in the future. This means that the trace might not generalize to oth
 er inputs!
   if cross_attn_feats is None and pos.ndim == 4 and pos.shape[1] == 1:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:1031: TracerWarning: Conve
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:1031: TracerWarning: Conve
 rting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python value
 s, so this value will be treated as a constant in the future. This means that the trace might not generalize to other i
 nputs!
   topk = min(self.num_queries, enc_outputs_class_unselected_gidx.shape[-2])
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:1140: TracerWarning: Conve
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:1140: TracerWarning: Conve
 rting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python value
 s, so this value will be treated as a constant in the future. This means that the trace might not generalize to other i
 nputs!
   if refpoint_embed_subset.shape[-2] == 0:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:351: TracerWarning: Conver
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:351: TracerWarning: Conver
 ting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values
 , so this value will be treated as a constant in the future. This means that the trace might not generalize to other in
 puts!
   if pos_tensor.size(-1) == 2:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:353: TracerWarning: Conver
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\transformer.py:353: TracerWarning: Conver
 ting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values
 , so this value will be treated as a constant in the future. This means that the trace might not generalize to other in
 puts!
   elif pos_tensor.size(-1) == 4:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\torch\__init__.py:2253: TracerWarning: Converting a ten
+<repo>\car_follow\.venv\Lib\site-packages\torch\__init__.py:2253: TracerWarning: Converting a ten
 sor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this 
 value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
   if not condition:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:197: Tracer
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:197: Tracer
 Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
 f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
 ize to other inputs!
   if n_ref_levels not in (1, self.n_levels):
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:212: Tracer
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:212: Tracer
 Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
 f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
 ize to other inputs!
   if n_ref_levels == 1:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:214: Tracer
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:214: Tracer
 Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
 f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
 ize to other inputs!
   if reference_points.shape[-1] == 2:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:221: Tracer
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:221: Tracer
 Warning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow o
 f Python values, so this value will be treated as a constant in the future. This means that the trace might not general
 ize to other inputs!
   elif reference_points.shape[-1] == 4:
-C:\Users\leegy\Desktop\drone\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\functions\ms_deform_attn_func.py:78: 
+<repo>\car_follow\.venv\Lib\site-packages\rfdetr\models\ops\functions\ms_deform_attn_func.py:78: 
 TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data 
 flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not g
 eneralize to other inputs!
@@ -144,8 +144,8 @@ Loading weights:  82%|████████▏ | 584/713 [00:06<00:00, 417.94
 Loading weights:  92%|█████████▏| 654/713 [00:06<00:00, 496.40it/s]
 Loading weights:  99%|█████████▉| 706/713 [00:07<00:00, 376.28it/s]
 Loading weights: 100%|██████████| 713/713 [00:07<00:00, 100.25it/s]
-[2026-11-30 00:30:17] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
-[2026-11-30 00:30:17] [INFO] rf-detr - File C:\Users\leegy\Desktop\drone\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+[2026-11-30 00:30:17] [INFO] rf-detr - File <repo>\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
+[2026-11-30 00:30:17] [INFO] rf-detr - File <repo>\car_follow\assets\models\rfdetr\rf-detr-small.pth already exists with correct MD5 hash.
 fdev-A0-001_en: pick right (clear, 2 candidates, log ratio 11.831, 1.065 s), switches 0, hold 0.9783, distance error 1.009, horizontal 0.938, main 60.0 s, long occlusions [], climb 0.0 s / 0 events / max +0.0 m (path 0.0 s, LOS 0.0 s, unreachable 0.0 s), nearest 7.4 m, 23.0 ticks/s, (7223, 12227) MiB
 fdev-A0-001_ko: pick right (clear, 2 candidates, log ratio 11.109, 0.774 s), switches 0, hold 0.9783, distance error 1.013, horizontal 0.943, main 60.0 s, long occlusions [], climb 0.0 s / 0 events / max +0.0 m (path 0.0 s, LOS 0.0 s, unreachable 0.0 s), nearest 7.42 m, 24.3 ticks/s, (7223, 12227) MiB
 fdev-A1-001_en: pick right (clear, 4 candidates, log ratio 9.848, 0.769 s), switches 0, hold 0.9792, distance error 2.097, horizontal 1.719, main 60.0 s, long occlusions [], climb 0.0 s / 0 events / max +0.0 m (path 0.0 s, LOS 0.0 s, unreachable 0.0 s), nearest 8.4 m, 24.5 ticks/s, (7239, 12227) MiB

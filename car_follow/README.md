@@ -316,7 +316,7 @@ uv run python scripts/demo_app.py                 # 설치된 CARLA를 자동으
 uv run python scripts/demo_app.py --no-start      # CARLA가 이미 실행 중일 때 연결
 ```
 
-창에서 시나리오를 고르고, 드론의 첫 화면을 본 뒤, 영어나 한국어로 목표 문장을 입력해 비행합니다. 감시기 v3와 함께 **유형별 자동 복구 3종(초기 지정 오류 재지정, 고가도로·가림 재탐색 v2, ID switch 복구)**이 기본으로 켜져 있으며, 각각 `--redesignate off`, `--no-search`, `--no-switch-recover`, `--monitor v2`로 끌 수 있습니다. 자세한 사용법은 [demo_app](docs/demo_app.md)에, 움직이는 시연 GIF(고가도로 복구, ID switch 복구, End-to-End VLA 추적 포함)는 [상위 README 3절](../README.md#3-시연)에 있습니다.
+창에서 시나리오를 고르고, 드론의 첫 화면을 본 뒤, 영어나 한국어로 목표 문장을 입력해 비행합니다. 감시기 v3와 함께 **유형별 자동 복구 3종(초기 지정 오류 재지정, 고가도로·가림 재탐색 v2, ID switch 복구)**이 기본으로 켜져 있으며, 각각 `--redesignate off`, `--no-search`, `--no-switch-recover`, `--monitor v2`로 끌 수 있습니다. 자세한 사용법은 [demo_app](docs/demo_app.md)에, 움직이는 시연 GIF(고가도로 복구, ID switch 복구, End-to-End VLA 추적 포함)는 [상위 README 3절](../README.md#3-실패-인지와-유형별-복구-알고리즘과-비교-시연)에 있습니다.
 
 ![시연 프로그램: 문장 입력 후 VLM 선택과 락온](outputs/examples/demo_app_lock.jpg)
 

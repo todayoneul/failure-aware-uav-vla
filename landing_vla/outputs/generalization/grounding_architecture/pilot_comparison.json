@@ -283,7 +283,7 @@
  },
  "costs": {
   "Gen-v3c": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3c",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3c",
    "grounding": {
     "type": "none"
    },
@@ -298,7 +298,7 @@
    "train_seconds": 5062.3914794921875
   },
   "FiLM": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/grounding_film",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/grounding_film",
    "grounding": {
     "type": "film",
     "position": "before_projector",
@@ -316,7 +316,7 @@
    "train_seconds": 5229.278831243515
   },
   "Control (no module, +2000)": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/grounding_control",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/grounding_control",
    "grounding": {
     "type": "none"
    },

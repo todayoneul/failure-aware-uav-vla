@@ -3,7 +3,7 @@
  "start_checkpoint": {
   "checkpoint": "outputs/aerovla_oft/checkpoints/generalization_v3c",
   "cost": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3c",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3c",
    "grounding": {
     "type": "none"
    },
@@ -18,7 +18,7 @@
    "train_seconds": 5062.3914794921875
   },
   "negative_probe": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3c",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3c",
    "dataset": "/home/gyuhan/uav-vla-smoke/datasets/generalization_v3c_added",
    "val": {
     "related_object_in_view_named_one_not": {
@@ -362,7 +362,7 @@
  "film": {
   "checkpoint": "outputs/aerovla_oft/checkpoints/grounding_film",
   "settings": {
-   "init": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3c",
+   "init": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3c",
    "planned_updates": 2000,
    "updates_run": 2000,
    "learning_rate": 5e-05,
@@ -609,7 +609,7 @@
   ],
   "reload_check": true,
   "cost": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/grounding_film",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/grounding_film",
    "grounding": {
     "type": "film",
     "position": "before_projector",
@@ -627,7 +627,7 @@
    "train_seconds": 5229.278831243515
   },
   "negative_probe": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/grounding_film",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/grounding_film",
    "dataset": "/home/gyuhan/uav-vla-smoke/datasets/generalization_v3c_added",
    "val": {
     "related_object_in_view_named_one_not": {
@@ -967,7 +967,7 @@
  "control": {
   "checkpoint": "outputs/aerovla_oft/checkpoints/grounding_control",
   "settings": {
-   "init": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3c",
+   "init": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3c",
    "planned_updates": 2000,
    "updates_run": 2000,
    "learning_rate": 5e-05,
@@ -1209,7 +1209,7 @@
   ],
   "reload_check": true,
   "cost": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/grounding_control",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/grounding_control",
    "grounding": {
     "type": "none"
    },
@@ -1224,7 +1224,7 @@
    "train_seconds": 5042.442087173462
   },
   "negative_probe": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/grounding_control",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/grounding_control",
    "dataset": "/home/gyuhan/uav-vla-smoke/datasets/generalization_v3c_added",
    "val": {
     "related_object_in_view_named_one_not": {
@@ -1562,7 +1562,7 @@
  },
  "smoke": {
   "identity": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3c",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3c",
    "frames": 8,
    "modules": {
     "film": {

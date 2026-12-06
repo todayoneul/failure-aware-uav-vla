@@ -432,7 +432,7 @@
  "negative_probe": {
   "what": "frames of the hard-negative episodes with a related object in view and the named one not, told the episode sentence and one naming the object in view; the first three decisions",
   "start_checkpoint_first_three_decisions": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3b",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3b",
    "dataset": "/home/gyuhan/uav-vla-smoke/datasets/generalization_v3c_added",
    "val": {
     "related_object_in_view_named_one_not": {
@@ -596,7 +596,7 @@
    }
   },
   "gen_v3c": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3c",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3c",
    "dataset": "/home/gyuhan/uav-vla-smoke/datasets/generalization_v3c_added",
    "val": {
     "related_object_in_view_named_one_not": {
@@ -1810,7 +1810,7 @@
  },
  "sentence_probe_on_earlier_frames": {
   "start_checkpoint": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3b",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3b",
    "dataset": "/home/gyuhan/uav-vla-smoke/datasets/generalization_v3b",
    "task_swap": {
     "frames": 80,
@@ -1871,7 +1871,7 @@
    }
   },
   "gen_v3c": {
-   "checkpoint": "/mnt/c/Users/leegy/Desktop/drone/outputs/aerovla_oft/checkpoints/generalization_v3c",
+   "checkpoint": "<repo>/outputs/aerovla_oft/checkpoints/generalization_v3c",
    "dataset": "/home/gyuhan/uav-vla-smoke/datasets/generalization_v3b",
    "task_swap": {
     "frames": 80,
