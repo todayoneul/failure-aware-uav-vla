@@ -178,11 +178,13 @@ def make_vla_figure():
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=1, handlelength=1.0)
 
     ax = axes[1]
-    states = ["Normal\ntracking", "Silent switch\n(17/17 med < 0.05)", "Occlusion loss\n(19/22 med >= 0.50)"]
-    vis_low = [fail.get("vis_low_normal_mean") or 0, fail.get("vis_low_switch_mean") or 0,
-               fail.get("vis_low_loss_mean") or 0]
-    stac_v = [fail.get("stac_normal_mean") or 0, fail.get("stac_switch_mean") or 0,
-              fail.get("stac_loss_mean") or 0]
+    states = ["Normal\n(n=44)", "Beh. switch\n(17/17 med < 0.05)", "Occ. loss\n(19/22 med >= 0.50)"]
+    vis_low = [fail.get("vis_low_normal_mean") or 0,
+               fail.get("vis_low_beh_switch_mean") or 0,
+               fail.get("vis_low_occ_loss_mean") or 0]
+    stac_v = [fail.get("stac_normal_mean") or 0,
+              fail.get("stac_beh_switch_mean") or 0,
+              fail.get("stac_occ_loss_mean") or 0]
     x = np.arange(len(states))
     ax.bar(x - 0.18, vis_low, 0.34, color=ORANGE, label="Visibility head (1 - p_vis)", zorder=2)
     ax.bar(x + 0.18, stac_v, 0.34, color=BLUE, label="Action inconsistency (STAC)", zorder=2)
