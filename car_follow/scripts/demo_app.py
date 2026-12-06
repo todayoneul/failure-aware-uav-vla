@@ -76,7 +76,7 @@ TYPE_KO = {"first_pick": "처음 지정 의심 (고른 차의 색이 문장과 �
            "identity_unknown": "닮은 차와 구분이 불확실함",
            "search_failed": "재탐색 실패: 예측한 곳에서 같은 색 차를 찾지 못함",
            "redesignate_failed": "재지정 실패: 문장의 색과 맞는 차를 찾지 못함",
-           "switch_failed": "바뀜 복구 실패: 안전 정지 유지",
+           "switch_failed": "ID switch 복구 실패: 안전 정지 유지",
            None: "경보"}
 LIMITS = [
     "문장: 확인된 세 표현(차선, 가장 앞, 가장 뒤)과 색 9개, 차종 7개만 받습니다.",
@@ -85,7 +85,7 @@ LIMITS = [
     "유형: 경보 2초 뒤 상자가 보인 비율로 확정합니다. 본평가에서 감지된 소실 4/4, 처음 지정 4/4, 바뀜 4/7이 맞았습니다.",
     "대응: 경보 시 유형별로 대응합니다. (1) 처음 지정 의심: 색 필터 VLM 재지정(공개 확인 8/12 복구), "
     "(2) 가림·고가도로 소실: 도로 경로·3D 높이·외형 기반 재탐색 v2(미학습 공개 확인 open5_a3 16/20 복구, 기존 1/28), "
-    "(3) 조용한 바뀜 의심: 시선 기반 3D 재정렬·시점 확장 복구 및 쌍둥이 정체 불확실 안전 정지(open5_a2 10/14 복구, 2/14 안전 정지).",
+    "(3) ID switch 의심: 시선 기반 3D 재정렬·시점 확장 복구 및 쌍둥이 정체 불확실 안전 정지(open5_a2 10/14 복구, 2/14 안전 정지).",
     "VLM 지정은 시뮬레이터를 1.25초 멈추고 계산합니다(그동안 드론은 제자리).",
 ]
 LIMITS_MONITOR = {
@@ -135,7 +135,7 @@ def calibrated_tau():
 TYPE_SHORT = {"first_pick": "고른 차의 색이 문장과 다름", "loss": "목표를 놓침", "loss_view": "목표가 화면 밖으로 나감",
               "silent": "다른 차로 바뀐 것 같음", "identity_unknown": "닮은 차와 구분이 불확실함",
               "search_failed": "재탐색 실패", "redesignate_failed": "색이 맞는 차가 없음",
-              "switch_failed": "바뀜 복구 실패", None: "경보"}
+              "switch_failed": "ID switch 복구 실패", None: "경보"}
 
 
 class Overlay:
@@ -163,11 +163,11 @@ class Overlay:
         if request.record is None or m.lock is None:
             state, colour = ("VLM 선택 중" if request.record is None else "락온 중"), WHITE
         elif swrec is not None and swrec.state == "widening":
-            state, colour = "바뀜 복구: 시점 확장 재식별 중", AMBER
+            state, colour = "ID switch 복구: 시점 확장 재식별 중", AMBER
         elif sw_age is not None and 0 <= sw_age < int(0.8 / DT):
-            state, colour = "바뀜 감지 → 시선 3D 재정렬", AMBER
+            state, colour = "ID switch 감지 → 시선 3D 재정렬", AMBER
         elif sw_age is not None and int(0.8 / DT) <= sw_age < int(3.0 / DT):
-            state, colour = "바뀜 복구: 목표 재정렬 완료", GREEN_OK
+            state, colour = "ID switch 복구: 목표 재정렬 완료", GREEN_OK
         elif search is not None and search.state == "searching":
             state, colour = f"도로 경로 재탐색 중 {(k - search.k0) * DT:.1f} s", AMBER
         elif search is not None and search.found_at is not None and k - search.found_at < int(3 / DT):
@@ -207,7 +207,7 @@ class Overlay:
             alarm_s = sw_last.tick * DT
             cv2.rectangle(img, (2, 2), (w - 3, img.shape[0] - 3), AMBER, 4)
             screen.band(img[:, :w], 200, 278, alpha=0.55)
-            lines += [("조용한 바뀜 감지 → 3D 위치 재정렬", (30, 208), 26, AMBER, True),
+            lines += [("ID switch 감지 → 3D 위치 재정렬", (30, 208), 26, AMBER, True),
                       (f"경보 {alarm_s:.1f} s · 상자 시선과 도로 평면 교점으로 트랙 재초기화",
                        (32, 248), 16, (225, 225, 225), False)]
         elif sh.held:
@@ -604,7 +604,7 @@ def run_window(args):
     search_var = tk.BooleanVar(value=not args.no_search)
     ttk.Checkbutton(side, text="가림·고가도로 뒤 재탐색 (v2)", variable=search_var, style="Panel.TCheckbutton").pack(anchor="w")
     sw_var = tk.BooleanVar(value=not args.no_switch_recover)
-    ttk.Checkbutton(side, text="조용한 바뀜 자동 복구", variable=sw_var, style="Panel.TCheckbutton").pack(anchor="w")
+    ttk.Checkbutton(side, text="ID switch 자동 복구", variable=sw_var, style="Panel.TCheckbutton").pack(anchor="w")
     limits_text = "제한사항:  " + "  /  ".join(limits(args.monitor))
 
     def show_limits():
