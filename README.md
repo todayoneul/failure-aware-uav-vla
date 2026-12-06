@@ -41,7 +41,7 @@
 3. **유형별 복구(RQ3).** 초기 지정 오류, 가림 소실, ID switch 각각에 맞춘 인과적 자동 복구는 정지만 하는 대응과 비교해 실제 목표 복구와 안전 정지 결과를 어떻게 바꾸는가?
 4. **VLA 교차 확인(RQ4).** 탐지기·추적기 없이 RGB와 자연어만으로 연속 제어하는 End-to-End VLA 백본에서도 ID switch 시 자기 신뢰도 맹점이 동일하게 나타나는가?
 
-**텀 프로젝트 범위.** 제출 범위는 Phase 2(`car_follow/`, 자연어 지시 차량 추적과 실패 감지·복구 및 VLA 교차 확인)이다. 선행 작업인 Phase 1(`landing_vla/`, Project AirSim 착륙 VLA)은 9절에 요약만 둔다.
+**저장소 구성.** 이 문서의 본문은 Phase 2(`car_follow/`, 자연어 지시 차량 추적과 실패 감지·복구 및 VLA 교차 확인)를 다루며, 선행 단계인 Phase 1(`landing_vla/`, Project AirSim 착륙 VLA)은 9절에 요약한다.
 
 ---
 
