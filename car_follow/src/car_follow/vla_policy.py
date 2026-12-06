@@ -6,14 +6,15 @@ chunking and an auxiliary spatial grounding / target-visibility head.
 Pure VLA inputs (zero detector, zero tracker, zero depth map, zero ground truth):
   - 3 RGB frames (336x196): [I_ref (t=0 start frame), I_prev (t-0.4s), I_cur (t)]
   - Natural-language referring sentence (English or Korean)
-  - Drone IMU proprioception string (body-frame velocity, gimbal pitch, previous action)
+  - Camera gimbal pitch angle (vla_v2 intentionally omits drone velocity and previous action in
+    build_prompt_text to prevent autoregressive copycat shortcuts)
 
-Outputs in a single forward pass (~55 ms in bf16 on RTX 5070 -> real-time 5 Hz receding horizon):
+Outputs in a single forward pass (~95 ms in bf16 on RTX 5070 -> real-time 5 Hz receding horizon):
   - Continuous action chunk A in R^{4 x 5}, normalized to [-1, 1], covering 0.80 s ahead in drone
-    body frame: [v_fwd / 25, v_right / 25, v_up / 4, d_yaw / 30, d_pitch / 30]
+    body frame scaled by SCALES = [15, 10, 4, 25, 20]: [v_fwd, v_right, v_up, d_yaw, d_pitch]
   - Auxiliary spatial grounding (u_tgt, v_tgt) in [0, 1]^2 + target-visibility logit vis_logit
   - Runtime self-confidence signals for H1 testing:
-      * vis_low    = 1 - sigmoid(vis_logit)          (VLA self-confidence)
+      * vis_low    = 1 - sigmoid(vis_logit)          (auxiliary visibility-head uncertainty)
       * stac       = L2(prev_chunk[1:], cur_chunk[:-1]) (Sentinel temporal action consistency)
       * embed_norm / cosine distance of the final hidden state (SAFE-style representation OOD)
 """

@@ -158,7 +158,7 @@ def make_vla_figure():
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 2.8))
 
     ax = axes[0]
-    conds = ["Clean road\n(sealed 30 / dev 20)", "Overpass\n(open5_a3)", "Tight queue\n(open5_a2)"]
+    conds = ["Clean road\n(sealed 60 / dev 40)", "Overpass\n(open5_a3, 20)", "Tight queue\n(open5_a2, 40 / 24)"]
     mod_vals = [97.4, 100 * chk_ov["mean_target_hold"], 100 * chk_sw["mean_target_hold"]]
     vla_vals = [100 * vs["clean_demo1_dev"]["mean_target_hold"],
                 100 * vs["failure_open5_a3"]["mean_target_hold"],
@@ -174,17 +174,17 @@ def make_vla_figure():
     ax.set_ylim(0, 114)
     ax.set_ylabel("Mean target hold (%)")
     ax.grid(axis="x", visible=False)
-    ax.set_title("a  Closed-loop tracking: Modular vs End-to-End VLA")
+    ax.set_title("a  Closed-loop hold (separate metrics/splits)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=1, handlelength=1.0)
 
     ax = axes[1]
-    states = ["Normal\ntracking", "Silent switch\n(17/17 < 0.05)", "Occlusion loss\n(19/22 >= 0.50)"]
+    states = ["Normal\ntracking", "Silent switch\n(17/17 med < 0.05)", "Occlusion loss\n(19/22 med >= 0.50)"]
     vis_low = [fail.get("vis_low_normal_mean") or 0, fail.get("vis_low_switch_mean") or 0,
                fail.get("vis_low_loss_mean") or 0]
     stac_v = [fail.get("stac_normal_mean") or 0, fail.get("stac_switch_mean") or 0,
               fail.get("stac_loss_mean") or 0]
     x = np.arange(len(states))
-    ax.bar(x - 0.18, vis_low, 0.34, color=ORANGE, label="VLA self-uncertainty (1 - p_vis)", zorder=2)
+    ax.bar(x - 0.18, vis_low, 0.34, color=ORANGE, label="Visibility head (1 - p_vis)", zorder=2)
     ax.bar(x + 0.18, stac_v, 0.34, color=BLUE, label="Action inconsistency (STAC)", zorder=2)
     for xi, (vl, sv) in enumerate(zip(vis_low, stac_v)):
         ax.text(xi - 0.18, vl + 0.02, f"{vl:.2f}", ha="center", va="bottom", fontsize=6.5, color=INK)

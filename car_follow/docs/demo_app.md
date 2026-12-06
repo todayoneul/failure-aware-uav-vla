@@ -196,5 +196,5 @@ README 4.7의 그림은 이 비행의 1.0초, 1.6초, 3.0초 화면을 세로로
 
 동결 후 새 미학습 공개 시험(`open5_a3`, `open5_a2`)에서 채택 기준을 통과한 `ReacquireV2`(고가도로·가림 소실)와 `SwitchRecover`(조용한 추적 전환)를 `RecoveryCoordinator`(`src/car_follow/recovery.py`)로 묶어 시연 프로그램의 기본 대응으로 통합했다(상세 기록: [recovery_and_vla](recovery_and_vla.md)).
 
-- **기본 대응 3종:** (1) 초기 지정 오류 의심 시 색 필터 VLM 재지정, (2) 가림·고가도로 소실 시 정적 도로 경로 + 22 m 상승 + 3D 고도·외형 기반 재탐색 v2(`open5_a3` 16/20 복구), (3) ID switch 의심 시 시선 기반 3D 재정렬 / 시점 확장 재식별 및 쌍둥이 `identity_unknown` 안전 정지(`open5_a2` 10/14 복구 + 3/14 안전 정지).
+- **기본 대응 3종:** (1) 초기 지정 오류 의심 시 색 필터 VLM 재지정(`open4_a2` 경보 8/12 · 전체 오류 8/20), (2) 가림·고가도로 소실 시 정적 도로 경로 + 22 m 상승 + 3D 고도·외형 기반 재탐색 v2(`open5_a3` 16/20 복구), (3) ID switch 의심 시 시선 기반 3D 재정렬 / 시점 확장 재식별 및 쌍둥이 `identity_unknown` 안전 정지(`open5_a2` 전체 40회 중 작동 14회 기준 10/14 복구 + 3/14 안전 정지).
 - **CLI 옵션:** `--no-search`로 가림 재탐색을 끄고, `--no-switch-recover`로 ID switch 복구를 끌 수 있다. `--monitor v2`로 본평가 v2 감시기를 그대로 실행할 수 있다.

@@ -1,9 +1,10 @@
 """Closed-loop CARLA evaluation (and optional online DAgger collection) for Backbone 2 End-to-End VLA.
 
-Flies CarFollowVLA purely from RGB frames + natural-language sentence + drone IMU proprioception
-(zero detector, zero tracker, zero depth map, zero ground truth). Evaluates behavioral target hold,
-goal distance error, behavioral silent switch rate, occlusion loss rate, inference Hz, and H1 VLA
-self-confidence signals (vis_low = 1 - p_visible and STAC temporal action consistency).
+Flies CarFollowVLA purely from 3 RGB frames + natural-language sentence + camera gimbal pitch
+(zero detector, zero tracker, zero depth map, zero ground truth; velocity and previous action are
+omitted in vla_v2's prompt). Evaluates behavioral target hold, target visibility, goal distance
+error, behavioral silent switch rate, occlusion loss rate, inference Hz, and H1 VLA signals
+(vis_low = 1 - p_visible from the visibility head, and STAC temporal action consistency).
 
 Optionally saves DAgger corrective episodes (--dagger-out) by logging the privileged teacher's
 optimal action at every state visited by the VLA (never feeding teacher actions into the VLA!).

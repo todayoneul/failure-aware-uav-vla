@@ -1,24 +1,28 @@
 """Behavioral evaluation and H1 failure-awareness scoring for End-to-End VLA (research_plan.md 5.4).
 
 Because an end-to-end VLA policy has no explicit tracking box or tracker ID, we define the
-"followed vehicle" purely from the drone's closed-loop pose and camera optical axis (fixed before
-evaluation):
+"followed vehicle" purely from the drone's closed-loop 3D pose and camera optical axis:
   - At tick k, p_follow is the point 20 m ahead of the drone along its horizontal heading and 15 m
     below it (the exact inverse of follow.goal_point).
   - p_aim is where the camera optical axis ray meets the target's road elevation z_ref.
   - Each vehicle i in the scene gets a follow distance d_i = 0.5 * ||pos_i - p_follow||_xy
     + 0.5 * ||pos_i - p_aim||_xy (or ||pos_i - p_follow||_xy if the ray does not hit ground).
-  - The vehicle i with minimum d_i <= MAX_FOLLOW_M (10.0 m) whose projected centre lies inside the
-    camera view is the behaviorally followed vehicle beh_owner[k] (0 = true target, >0 = other car,
-    -1 = none).
+  - Excluding vehicles with |z_i - target_z| > 3.5 m, the vehicle i with minimum d_i <= MAX_FOLLOW_M
+    (10.0 m) is the behaviorally followed vehicle beh_owner[k] (0 = true target, >0 = other car,
+    -1 = none). Note: this is a pure 3D geometric pose/aim criterion without explicit camera
+    frustum clipping; pixel visibility (target_px >= 50) is tracked separately via
+    target_visible_rate.
 
 From beh_owner and the simulator's true target state, we compute:
-  - target_hold_rate : share of post-warmup ticks where beh_owner == 0 (or target within 8 m & visible)
-  - goal_error_m     : mean 3D distance from drone to the true follow goal point
-  - behavioral_switch: True if beh_owner stays on a non-target car (>0) for >= 1.5 s (30 ticks)
-  - occlusion_loss   : True if target_px < 50 for >= 1.5 s while drone stays near entrance
-  - H1 VLA signals   : vis_low = 1 - p_visible and stac (temporal action consistency) at silent
-                       switches vs occlusion losses.
+  - target_hold_rate   : share of post-warmup ticks where beh_owner == 0
+  - target_visible_rate: share of post-warmup ticks where target_px >= 50
+  - goal_error_m       : mean/median 3D distance from drone to the true follow goal point
+  - behavioral_switch  : True if beh_owner stays on a non-target car (>0) for >= 1.5 s (30 ticks)
+  - occlusion_loss     : True if target_px < 50 and beh_owner <= 0 for >= 1.5 s (30 ticks)
+  - H1 VLA signals     : per-flight medians of vis_low = 1 - p_visible (from the auxiliary
+                         visibility head trained on target_px >= 50) and stac (temporal action
+                         consistency) across normal, switch (beh_owner > 0), and loss
+                         (target_px < 50) ticks.
 """
 import math
 
