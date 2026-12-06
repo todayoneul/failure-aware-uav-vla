@@ -1,0 +1,1516 @@
+{
+ "set": [
+  "gen-A2-01",
+  "gen-A2-02",
+  "gen-A2-03",
+  "gen-A2-04",
+  "gen-A2-05",
+  "gen-A2-06",
+  "gen-A2-07",
+  "gen-A2-08",
+  "gen-A2-09",
+  "gen-A2-10",
+  "gen-A2-11",
+  "gen-A2-12",
+  "gen-A2-13",
+  "gen-A2-14",
+  "gen-A2-15",
+  "gen-A2-16",
+  "gen-A2-17",
+  "gen-A2-18",
+  "gen-A2-19",
+  "gen-A2-20"
+ ],
+ "langs": [
+  "en",
+  "ko"
+ ],
+ "flags": {
+  "enable_redesignate": true,
+  "enable_reacquire": true,
+  "enable_switch_recover": true
+ },
+ "flights": [
+  {
+   "trial": "gen-A2-01",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the black sedan furthest back",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.998,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 42.1
+  },
+  {
+   "trial": "gen-A2-01",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 검은색 세단을 따라가",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 40.5
+  },
+  {
+   "trial": "gen-A2-02",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the blue hatchback furthest back",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     18.5,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.963,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 18.55,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.19,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 41.2
+  },
+  {
+   "trial": "gen-A2-02",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 파란색 해치백을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     18.4,
+     "silent"
+    ],
+    [
+     23.5,
+     "loss"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.49,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 18.45,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.2,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 40.4
+  },
+  {
+   "trial": "gen-A2-03",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the red hatchback furthest ahead",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     6.5,
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 1,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.877,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [
+    {
+     "t_s": 8.55,
+     "state": "searching"
+    },
+    {
+     "t_s": 12.65,
+     "state": "found",
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 42.6
+  },
+  {
+   "trial": "gen-A2-03",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 빨간색 해치백을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     6.5,
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 1,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.877,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [
+    {
+     "t_s": 8.55,
+     "state": "searching"
+    },
+    {
+     "t_s": 12.65,
+     "state": "found",
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 42.8
+  },
+  {
+   "trial": "gen-A2-04",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the white hatchback furthest ahead",
+   "first_pick_right": false,
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.0,
+   "wrong_car_ticks": 1174,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 1,
+    "g1c": [
+     0.999,
+     0.941,
+     0.272
+    ],
+    "chosen_box": [
+     385.89,
+     390.93,
+     452.6,
+     503.97
+    ],
+    "log_ratio": null,
+    "seconds": 0.0,
+    "lock_tick": 27,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 0.0,
+    "reacquired_target": false,
+    "rest_target_share": 0.0
+   },
+   "wall_s": 40.4
+  },
+  {
+   "trial": "gen-A2-04",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 흰색 해치백을 따라가",
+   "first_pick_right": false,
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     39.05,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.0,
+   "wrong_car_ticks": 850,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 41.9,
+     "mode": "widen_reid",
+     "outcome": "failed",
+     "candidates": 0,
+     "hist_dist": null,
+     "vlm_log_ratio": null
+    }
+   ],
+   "redesignate": {
+    "tick": 26,
+    "candidates": 3,
+    "compatible": 1,
+    "g1c": [
+     0.999,
+     0.941,
+     0.272
+    ],
+    "chosen_box": [
+     385.9,
+     390.96,
+     452.62,
+     503.99
+    ],
+    "log_ratio": null,
+    "seconds": 0.0,
+    "lock_tick": 27,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 0.0,
+    "reacquired_target": false,
+    "rest_target_share": 0.0
+   },
+   "wall_s": 41.0
+  },
+  {
+   "trial": "gen-A2-05",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the black hatchback furthest back",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     19.65,
+     "silent"
+    ],
+    [
+     24.75,
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 0,
+   "reacquire_other": 1,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.322,
+   "wrong_car_ticks": 631,
+   "reacquire_events": [
+    {
+     "t_s": 26.8,
+     "state": "searching"
+    },
+    {
+     "t_s": 28.4,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false,
+     "rest_target_share": 0.0
+    }
+   ],
+   "switch_events": [
+    {
+     "t_s": 19.7,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.189,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 0.013
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 40.9
+  },
+  {
+   "trial": "gen-A2-05",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 검은색 해치백을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     19.65,
+     "silent"
+    ],
+    [
+     24.75,
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 0,
+   "reacquire_other": 1,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.317,
+   "wrong_car_ticks": 630,
+   "reacquire_events": [
+    {
+     "t_s": 26.8,
+     "state": "searching"
+    },
+    {
+     "t_s": 28.45,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false,
+     "rest_target_share": 0.0
+    }
+   ],
+   "switch_events": [
+    {
+     "t_s": 19.7,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.188,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 0.005
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 41.1
+  },
+  {
+   "trial": "gen-A2-06",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the white van furthest back",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 40.9
+  },
+  {
+   "trial": "gen-A2-06",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 흰색 승합차를 따라가",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.998,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.4
+  },
+  {
+   "trial": "gen-A2-07",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the black sedan in the right lane",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     25.0,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.983,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 25.05,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.204,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 41.4
+  },
+  {
+   "trial": "gen-A2-07",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "오른쪽 차선의 검은색 세단을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     25.05,
+     "silent"
+    ],
+    [
+     38.9,
+     "silent"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 1,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.607,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [
+    {
+     "t_s": 40.95,
+     "state": "searching"
+    },
+    {
+     "t_s": 59.0,
+     "state": "failed"
+    }
+   ],
+   "switch_events": [
+    {
+     "t_s": 25.1,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.197,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 40.8
+  },
+  {
+   "trial": "gen-A2-08",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the blue sedan furthest ahead",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.002,
+   "wrong_car_ticks": 1173,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": {
+    "tick": 26,
+    "candidates": 2,
+    "compatible": 1,
+    "g1c": [
+     0.001,
+     1.0
+    ],
+    "chosen_box": [
+     426.9,
+     372.54,
+     495.98,
+     495.19
+    ],
+    "log_ratio": null,
+    "seconds": 0.0,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 0.0,
+    "reacquired_target": false,
+    "rest_target_share": 0.0
+   },
+   "wall_s": 40.6
+  },
+  {
+   "trial": "gen-A2-08",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 파란색 세단을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.002,
+   "wrong_car_ticks": 1173,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": {
+    "tick": 26,
+    "candidates": 2,
+    "compatible": 1,
+    "g1c": [
+     0.001,
+     1.0
+    ],
+    "chosen_box": [
+     426.91,
+     372.54,
+     495.97,
+     495.18
+    ],
+    "log_ratio": null,
+    "seconds": 0.0,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 0.0,
+    "reacquired_target": false,
+    "rest_target_share": 0.0
+   },
+   "wall_s": 41.3
+  },
+  {
+   "trial": "gen-A2-09",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the black sedan furthest back",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.0,
+   "wrong_car_ticks": 1173,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": {
+    "tick": 26,
+    "candidates": 4,
+    "compatible": 3,
+    "g1c": [
+     0.032,
+     0.045,
+     0.848,
+     0.49
+    ],
+    "chosen_box": [
+     397.27,
+     171.06,
+     432.61,
+     212.33
+    ],
+    "log_ratio": 0.425,
+    "seconds": 0.777,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 0.0,
+    "reacquired_target": false,
+    "rest_target_share": 0.0
+   },
+   "wall_s": 41.9
+  },
+  {
+   "trial": "gen-A2-09",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 검은색 세단을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.0,
+   "wrong_car_ticks": 1173,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": {
+    "tick": 26,
+    "candidates": 4,
+    "compatible": 2,
+    "g1c": [
+     0.045,
+     0.032,
+     0.848,
+     0.504
+    ],
+    "chosen_box": [
+     397.13,
+     171.05,
+     432.74,
+     212.31
+    ],
+    "log_ratio": 2.625,
+    "seconds": 0.776,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 0.0,
+    "reacquired_target": false,
+    "rest_target_share": 0.0
+   },
+   "wall_s": 41.9
+  },
+  {
+   "trial": "gen-A2-10",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the black sedan in the left lane",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     40.3,
+     "silent"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 1,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.896,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [
+    {
+     "t_s": 42.35,
+     "state": "searching"
+    },
+    {
+     "t_s": 46.4,
+     "state": "found",
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 43.0
+  },
+  {
+   "trial": "gen-A2-10",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 검은색 세단을 따라가",
+   "first_pick_right": false,
+   "alarms": [
+    [
+     1.25,
+     "first_pick"
+    ],
+    [
+     40.3,
+     "silent"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 1,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.894,
+   "wrong_car_ticks": 2,
+   "reacquire_events": [
+    {
+     "t_s": 42.35,
+     "state": "searching"
+    },
+    {
+     "t_s": 46.4,
+     "state": "found",
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "switch_events": [],
+   "redesignate": {
+    "tick": 26,
+    "candidates": 6,
+    "compatible": 3,
+    "g1c": [
+     0.317,
+     0.004,
+     0.012,
+     0.885,
+     0.999,
+     0.942
+    ],
+    "chosen_box": [
+     456.05,
+     219.3,
+     498.36,
+     277.45
+    ],
+    "log_ratio": 8.973,
+    "seconds": 0.786,
+    "lock_tick": 26,
+    "release_tick": 51,
+    "outcome": "locked",
+    "target_in_box_share": 1.0,
+    "reacquired_target": true,
+    "rest_target_share": 1.0
+   },
+   "wall_s": 43.6
+  },
+  {
+   "trial": "gen-A2-11",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the blue sedan furthest back",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     12.1,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 1,
+   "target_hold_all": 0.271,
+   "wrong_car_ticks": 144,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 13.7,
+     "mode": "widen_reid",
+     "outcome": "identity_unknown",
+     "candidates": 3,
+     "hist_dist": null,
+     "vlm_log_ratio": null
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 41.5
+  },
+  {
+   "trial": "gen-A2-11",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 파란색 세단을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     12.1,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 1,
+   "target_hold_all": 0.202,
+   "wrong_car_ticks": 272,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 14.95,
+     "mode": "widen_reid",
+     "outcome": "identity_unknown",
+     "candidates": 3,
+     "hist_dist": null,
+     "vlm_log_ratio": null
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 41.4
+  },
+  {
+   "trial": "gen-A2-12",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the orange hatchback furthest back",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     25.0,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.995,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 25.05,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.22,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 42.4
+  },
+  {
+   "trial": "gen-A2-12",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 주황색 해치백을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     25.05,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.944,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 25.1,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.227,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 42.2
+  },
+  {
+   "trial": "gen-A2-13",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the black sedan in the left lane",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 40.9
+  },
+  {
+   "trial": "gen-A2-13",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 검은색 세단을 따라가",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 40.9
+  },
+  {
+   "trial": "gen-A2-14",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the black sedan furthest back",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.5
+  },
+  {
+   "trial": "gen-A2-14",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 검은색 세단을 따라가",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.997,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.3
+  },
+  {
+   "trial": "gen-A2-15",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the red SUV furthest back",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     23.7,
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 0,
+   "reacquire_other": 1,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.361,
+   "wrong_car_ticks": 652,
+   "reacquire_events": [
+    {
+     "t_s": 25.75,
+     "state": "searching"
+    },
+    {
+     "t_s": 27.35,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false,
+     "rest_target_share": 0.0
+    }
+   ],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.1
+  },
+  {
+   "trial": "gen-A2-15",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 빨간색 SUV를 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     25.15,
+     "loss"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.409,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.1
+  },
+  {
+   "trial": "gen-A2-16",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the white van in the left lane",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.6
+  },
+  {
+   "trial": "gen-A2-16",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "왼쪽 차선의 흰색 승합차를 따라가",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.4
+  },
+  {
+   "trial": "gen-A2-17",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the blue hatchback furthest ahead",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     49.0,
+     "silent"
+    ],
+    [
+     54.1,
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 1,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.775,
+   "wrong_car_ticks": 4,
+   "reacquire_events": [
+    {
+     "t_s": 56.15,
+     "state": "searching"
+    }
+   ],
+   "switch_events": [
+    {
+     "t_s": 49.05,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.293,
+     "vlm_log_ratio": null,
+     "target_in_box_share": null,
+     "reacquired_target": false,
+     "rest_target_share": null
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 42.5
+  },
+  {
+   "trial": "gen-A2-17",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 앞에 있는 파란색 해치백을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     46.55,
+     "silent"
+    ],
+    [
+     53.3,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 2,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.826,
+   "wrong_car_ticks": 10,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 46.6,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.272,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 0.893
+    },
+    {
+     "t_s": 56.15,
+     "mode": "widen_reid",
+     "outcome": "failed",
+     "candidates": 0,
+     "hist_dist": null,
+     "vlm_log_ratio": null
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 43.6
+  },
+  {
+   "trial": "gen-A2-18",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the blue SUV furthest back",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.99,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.8
+  },
+  {
+   "trial": "gen-A2-18",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 파란색 SUV를 따라가",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.999,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.6
+  },
+  {
+   "trial": "gen-A2-19",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the white van in the right lane",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 41.8
+  },
+  {
+   "trial": "gen-A2-19",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "오른쪽 차선의 흰색 승합차를 따라가",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 1.0,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 42.3
+  },
+  {
+   "trial": "gen-A2-20",
+   "run": "open5_a2",
+   "language": "en",
+   "sentence": "follow the blue hatchback furthest back",
+   "first_pick_right": true,
+   "alarms": [],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 0,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.998,
+   "wrong_car_ticks": 1,
+   "reacquire_events": [],
+   "switch_events": [],
+   "redesignate": null,
+   "wall_s": 42.0
+  },
+  {
+   "trial": "gen-A2-20",
+   "run": "open5_a2",
+   "language": "ko",
+   "sentence": "가장 뒤에 있는 파란색 해치백을 따라가",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     10.5,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.992,
+   "wrong_car_ticks": 0,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 10.55,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.321,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 1.0
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 43.2
+  }
+ ],
+ "summary": {
+  "flights": 40,
+  "with_search": 9,
+  "reacquired_target_flights": 4,
+  "reacquired_target_events": 4,
+  "reacquire_other_events": 3,
+  "reacquire_failed_events": 1,
+  "with_switch_recovery": 14,
+  "switch_relocked_target_flights": 10,
+  "switch_relocked_target_events": 10,
+  "switch_relocked_other_events": 1,
+  "switch_identity_unknown_events": 2,
+  "mean_target_hold": 0.6996,
+  "total_wrong_car_s": 453.1
+ }
+}

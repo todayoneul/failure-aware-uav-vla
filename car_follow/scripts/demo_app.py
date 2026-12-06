@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.demo1_eval import failure_selection, fly_trial  # noqa: E402
 from scripts.demo1_follow import DT, HZ, OUT as FOLLOW_OUT, XODR, select  # noqa: E402
-from src.car_follow import (command, detector, estimate, first_pick, follow, pick_view, screen,  # noqa: E402
+from src.car_follow import (command, detector, estimate, first_pick, follow, pick_view, recovery, screen,  # noqa: E402
                             shadow as shadow_mod, shadow_v3, sim, trials, vlm)
 from src.car_follow.reacquire import Reacquire  # noqa: E402
 from src.car_follow.redesignate import Redesignate  # noqa: E402
@@ -76,14 +76,16 @@ TYPE_KO = {"first_pick": "처음 지정 의심 (고른 차의 색이 문장과 �
            "identity_unknown": "닮은 차와 구분이 불확실함",
            "search_failed": "재탐색 실패: 예측한 곳에서 같은 색 차를 찾지 못함",
            "redesignate_failed": "재지정 실패: 문장의 색과 맞는 차를 찾지 못함",
+           "switch_failed": "바뀜 복구 실패: 안전 정지 유지",
            None: "경보"}
 LIMITS = [
     "문장: 확인된 세 표현(차선, 가장 앞, 가장 뒤)과 색 9개, 차종 7개만 받습니다.",
     "장면: 기록된 공개 시험의 교통을 재생합니다(봉인 목록은 쓰지 않음). 실시간 임의 교통은 아닙니다.",
     "{monitor}",
     "유형: 경보 2초 뒤 상자가 보인 비율로 확정합니다. 본평가에서 감지된 소실 4/4, 처음 지정 4/4, 바뀜 4/7이 맞았습니다.",
-    "대응: 경보가 나면 정지합니다. 처음 지정 의심이면 색이 맞는 차 중에서 다시 고릅니다(새 공개 시험: 경보가 난 틀린 지정 12회 중 "
-    "8회 바로잡음, 2회는 다른 틀린 차). 가림 뒤 재탐색(실험)은 28회 중 1회만 성공했습니다. 바뀜 의심 뒤의 회복과 시점 이동은 없습니다.",
+    "대응: 경보 시 유형별로 대응합니다. (1) 처음 지정 의심: 색 필터 VLM 재지정(공개 확인 8/12 복구), "
+    "(2) 가림·고가도로 소실: 도로 경로·3D 높이·외형 기반 재탐색 v2(미학습 공개 확인 open5_a3 16/20 복구, 기존 1/28), "
+    "(3) 조용한 바뀜 의심: 시선 기반 3D 재정렬·시점 확장 복구 및 쌍둥이 정체 불확실 안전 정지(open5_a2 10/14 복구, 2/14 안전 정지).",
     "VLM 지정은 시뮬레이터를 1.25초 멈추고 계산합니다(그동안 드론은 제자리).",
 ]
 LIMITS_MONITOR = {
@@ -132,7 +134,8 @@ def calibrated_tau():
 
 TYPE_SHORT = {"first_pick": "고른 차의 색이 문장과 다름", "loss": "목표를 놓침", "loss_view": "목표가 화면 밖으로 나감",
               "silent": "다른 차로 바뀐 것 같음", "identity_unknown": "닮은 차와 구분이 불확실함",
-              "search_failed": "재탐색 실패", "redesignate_failed": "색이 맞는 차가 없음", None: "경보"}
+              "search_failed": "재탐색 실패", "redesignate_failed": "색이 맞는 차가 없음",
+              "switch_failed": "바뀜 복구 실패", None: "경보"}
 
 
 class Overlay:
@@ -151,11 +154,16 @@ class Overlay:
         img[0:30, :w] = 0      # replaces demo 1's status line (it names the ground-truth owner of the box)
         score = float(m.score[k])
         search = getattr(sh, "search", None)
+        swrec = getattr(sh, "switch_rec", None)
         kind = None
         if request.record is None or m.lock is None:
             state, colour = ("VLM 선택 중" if request.record is None else "락온 중"), WHITE
+        elif swrec is not None and swrec.state == "widening":
+            state, colour = "바뀜 복구: 시점 확장 재식별 중", AMBER
+        elif swrec is not None and swrec.events and swrec.events[-1].outcome == "relocked" and swrec.events[-1].lock_tick is not None and k - swrec.events[-1].lock_tick < int(3 / DT):
+            state, colour = "바뀜 복구: 목표 재정렬 완료", GREEN_OK
         elif search is not None and search.state == "searching":
-            state, colour = f"재탐색 중 {(k - search.k0) * DT:.1f} s", AMBER
+            state, colour = f"도로 경로 재탐색 중 {(k - search.k0) * DT:.1f} s", AMBER
         elif search is not None and search.found_at is not None and k - search.found_at < int(3 / DT):
             state, colour = "재탐색: 다시 잠금", GREEN_OK
         elif rd_state(sh, k) == "picking":
@@ -197,7 +205,7 @@ class Overlay:
     def kind_text(sh, m, short=False):
         """The alarm's type: confirmed 2 s after the alarm by a version 2 rule (monitor_v2.confirm)."""
         names = TYPE_SHORT if short else TYPE_KO
-        if sh.kind in ("search_failed", "redesignate_failed"):
+        if sh.kind in ("search_failed", "redesignate_failed", "identity_unknown", "switch_failed"):
             return names[sh.kind]
         if getattr(m, "version", 1) >= 2:
             final = sh.confirmed_at(sh.held_at) if hasattr(sh, "confirmed_at") else m.confirmed_at(sh.held_at)
@@ -235,6 +243,13 @@ class Engine:
         self.threshold = first_pick.load_threshold(ROOT / "outputs" / "demo1_vlm" /
                                                    f"ambiguity_threshold_{ADAPTER.parent.name}.json")
         self.raster = screen.MapRaster.cached(XODR, FOLLOW_OUT / "map", trials.MAP)
+        self.wmap = None
+        if XODR.exists():
+            try:
+                import carla
+                self.wmap = carla.Map("Town05_Opt", XODR.read_text(encoding="utf-8"))
+            except Exception:
+                self.wmap = None
         self.ctx = None
         self.abort = threading.Event()
         self.sh = None
@@ -278,7 +293,8 @@ class Engine:
             rp.destroy()
             self.world.tick()
 
-    def fly(self, sc, cmd, show, video=None, search=False, redesignate=False, stop_after_pick=False):
+    def fly(self, sc, cmd, show, video=None, search=False, redesignate=False, stop_after_pick=False,
+            switch_recover=False, search_v2=True):
         """One flight. `show(k, image)` gets every composed frame with the monitor overlay (None: no screen at all,
         for batch checks). `search`: after an alarm confirmed as a loss, look for the target where it should be
         (src/car_follow/reacquire.py). `redesignate`: after a first-pick alarm, pick again among the cars of a
@@ -288,14 +304,27 @@ class Engine:
         request = first_pick.Request(self.picker, cmd.sentence, first_pick.seed_for(trial["id"], cmd.language),
                                      self.threshold, prompt="v2")
         if self.monitor == "v3":
-            self.sh = shadow_v3.ShadowV3(self.rule, len(rec["pos"]), cmd.family, self.v3_params, act=True)
+            self.sh = recovery.RecoveryShadow(self.rule, len(rec["pos"]), cmd.family, self.v3_params, act=True)
         else:
             self.sh = shadow_mod.Shadow(self.rule, len(rec["pos"]), cmd.family, None, chosen_only=True, act=True)
         sh = self.sh
-        sh.search = Reacquire(cmd.family, self.rule["colour_rule"], DT) if search else None
-        rd = sh.redesignate = (Redesignate(self.picker, cmd.sentence, first_pick.seed_for(trial["id"], cmd.language),
-                                           self.threshold, cmd.family, self.rule["colour_rule"], DT)
-                               if redesignate else None)
+        use_coord = (self.monitor == "v3" and not stop_after_pick and (switch_recover or (search and search_v2)))
+        coord = None
+        if use_coord:
+            coord = recovery.RecoveryCoordinator(
+                sh, cmd.family, self.rule["colour_rule"], DT, wmap=self.wmap, vlm_model=self.picker,
+                sentence=cmd.sentence, seed=first_pick.seed_for(trial["id"], cmd.language),
+                threshold=self.threshold, enable_redesignate=redesignate,
+                enable_reacquire=search, enable_switch_recover=switch_recover)
+            sh.search = coord.reacquire
+            sh.redesignate = rd = coord.redesignate
+            sh.switch_rec = coord.switch_rec
+        else:
+            sh.search = Reacquire(cmd.family, self.rule["colour_rule"], DT) if search else None
+            rd = sh.redesignate = (Redesignate(self.picker, cmd.sentence, first_pick.seed_for(trial["id"], cmd.language),
+                                               self.threshold, cmd.family, self.rule["colour_rule"], DT)
+                                   if redesignate else None)
+            sh.switch_rec = None
 
         def redesignate_step(k, bgr, dets):
             found = None
@@ -315,6 +344,8 @@ class Engine:
             return None
 
         def responder(k, bgr, dets, filt):
+            if coord is not None:
+                return coord(k, bgr, dets, filt)
             if stop_after_pick and (rd is None or rd.state == "idle") and request.record is not None:
                 lock = request.record.get("lock_tick")
                 if lock is not None and k > lock + 1 and not (sh.held and sh.kind == "first_pick"):
@@ -547,8 +578,10 @@ def run_window(args):
     head("대응")
     rd_var = tk.BooleanVar(value=redesignate_default() if args.redesignate is None else args.redesignate == "on")
     ttk.Checkbutton(side, text="처음 지정 의심 시 재지정", variable=rd_var, style="Panel.TCheckbutton").pack(anchor="w")
-    search_var = tk.BooleanVar(value=False)
-    ttk.Checkbutton(side, text="가림 뒤 재탐색 (실험)", variable=search_var, style="Panel.TCheckbutton").pack(anchor="w")
+    search_var = tk.BooleanVar(value=not args.no_search)
+    ttk.Checkbutton(side, text="가림·고가도로 뒤 재탐색 (v2)", variable=search_var, style="Panel.TCheckbutton").pack(anchor="w")
+    sw_var = tk.BooleanVar(value=not args.no_switch_recover)
+    ttk.Checkbutton(side, text="조용한 바뀜 자동 복구", variable=sw_var, style="Panel.TCheckbutton").pack(anchor="w")
     limits_text = "제한사항:  " + "  /  ".join(limits(args.monitor))
 
     def show_limits():
@@ -620,7 +653,7 @@ def run_window(args):
                     job = jobs.get()
                     if job is None:
                         break
-                    kind, s, c, srch, redo = job
+                    kind, s, c, srch, redo, swr = job
                     try:
                         if kind == "preview":
                             img, trial = eng.preview(s)
@@ -631,7 +664,7 @@ def run_window(args):
                         else:
                             state["flying"] = True
                             logs.put(f"비행 중: {s['id']} \"{c.sentence}\"")
-                            r = eng.fly(s, c, show, search=srch, redesignate=redo)
+                            r = eng.fly(s, c, show, search=srch, redesignate=redo, switch_recover=swr)
                             logs.put("비행 끝" + (" (중지함)" if r["aborted"] else "") +
                                      f" · 경보 {len(r['alarms'])}회 · {r['ticks_per_s']} tick/s · "
                                      f"감시기 {r['monitor_ms_mean']} ms/tick")
@@ -718,14 +751,14 @@ def run_window(args):
     def on_preview():
         if state["engine"] is None or state["flying"]:
             return
-        jobs.put(("preview", scenario(), None, False, False))
+        jobs.put(("preview", scenario(), None, False, False, False))
 
     def on_fly(*_):
         c = checked()
         if c is None or state["engine"] is None or state["flying"]:
             return
         reset_panel()
-        jobs.put(("fly", scenario(), c, bool(search_var.get()), bool(rd_var.get())))
+        jobs.put(("fly", scenario(), c, bool(search_var.get()), bool(rd_var.get()), bool(sw_var.get())))
 
     def on_resume():
         eng = state["engine"]
@@ -778,7 +811,8 @@ def run_once(args):
             cv2.imwrite(str(OUT / f"preview_{sc['id']}.jpg"), img)
             print("example sentences:", trial["sentence"]["en"], "/", trial["sentence"]["ko"])
         redo = redesignate_default() if args.redesignate is None else args.redesignate == "on"
-        r = eng.fly(sc, cmd, show, video=args.video, search=args.search, redesignate=redo)
+        r = eng.fly(sc, cmd, show, video=args.video, search=(args.search or not args.no_search),
+                    redesignate=redo, switch_recover=not args.no_switch_recover)
     print(json.dumps(r, indent=1, ensure_ascii=False, default=str))
 
 
@@ -791,7 +825,11 @@ def main():
     p.add_argument("--stills", nargs="*", type=float, default=[], help="no window: also save frames at these seconds")
     p.add_argument("--preview", action="store_true", help="no window: save the first frame first")
     p.add_argument("--search", action="store_true",
-                   help="experimental: search after a confirmed loss (default: stop on alarm only)")
+                   help="enable road-guided occlusion reacquisition v2 (on by default)")
+    p.add_argument("--no-search", action="store_true",
+                   help="disable occlusion reacquisition (stop only on loss)")
+    p.add_argument("--no-switch-recover", action="store_true",
+                   help="disable silent-switch recovery (stop only on silent alarm)")
     p.add_argument("--scale", type=float, default=1.0, help="window: extra image scale (the view fits the screen)")
     p.add_argument("--selftest", default=None, metavar="SENTENCE",
                    help="window: preview --selftest-id, fly this sentence, save the shown images, close")

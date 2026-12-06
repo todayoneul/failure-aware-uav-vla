@@ -1,0 +1,286 @@
+{
+ "set": [
+  "fdev-A2-010",
+  "fdev-A2-014",
+  "fdev-A2-033",
+  "fdev-A2-039",
+  "fdevx-A2-012"
+ ],
+ "langs": [
+  "en"
+ ],
+ "flags": {
+  "enable_redesignate": true,
+  "enable_reacquire": true,
+  "enable_switch_recover": true
+ },
+ "flights": [
+  {
+   "trial": "fdev-A2-010",
+   "run": "lists/dev",
+   "language": "en",
+   "sentence": "follow the black hatchback in the right lane",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     21.55,
+     "silent"
+    ],
+    [
+     26.0,
+     "loss"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 0,
+   "reacquire_other": 1,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.383,
+   "wrong_car_ticks": 605,
+   "reacquire_events": [
+    {
+     "t_s": 28.05,
+     "state": "searching"
+    },
+    {
+     "t_s": 29.7,
+     "state": "found",
+     "target_in_box_share": 0.0,
+     "reacquired_target": false,
+     "rest_target_share": 0.0
+    }
+   ],
+   "switch_events": [
+    {
+     "t_s": 21.6,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.238,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 0.065
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 42.1
+  },
+  {
+   "trial": "fdev-A2-014",
+   "run": "lists/dev",
+   "language": "en",
+   "sentence": "follow the black hatchback furthest ahead",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     18.2,
+     "silent"
+    ],
+    [
+     29.15,
+     "silent"
+    ],
+    [
+     33.9,
+     "silent"
+    ]
+   ],
+   "searches": 1,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 1,
+   "switch_attempts": 3,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 2,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.287,
+   "wrong_car_ticks": 265,
+   "reacquire_events": [
+    {
+     "t_s": 38.8,
+     "state": "searching"
+    },
+    {
+     "t_s": 56.85,
+     "state": "failed"
+    }
+   ],
+   "switch_events": [
+    {
+     "t_s": 19.05,
+     "mode": "widen_reid",
+     "outcome": "relocked",
+     "candidates": 2,
+     "hist_dist": 0.313,
+     "vlm_log_ratio": 8.098,
+     "target_in_box_share": 0.0,
+     "reacquired_target": false,
+     "rest_target_share": 0.0
+    },
+    {
+     "t_s": 30.0,
+     "mode": "widen_reid",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.701,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 0.0,
+     "reacquired_target": false,
+     "rest_target_share": 0.0
+    },
+    {
+     "t_s": 36.75,
+     "mode": "widen_reid",
+     "outcome": "failed",
+     "candidates": 0,
+     "hist_dist": null,
+     "vlm_log_ratio": null
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 41.3
+  },
+  {
+   "trial": "fdev-A2-033",
+   "run": "lists/dev",
+   "language": "en",
+   "sentence": "follow the white van furthest back",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     30.45,
+     "silent"
+    ],
+    [
+     36.65,
+     "loss"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 1,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.513,
+   "wrong_car_ticks": 128,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 33.3,
+     "mode": "widen_reid",
+     "outcome": "relocked",
+     "candidates": 4,
+     "hist_dist": 0.37,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 0.19,
+     "reacquired_target": false,
+     "rest_target_share": 0.03
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 42.2
+  },
+  {
+   "trial": "fdev-A2-039",
+   "run": "lists/dev",
+   "language": "en",
+   "sentence": "follow the white hatchback furthest ahead",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     29.45,
+     "silent"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 0,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.679,
+   "wrong_car_ticks": 3,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 30.3,
+     "mode": "widen_reid",
+     "outcome": "failed",
+     "candidates": 0,
+     "hist_dist": null,
+     "vlm_log_ratio": null
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 40.9
+  },
+  {
+   "trial": "fdevx-A2-012",
+   "run": "lists/dev_extra",
+   "language": "en",
+   "sentence": "follow the black sedan furthest back",
+   "first_pick_right": true,
+   "alarms": [
+    [
+     27.65,
+     "silent"
+    ],
+    [
+     30.25,
+     "loss"
+    ]
+   ],
+   "searches": 0,
+   "reacquired_target": 0,
+   "reacquire_other": 0,
+   "reacquire_failed": 0,
+   "switch_attempts": 1,
+   "switch_relocked_target": 1,
+   "switch_relocked_other": 0,
+   "switch_identity_unknown": 0,
+   "target_hold_all": 0.496,
+   "wrong_car_ticks": 11,
+   "reacquire_events": [],
+   "switch_events": [
+    {
+     "t_s": 27.7,
+     "mode": "ray_reset",
+     "outcome": "relocked",
+     "candidates": 1,
+     "hist_dist": 0.182,
+     "vlm_log_ratio": null,
+     "target_in_box_share": 1.0,
+     "reacquired_target": true,
+     "rest_target_share": 0.828
+    }
+   ],
+   "redesignate": null,
+   "wall_s": 44.5
+  }
+ ],
+ "summary": {
+  "flights": 5,
+  "with_search": 2,
+  "reacquired_target_flights": 0,
+  "reacquired_target_events": 0,
+  "reacquire_other_events": 1,
+  "reacquire_failed_events": 1,
+  "with_switch_recovery": 5,
+  "switch_relocked_target_flights": 2,
+  "switch_relocked_target_events": 2,
+  "switch_relocked_other_events": 3,
+  "switch_identity_unknown_events": 0,
+  "mean_target_hold": 0.4716,
+  "total_wrong_car_s": 50.6
+ }
+}

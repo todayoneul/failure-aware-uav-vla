@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-06 02:23",
+ "dev_overpass_summary": {
+  "flights": 32,
+  "with_search": 32,
+  "reacquired_target_flights": 30,
+  "reacquired_target_events": 30,
+  "reacquire_other_events": 2,
+  "reacquire_failed_events": 0,
+  "with_switch_recovery": 0,
+  "switch_relocked_target_flights": 0,
+  "switch_relocked_target_events": 0,
+  "switch_relocked_other_events": 0,
+  "switch_identity_unknown_events": 0,
+  "mean_target_hold": 0.8216,
+  "total_wrong_car_s": 100.1
+ },
+ "dev_silent_summary": {
+  "flights": 20,
+  "with_search": 6,
+  "reacquired_target_flights": 2,
+  "reacquired_target_events": 2,
+  "reacquire_other_events": 4,
+  "reacquire_failed_events": 2,
+  "with_switch_recovery": 14,
+  "switch_relocked_target_flights": 8,
+  "switch_relocked_target_events": 8,
+  "switch_relocked_other_events": 1,
+  "switch_identity_unknown_events": 4,
+  "mean_target_hold": 0.6391,
+  "total_wrong_car_s": 104.55
+ },
+ "adoption_rule": {
+  "overpass": "ReacquireV2 recovers >= 50% of searched unseen overpass flights (vs 1/28 for v1)",
+  "silent": "SwitchRecover recovers >= 50% of alarmed silent-switch attempts onto true target, with wrong-car relocks < target relocks"
+ },
+ "code_sha256": {
+  "src/car_follow/reacquire_v2.py": "5682580800ecdae5fe192fe2fd29037738bd4f6c1904f0a8c182d829dac89851",
+  "src/car_follow/switch_recover.py": "c366b528c15d7077d5c00dc17ee957e9bfd1e000e74e386a74ff2189efd7398b",
+  "src/car_follow/recovery.py": "d8a5817c875f235e0b514aede76b20dfb3e53254b6e933ce6e6370ac2577d319",
+  "scripts/recovery_eval.py": "0a2f38c0348a11d00bc6fe1493f21a5e949ded6d62e3fc17ccfaa4d4fbf57a6b"
+ },
+ "check_runs_log": [
+  {
+   "what": "check_overpass",
+   "run": "open5_a3",
+   "date": "2026-12-06 02:42",
+   "summary": {
+    "flights": 20,
+    "with_search": 20,
+    "reacquired_target_flights": 16,
+    "reacquired_target_events": 16,
+    "reacquire_other_events": 4,
+    "reacquire_failed_events": 0,
+    "with_switch_recovery": 0,
+    "switch_relocked_target_flights": 0,
+    "switch_relocked_target_events": 0,
+    "switch_relocked_other_events": 0,
+    "switch_identity_unknown_events": 0,
+    "mean_target_hold": 0.8342,
+    "total_wrong_car_s": 48.85
+   }
+  },
+  {
+   "what": "check_silent",
+   "run": "open5_a2",
+   "date": "2026-12-06 03:10",
+   "summary": {
+    "flights": 40,
+    "with_search": 9,
+    "reacquired_target_flights": 4,
+    "reacquired_target_events": 4,
+    "reacquire_other_events": 3,
+    "reacquire_failed_events": 1,
+    "with_switch_recovery": 14,
+    "switch_relocked_target_flights": 10,
+    "switch_relocked_target_events": 10,
+    "switch_relocked_other_events": 1,
+    "switch_identity_unknown_events": 2,
+    "mean_target_hold": 0.6996,
+    "total_wrong_car_s": 453.1
+   }
+  }
+ ]
+}
