@@ -53,27 +53,34 @@ def main():
         cv2.imwrite(str(SRC / "check_overpass_recover.jpg"), imgs[len(imgs) * 2 // 3])
         print(f"Wrote {p.name} ({p.stat().st_size / 1e6:.2f} MB, {len(imgs)} frames)")
 
-    # 2. Silent ID switch -> SwitchRecover ray-anchored 3D reset -> back on true target
-    sw_vid = SRC / "rec_switch_open5_A2_02.mp4"
+    # 2. Silent ID switch -> SwitchRecover ray-anchored 3D reset -> back on true target (with visible alarm banner)
+    sw_vid = SRC / "rec_switch_open5_A2_02_v2.mp4"
     if sw_vid.exists():
-        imgs = mg.frames(sw_vid, [(17.0, 22.0, 1.0)], fps=6.5, width=520, card_s=0.8, hold_s=1.0)
+        imgs = mg.frames(sw_vid, [(17.2, 18.3, 1.0), (18.3, 19.3, 0.45), (19.3, 21.8, 1.0)],
+                         fps=6.5, width=520, card_s=0.8, hold_s=1.0)
         p = OUT / "demo_gif_switch_recover.gif"
         mg.write_gif(imgs, p, fps=6.5, colours=96)
-        cv2.imwrite(str(SRC / "check_switch_recover.jpg"), imgs[len(imgs) // 2])
+        cv2.imwrite(str(SRC / "check_switch_recover_alarm.jpg"), imgs[int(len(imgs) * 0.35)])
+        cv2.imwrite(str(SRC / "check_switch_recover_done.jpg"), imgs[int(len(imgs) * 0.78)])
         print(f"Wrote {p.name} ({p.stat().st_size / 1e6:.2f} MB, {len(imgs)} frames)")
 
-    # 3. Pure End-to-End VLA closed-loop tracking across an overpass (gen-A3-02 ko)
-    clip_meta = json.loads((ROOT / "outputs/vla_eval/vla_demo_clip.json").read_text(encoding="utf-8"))
-    print("VLA clip flights:", [(f["trial"], f["target_hold_rate"], f["goal_error_mean_m"], f["occlusion_loss"], f["loss_t_s"]) for f in clip_meta["flights"]])
-    vla_vid = SRC / "vla_gen-A3-02_ko.mp4"
-    if not vla_vid.exists():
-        vla_vid = SRC / "vla_gen-A3-01_ko.mp4"
+    # 3. Wrong initial pick -> Redesignate (fixed overlay: no "정지 · None")
+    rd_vid = SRC / "rec_rd_A2_028_v2.mp4"
+    if rd_vid.exists():
+        imgs = mg.frames(rd_vid, [(0.0, 4.5, 0.75)], fps=7.0, width=520, card_s=0.8, hold_s=1.0)
+        p = OUT / "demo_gif_redesignate.gif"
+        mg.write_gif(imgs, p, fps=7.0, colours=96)
+        cv2.imwrite(str(SRC / "check_rd_fixed.jpg"), imgs[int(len(imgs) * 0.36)])
+        print(f"Wrote {p.name} ({p.stat().st_size / 1e6:.2f} MB, {len(imgs)} frames)")
+
+    # 4. Pure End-to-End VLA closed-loop tracking (gen-A3-01 ko: 100% hold, 1.67 m error, car visible throughout)
+    vla_vid = SRC / "vla_gen-A3-01_ko.mp4"
     if vla_vid.exists():
-        imgs = raw_frames(vla_vid, [(0.5, 3.5, 1.0), "30초 뒤: 고가도로 구간을 RGB+문장만으로 통과", (34.5, 44.5, 1.8)],
+        imgs = raw_frames(vla_vid, [(1.0, 6.0, 1.0), "20초 뒤: 교차로·곡선 구간을 RGB+문장만으로 추종", (24.0, 32.0, 1.4)],
                           fps=6.5, width=540, card_s=0.9, hold_s=1.0)
         p = OUT / "demo_gif_vla_tracking.gif"
         mg.write_gif(imgs, p, fps=6.5, colours=96)
-        cv2.imwrite(str(SRC / "check_vla_tracking.jpg"), imgs[-2])
+        cv2.imwrite(str(SRC / "check_vla_tracking.jpg"), imgs[int(len(imgs) * 0.7)])
         print(f"Wrote {p.name} ({p.stat().st_size / 1e6:.2f} MB, {len(imgs)} frames)")
 
 

@@ -155,20 +155,27 @@ class Overlay:
         score = float(m.score[k])
         search = getattr(sh, "search", None)
         swrec = getattr(sh, "switch_rec", None)
+        rd_phase = rd_state(sh, k)
+        sw_last = (swrec.events[-1] if (swrec is not None and swrec.events) else None)
+        sw_age = (k - sw_last.lock_tick) if (sw_last is not None and sw_last.outcome == "relocked"
+                                             and sw_last.lock_tick is not None) else None
         kind = None
         if request.record is None or m.lock is None:
             state, colour = ("VLM 선택 중" if request.record is None else "락온 중"), WHITE
         elif swrec is not None and swrec.state == "widening":
             state, colour = "바뀜 복구: 시점 확장 재식별 중", AMBER
-        elif swrec is not None and swrec.events and swrec.events[-1].outcome == "relocked" and swrec.events[-1].lock_tick is not None and k - swrec.events[-1].lock_tick < int(3 / DT):
+        elif sw_age is not None and 0 <= sw_age < int(0.8 / DT):
+            state, colour = "바뀜 감지 → 시선 3D 재정렬", AMBER
+        elif sw_age is not None and int(0.8 / DT) <= sw_age < int(3.0 / DT):
             state, colour = "바뀜 복구: 목표 재정렬 완료", GREEN_OK
         elif search is not None and search.state == "searching":
             state, colour = f"도로 경로 재탐색 중 {(k - search.k0) * DT:.1f} s", AMBER
         elif search is not None and search.found_at is not None and k - search.found_at < int(3 / DT):
             state, colour = "재탐색: 다시 잠금", GREEN_OK
-        elif rd_state(sh, k) == "picking":
+        elif rd_phase == "picking":
+            kind = self.kind_text(sh, m, short=True)
             state, colour = f"재지정: 색이 맞는 {sh.redesignate.attempt.compatible}대 중 다시 고름", AMBER
-        elif rd_state(sh, k) == "relocked":
+        elif rd_phase == "relocked":
             state, colour = "재지정: 다시 잠금", GREEN_OK
         elif sh.held:
             kind = self.kind_text(sh, m, short=True)
@@ -179,17 +186,33 @@ class Overlay:
             state, colour = "추적 중", GREEN_OK
         lines = [(f"{k * DT:5.1f} s", (10, 6), 15, (200, 200, 200), True),
                  (state, (90, 5), 16, colour, True)]
-        # risk bar: the monitor score from 0.99 to 1 with the alarm threshold marked (the scale is a rank)
+        # risk bar: coloured by the monitor score itself (red >= threshold, amber >= 70%, green below)
         x0, x1, y = w - 250, w - 14, 11
         lines.append(("위험도", (x0 - 52, 6), 14, (200, 200, 200), True))
         frac = np.clip((score - 0.99) / 0.01, 0, 1)
+        bar_col = RED if score >= self.tau else (AMBER if frac >= 0.7 else GREEN_OK)
         cv2.rectangle(img, (x0, y), (x1, y + 9), (60, 60, 60), -1)
-        cv2.rectangle(img, (x0, y), (x0 + int((x1 - x0) * frac), y + 9), colour, -1)
+        cv2.rectangle(img, (x0, y), (x0 + int((x1 - x0) * frac), y + 9), bar_col, -1)
         tx = x0 + int((x1 - x0) * np.clip((self.tau - 0.99) / 0.01, 0, 1))
         cv2.line(img, (tx, y - 4), (tx, y + 13), WHITE, 2)
         alarm_s = None
-        if sh.held:
+        if rd_phase == "picking" and sh.held:
             alarm_s = sh.held_at * DT
+            cv2.rectangle(img, (2, 2), (w - 3, img.shape[0] - 3), AMBER, 4)
+            screen.band(img[:, :w], 200, 278, alpha=0.6)
+            lines += [(f"재지정 중 · {kind or '고른 차의 색이 문장과 다름'}", (30, 208), 26, AMBER, True),
+                      (f"경보 {alarm_s:.1f} s · 색이 맞는 후보 {sh.redesignate.attempt.compatible}대 중 다시 선택",
+                       (32, 248), 16, (225, 225, 225), False)]
+        elif sw_age is not None and 0 <= sw_age < int(0.8 / DT):
+            alarm_s = sw_last.tick * DT
+            cv2.rectangle(img, (2, 2), (w - 3, img.shape[0] - 3), AMBER, 4)
+            screen.band(img[:, :w], 200, 278, alpha=0.55)
+            lines += [("조용한 바뀜 감지 → 3D 위치 재정렬", (30, 208), 26, AMBER, True),
+                      (f"경보 {alarm_s:.1f} s · 상자 시선과 도로 평면 교점으로 트랙 재초기화",
+                       (32, 248), 16, (225, 225, 225), False)]
+        elif sh.held:
+            alarm_s = sh.held_at * DT
+            kind = kind or self.kind_text(sh, m, short=True) or "경보"
             cv2.rectangle(img, (2, 2), (w - 3, img.shape[0] - 3), RED, 4)
             screen.band(img[:, :w], 200, 278, alpha=0.6)
             extra = hasattr(sh, "extra") and sh.extra.alarm[sh.held_at] and not m.alarm[sh.held_at]
