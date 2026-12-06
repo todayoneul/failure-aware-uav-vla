@@ -7,11 +7,22 @@
 > - **구현:** CARLA 환경에서 영어·한국어 지시 차량 추적 시스템(백본 1, 모듈형), 실시간 3층 실패 감시기(v2·v3), 실패 유형별 자동 복구 3종(색 필터 재지정 · 도로 경로 재탐색 · 시선 3D 재정렬 및 쌍둥이 안전 정지)을 구축하고, 같은 자기 신뢰도 맹점이 End-to-End VLA(백본 2, `Qwen3-VL-2B-OFT`)에서도 나타나는지 교차 확인했다.
 > - **결과:** 봉인 본평가(170회)에서 v2는 오경보를 자기 신뢰도 기준 대비 1/5(2.4% 대 11.2%)로 줄였고, 미학습 공개 확인에서 v3는 ID switch·이탈 감지를 6/22에서 19/22로 높였다. 자동 복구는 초기 지정 오류 8/12(4장면), 고가도로 가림 소실 16/20(8/10장면, 기존 1/28), ID switch·이탈 10/14 복구 + 3 안전 정지를 기록했다. 순수 End-to-End VLA는 미학습 84회(42장면)에서 평균 목표 유지 78.3%(중앙값 85.3%, 평균 거리 오차 14.5 m·중앙값 5.3 m)를 보였고, ID switch 30건 중 28건에서 자체 불확실도가 0.05 미만으로 남아 같은 맹점이 재현됐다.
 
-[![고가도로 아래 가림 뒤 도로 경로 재탐색으로 원래 목표를 다시 잡는 장면](car_follow/outputs/examples/demo_gif_overpass_recover.gif)](car_follow/outputs/examples/readme_highlights.mp4)
+![고가도로 아래 가림 뒤 도로 경로 재탐색으로 원래 목표를 다시 잡는 장면](car_follow/outputs/examples/demo_gif_overpass_recover.gif)
 
 *공개 개발 시험 `fdev-A3-001`(한국어 `"가장 앞에 있는 검은색 세단을 따라가"`). 27.0초 고가도로 가림 소실 경보 뒤, 정적 도로 중심선을 따라 22 m 고도로 고가도로를 넘어 33.1초에 원래 목표를 재획득한다.*
 
-[복구 3종 + End-to-End VLA 하이라이트 영상 (56.5초, 6.6 MB)](car_follow/outputs/examples/readme_highlights.mp4) · [직접 지시문을 입력하는 시연 조작 영상](car_follow/outputs/examples/demo_operation.mp4)
+**복구 3종 + End-to-End VLA 하이라이트 영상 (56.5초)**
+
+https://github.com/user-attachments/assets/e27deff0-3de6-478c-8b2f-c6dda5fe1e18
+
+<details>
+<summary>직접 지시문을 입력하는 시연 조작 영상</summary>
+
+https://github.com/user-attachments/assets/292382f5-4feb-49e0-971f-911b726611a2
+
+</details>
+
+원본 파일: [readme_highlights.mp4](car_follow/outputs/examples/readme_highlights.mp4) · [demo_operation.mp4](car_follow/outputs/examples/demo_operation.mp4)
 
 ---
 
