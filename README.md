@@ -18,7 +18,9 @@ https://github.com/user-attachments/assets/e27deff0-3de6-478c-8b2f-c6dda5fe1e18
 <details>
 <summary>직접 지시문을 입력하는 시연 조작 영상</summary>
 
-https://github.com/user-attachments/assets/292382f5-4feb-49e0-971f-911b726611a2
+https://github.com/user-attachments/assets/c460290c-6245-4785-8502-aed5593a46d3
+
+*시연 프로그램 창 녹화(`fdev-A3-001`, 한국어 `"가장 앞에 있는 검은색 세단을 따라가"`, 현재 기본 설정 v3 + 복구 3종). 시뮬레이터 준비 화면 뒤 첫 화면과 문장 확인, 추적, 27.0초 고가도로 가림 경보, 도로 경로 재탐색, 33.2초 원래 목표 재획득까지 실제 속도로 보이며, 마지막 20초는 2배속이다.*
 
 </details>
 
